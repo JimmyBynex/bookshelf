@@ -944,32 +944,129 @@
       powerPreference: "high-performance"
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.NeutralToneMapping || THREE.NoToneMapping;
+    renderer.toneMappingExposure = 1.02;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 2 : 2.5));
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 80);
     camera.position.set(0, 0, 11.2);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d4ce, 1.85);
+    /* 程序化摄影棚柔光箱环境贴图（PMREM Studio Softbox）：赋予纸面/精装封面细腻微反光与书脊折痕高光，告别灰闷塑料感 */
+    function buildStudioEnvMap(glRenderer) {
+      const pmrem = new THREE.PMREMGenerator(glRenderer);
+      pmrem.compileEquirectangularShader();
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xd8d5cf);
+
+      const topBox = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 18),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      );
+      topBox.position.set(0, 8, 2);
+      topBox.rotation.x = Math.PI * 0.5;
+      envScene.add(topBox);
+
+      const keyBox = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 12),
+        new THREE.MeshBasicMaterial({ color: 0xfffaf2, side: THREE.DoubleSide })
+      );
+      keyBox.position.set(8, 4, 8);
+      keyBox.lookAt(0, 0, 0);
+      envScene.add(keyBox);
+
+      const fillBox = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 10),
+        new THREE.MeshBasicMaterial({ color: 0xeef3fb, side: THREE.DoubleSide })
+      );
+      fillBox.position.set(-9, 2, 6);
+      fillBox.lookAt(0, 0, 0);
+      envScene.add(fillBox);
+
+      const rt = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      topBox.geometry.dispose(); topBox.material.dispose();
+      keyBox.geometry.dispose(); keyBox.material.dispose();
+      fillBox.geometry.dispose(); fillBox.material.dispose();
+      return rt.texture;
+    }
+
+    scene.environment = buildStudioEnvMap(renderer);
+
+    /* 精确印刷级摄影棚三点光（白纸清透洁白不发灰、浅色书脊绝不过曝、书脊与封面自然拉开立体明暗反差） */
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.28);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2ddd4, 0.96);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffdf8, 0.58);
-    keyLight.position.set(4.5, 6.8, 9.2);
+    const keyLight = new THREE.DirectionalLight(0xfffdf8, 1.38);
+    keyLight.position.set(5.4, 6.2, 8.2);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xf2f6ff, 0.22);
-    fillLight.position.set(-5.5, 2.5, 5.0);
+    const fillLight = new THREE.DirectionalLight(0xedf3fc, 0.34);
+    fillLight.position.set(-6.5, 2.0, 3.8);
     scene.add(fillLight);
 
     const shelfGroup = new THREE.Group();
     scene.add(shelfGroup);
 
-    /* ==================== 共享几何体与程序化纹理 ==================== */
+    /* ==================== 共享精装书几何体（无缝硬壳飘口 Overhang + 内凹书芯 + 书脊压痕凹凸贴图） ==================== */
     const BOOK_H = 3.0;
     const BOOK_W = BOOK_H / 1.47;
     const BOOK_D = BOOK_W * 0.163;
-    const bookGeo = new THREE.BoxGeometry(BOOK_W, BOOK_H, BOOK_D);
+    const BOARD_T = 0.022;
+    const OVERHANG_Y = 0.044;
+    const OVERHANG_X = 0.046;
+
+    const frontBoardGeo = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
+    const backBoardGeo  = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
+    const spineBoardGeo = new THREE.BoxGeometry(BOARD_T, BOOK_H, BOOK_D);
+    const pageBlockGeo  = new THREE.BoxGeometry(
+      BOOK_W - BOARD_T - OVERHANG_X,
+      BOOK_H - OVERHANG_Y * 2,
+      BOOK_D - BOARD_T * 2
+    );
+
+    /* 程序化精装封面压痕槽（Hinge Groove）+ 细微哑光纸纹法线凹凸贴图 */
+    function createCoverBumpTexture(isBack = false) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#808080";
+      ctx.fillRect(0, 0, 256, 256);
+
+      // 细微哑光纸张纤维颗粒
+      const img = ctx.getImageData(0, 0, 256, 256);
+      const d = img.data;
+      let seed = isBack ? 9187 : 4219;
+      for (let i = 0; i < d.length; i += 4) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const v = 128 + ((seed >>> 24) % 11) - 5;
+        d[i] = d[i + 1] = d[i + 2] = v;
+      }
+      ctx.putImageData(img, 0, 0);
+
+      // 靠近书脊 3.8% 处的精装硬壳装订压痕槽（Hinge Groove）
+      const gx = isBack ? 245 : 10;
+      const groove = ctx.createLinearGradient(gx - 5, 0, gx + 5, 0);
+      groove.addColorStop(0, "rgba(128,128,128,0)");
+      groove.addColorStop(0.32, "rgba(64,64,64,0.85)");
+      groove.addColorStop(0.55, "rgba(210,210,210,0.75)");
+      groove.addColorStop(1, "rgba(128,128,128,0)");
+      ctx.fillStyle = groove;
+      ctx.fillRect(gx - 5, 0, 10, 256);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      return tex;
+    }
+
+    const frontBumpTex = createCoverBumpTexture(false);
+    const backBumpTex  = createCoverBumpTexture(true);
+    const boardInnerMat = new THREE.MeshStandardMaterial({ color: 0xe9e5dd, roughness: 0.88, metalness: 0, envMapIntensity: 0.2 });
 
     function createPagesTexture(horizontal) {
       const c = document.createElement("canvas");
@@ -1024,16 +1121,16 @@
       return tex;
     }
 
-    const pagesSideMat = new THREE.MeshStandardMaterial({ map: createPagesTexture(false), roughness: 0.92, metalness: 0 });
-    const pagesCapMat  = new THREE.MeshStandardMaterial({ map: createPagesTexture(true),  roughness: 0.92, metalness: 0 });
+    const pagesSideMat = new THREE.MeshStandardMaterial({ map: createPagesTexture(false), roughness: 0.9, metalness: 0, envMapIntensity: 0.18 });
+    const pagesCapMat  = new THREE.MeshStandardMaterial({ map: createPagesTexture(true),  roughness: 0.9, metalness: 0, envMapIntensity: 0.18 });
     const shadowGeo = new THREE.PlaneGeometry(1, 1);
     shadowGeo.translate(0, -0.5, 0);
     shadowGeo.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, -0.42, 0, 0, 0));
     const shadowTex = createObliqueShadowTexture();
 
-    /* ==================== 按需纹理池（防止手机爆显存） ==================== */
+    /* ==================== 按需纹理池（拉满各向异性过滤，斜角文字印刷级锐利） ==================== */
     const texLoader = new THREE.TextureLoader();
-    const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
     const loadedTextures = new Map();
 
     function requestTexture(url, onLoad) {
@@ -1281,14 +1378,41 @@
         titleRibbon.appendChild(item);
         ribbonEls[idx] = item;
 
-        // 2. Three.js 6 面精装书网格
+        // 2. Three.js 真实精装书装配组（前后硬壳飘口 + 独立书脊板 + 内凹纸页书芯 + 装订压痕高光）
         const spineColor = book.theme?.spineBg || "#d8d4cc";
-        const frontMat = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.62, metalness: 0.02 });
-        const spineMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(spineColor), roughness: 0.68, metalness: 0.02 });
-        const backMat  = new THREE.MeshStandardMaterial({ color: 0xece8e0, roughness: 0.72, metalness: 0.02 });
-        const mesh = new THREE.Mesh(bookGeo, [pagesSideMat, spineMat, pagesCapMat, pagesCapMat, frontMat, backMat]);
+        const frontMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff, roughness: 0.78, metalness: 0.0,
+          bumpMap: frontBumpTex, bumpScale: 0.022, envMapIntensity: 0.18
+        });
+        const spineMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(spineColor), roughness: 0.80, metalness: 0.0,
+          envMapIntensity: 0.16
+        });
+        const backMat  = new THREE.MeshStandardMaterial({
+          color: 0xf7f4ee, roughness: 0.80, metalness: 0.0,
+          bumpMap: backBumpTex, bumpScale: 0.022, envMapIntensity: 0.16
+        });
+
+        const mesh = new THREE.Group();
         mesh.userData.bookIdx = idx;
         mesh.visible = false;
+
+        const frontBoard = new THREE.Mesh(frontBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, frontMat, boardInnerMat]);
+        frontBoard.position.set(BOARD_T * 0.5, 0, (BOOK_D - BOARD_T) * 0.5);
+        mesh.add(frontBoard);
+
+        const backBoard = new THREE.Mesh(backBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, boardInnerMat, backMat]);
+        backBoard.position.set(BOARD_T * 0.5, 0, -(BOOK_D - BOARD_T) * 0.5);
+        mesh.add(backBoard);
+
+        const spineBoard = new THREE.Mesh(spineBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, boardInnerMat, boardInnerMat]);
+        spineBoard.position.x = -(BOOK_W - BOARD_T) * 0.5;
+        mesh.add(spineBoard);
+
+        const pageBlock = new THREE.Mesh(pageBlockGeo, [pagesSideMat, boardInnerMat, pagesCapMat, pagesCapMat, boardInnerMat, boardInnerMat]);
+        pageBlock.position.x = (BOARD_T - OVERHANG_X) * 0.5;
+        mesh.add(pageBlock);
+
         shelfGroup.add(mesh);
 
         const shadowMat = new THREE.MeshBasicMaterial({
@@ -1298,6 +1422,7 @@
           depthWrite: false
         });
         const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+        shadow.renderOrder = -10;
         shadow.visible = false;
         shelfGroup.add(shadow);
 
@@ -1906,11 +2031,15 @@
         ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(ndc, camera);
         const visibleMeshes = bookItems.filter((it) => it.mesh.visible).map((it) => it.mesh);
-        const hits = raycaster.intersectObjects(visibleMeshes, false);
+        const hits = raycaster.intersectObjects(visibleMeshes, true);
         if (hits.length) {
-          const hitIdx = hits[0].object.userData.bookIdx;
-          if (hitIdx === activeIdx && Math.abs(scrollPos - activeIdx) < 0.25) openDetail();
-          else jumpToBook(hitIdx);
+          let obj = hits[0].object;
+          while (obj && obj.userData.bookIdx === undefined) obj = obj.parent;
+          const hitIdx = obj ? obj.userData.bookIdx : -1;
+          if (hitIdx >= 0) {
+            if (hitIdx === activeIdx && Math.abs(scrollPos - activeIdx) < 0.25) openDetail();
+            else jumpToBook(hitIdx);
+          }
         }
         return;
       }
@@ -1953,9 +2082,11 @@
         targets.push({ key: "peer", mesh: bookItems[scrollState.pairIdx + 1].mesh });
       }
       if (!targets.length) return null;
-      const hits = raycaster.intersectObjects(targets.map((t) => t.mesh), false);
+      const hits = raycaster.intersectObjects(targets.map((t) => t.mesh), true);
       if (!hits.length) return null;
-      const found = targets.find((t) => t.mesh === hits[0].object);
+      let hitRoot = hits[0].object;
+      while (hitRoot && hitRoot.userData.bookIdx === undefined) hitRoot = hitRoot.parent;
+      const found = targets.find((t) => t.mesh === hitRoot);
       return found ? found.key : "hero";
     }
 
@@ -2199,8 +2330,9 @@
       }
     }
 
-    function halfWidthForOpen(open) {
-      return lerp(BOOK_D * 0.5, BOOK_W * 0.5, open);
+    /* 精确三角包围盒投影半宽：任何 0°~90° 旋转角度下相邻书本永不穿模互咬、彻底消除旋转闪烁！ */
+    function halfWidthForRotY(rotY) {
+      return Math.abs(Math.cos(rotY)) * (BOOK_W * 0.5) + Math.abs(Math.sin(rotY)) * (BOOK_D * 0.5);
     }
 
     function animate(now) {
@@ -2359,11 +2491,14 @@
       const maxI = Math.min(BOOKS.length - 1, centerIdx + visRadius);
 
       const opens = new Float32Array(BOOKS.length);
+      const rotYs = new Float32Array(BOOKS.length);
       const hws = new Float32Array(BOOKS.length);
       for (let i = minI; i <= maxI; i++) {
         const o = smoothstep(1 - Math.abs(i - scrollPos));
+        const ry = lerp(Math.PI * 0.5, 0.13, o);
         opens[i] = o;
-        hws[i] = halfWidthForOpen(o);
+        rotYs[i] = ry;
+        hws[i] = halfWidthForRotY(ry);
       }
 
       const baseIdx = clamp(Math.floor(scrollPos), minI, maxI);
@@ -2394,7 +2529,7 @@
 
         const isHero = i === activeIdx;
         const o = opens[i];
-        const shelfRotY = lerp(Math.PI * 0.5, 0.13, o);
+        const shelfRotY = rotYs[i];
         const shelfPosZ = o * 0.36;
 
         if (isHero) {
@@ -2425,7 +2560,8 @@
         if (shadowAlpha > 0.01 && it.mesh.visible) {
           it.shadow.visible = true;
           it.shadow.scale.set(hws[i] * 2.02, lerp(0.95, 1.18, o), 1);
-          it.shadow.position.set(it.mesh.position.x, it.mesh.position.y - BOOK_H * 0.5 + 0.02, it.mesh.position.z - 0.18);
+          // 每本书阴影按序号微错 Z 深度（0.0012），彻底根治相邻斜投影共面 Z-Fighting 闪烁！
+          it.shadow.position.set(it.mesh.position.x, it.mesh.position.y - BOOK_H * 0.5 + 0.02, it.mesh.position.z - 0.18 - i * 0.0012);
           it.shadowMat.opacity = clamp01(shadowAlpha) * lerp(0.82, 0.94, o);
         } else {
           it.shadow.visible = false;
@@ -2436,7 +2572,13 @@
       renderer.render(scene, camera);
     }
 
+    let lastResizeW = window.innerWidth;
     window.addEventListener("resize", () => {
+      if (isMobile() && state !== "shelf" && Math.abs(window.innerWidth - lastResizeW) < 2) {
+        return;
+      }
+      lastResizeW = window.innerWidth;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 2 : 2.5));
       updateCameraAndLayout();
       refreshRibbonCenters();
       syncTitleRibbon(scrollPos, state === "settled" || state === "stage" ? 1 : 0);
