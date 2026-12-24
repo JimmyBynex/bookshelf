@@ -12,10 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --shelf-ground: #E8E7E0;
+      --shelf-ground-rgb: 232, 231, 224;
+      --shelf-ink: #1C1B19;
+      --shelf-ink-rgb: 28, 27, 25;
       --book-ground: #18181a;
       --book-ground-rgb: 24, 24, 26;
       --book-ink: #ebe5d8;
       --book-ink-rgb: 235, 229, 216;
+      --active-ground: var(--shelf-ground);
+      --active-ground-rgb: var(--shelf-ground-rgb);
+      --active-ink: var(--shelf-ink);
+      --active-ink-rgb: var(--shelf-ink-rgb);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,15 +39,14 @@
       height: 100svh;
       overflow: hidden;
       overscroll-behavior: none;
-      background-color: var(--book-ground);
-      color: var(--book-ink);
+      background-color: var(--shelf-ground);
+      color: var(--shelf-ink);
       font-family: var(--font-sans);
       font-feature-settings: "tnum" 1;
       -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
-      transition: background-color 520ms var(--ease-editorial), color 400ms ease;
     }
 
     .app {
@@ -48,6 +55,43 @@
       height: 100vh;
       height: 100svh;
       overflow: hidden;
+      background-color: var(--active-ground);
+      color: var(--active-ink);
+      transition: background-color 560ms var(--ease-editorial), color 420ms ease;
+    }
+
+    /* 书架页保持 Stripe 同款暖米白典藏纸墙；进入详情页平滑切换为每本书专属低饱和美术馆色彩 */
+    .app.phase-drop,
+    .app.phase-stage,
+    .app.phase-content,
+    .app.phase-retract {
+      --active-ground: var(--book-ground);
+      --active-ground-rgb: var(--book-ground-rgb);
+      --active-ink: var(--book-ink);
+      --active-ink-rgb: var(--book-ink-rgb);
+    }
+
+    /* 全局细腻典藏纸张颗粒（由 128×128 离屏 Canvas 一次性生成，0 性能损耗，告别数码纯色平面感） */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.42;
+      background-repeat: repeat;
+      background-size: 128px 128px;
+    }
+
+    .rising-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: var(--paper-grain-url, none);
+      background-repeat: repeat;
+      background-size: 128px 128px;
     }
 
     /* ==================== 单一全屏 WebGL 3D 画布（60/120fps 硬件直出，详情态彻底让路给原生滚动） ==================== */
@@ -97,7 +141,7 @@
       pointer-events: auto;
       background: none;
       border: none;
-      color: var(--book-ink);
+      color: var(--active-ink);
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -116,7 +160,7 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       letter-spacing: 0.1em;
-      color: rgba(var(--book-ink-rgb), 0.62);
+      color: rgba(var(--active-ink-rgb), 0.62);
       white-space: nowrap;
       transition: color 360ms ease;
     }
@@ -128,7 +172,7 @@
       right: 36px;
       height: 1px;
       z-index: 30;
-      background: rgba(var(--book-ink-rgb), 0.34);
+      background: rgba(var(--active-ink-rgb), 0.34);
       pointer-events: none;
       transition: background-color 420ms var(--ease-editorial);
     }
@@ -143,7 +187,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.1em;
-      color: rgba(var(--book-ink-rgb), 0.68);
+      color: rgba(var(--active-ink-rgb), 0.68);
       pointer-events: none;
       transition: opacity 260ms ease, transform 280ms var(--ease-editorial), color 360ms ease;
     }
@@ -198,7 +242,7 @@
 
     .title-ribbon {
       position: absolute;
-      top: 76px;
+      top: 66px;
       left: 50%;
       display: flex;
       align-items: baseline;
@@ -214,7 +258,7 @@
       display: inline-flex;
       align-items: flex-start;
       gap: 7px;
-      color: var(--book-ink);
+      color: var(--active-ink);
       opacity: 0.24;
       cursor: pointer;
       transform-origin: center bottom;
@@ -578,7 +622,7 @@
       font-family: var(--font-mono);
       font-size: 12.5px;
       letter-spacing: 0.06em;
-      color: rgba(var(--book-ink-rgb), 0.8);
+      color: rgba(var(--active-ink-rgb), 0.8);
       pointer-events: none;
       transition: opacity 280ms var(--ease-editorial), transform 320ms var(--ease-editorial), color 360ms ease;
     }
@@ -596,7 +640,7 @@
       pointer-events: auto;
       background: none;
       border: none;
-      color: rgba(var(--book-ink-rgb), 0.84);
+      color: rgba(var(--active-ink-rgb), 0.84);
       font-family: var(--font-mono), var(--font-sans);
       font-size: 12.5px;
       letter-spacing: 0.06em;
@@ -627,7 +671,7 @@
     .nav-bracket-btn {
       background: none;
       border: none;
-      color: var(--book-ink);
+      color: var(--active-ink);
       font-family: var(--font-mono);
       font-size: 13px;
       letter-spacing: 0.08em;
@@ -650,7 +694,7 @@
       font-family: var(--font-mono);
       font-size: 13px;
       letter-spacing: 0.08em;
-      color: rgba(var(--book-ink-rgb), 0.78);
+      color: rgba(var(--active-ink-rgb), 0.78);
       min-width: 66px;
       text-align: center;
       white-space: nowrap;
@@ -821,6 +865,7 @@
 </head>
 <body>
   <div class="app phase-shelf" id="app">
+    <div class="paper-grain-overlay" id="paperGrain" aria-hidden="true"></div>
     <header class="top-bar">
       <button class="brand-btn" id="brandBtn" type="button">Jason 推荐书架</button>
       <span class="top-eyebrow">[ 完整书单 · 52 ]</span>
@@ -918,6 +963,89 @@
 
     const isMobile = () => window.innerWidth <= 768;
 
+    /* 一次性生成 128×128 典藏棉纸微颗粒纹理（<1ms），给米白书架墙和所有详情色底注入手工纸质感 */
+    (function initPaperGrain() {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext("2d");
+      const img = ctx.createImageData(128, 128);
+      const d = img.data;
+      let seed = 48271;
+      for (let i = 0; i < d.length; i += 4) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const r = (seed >>> 24) & 255;
+        const dark = r < 128;
+        d[i]     = dark ? 52 : 252;
+        d[i + 1] = dark ? 46 : 248;
+        d[i + 2] = dark ? 38 : 240;
+        d[i + 3] = Math.round(Math.abs(r - 128) * 0.16);
+      }
+      ctx.putImageData(img, 0, 0);
+      const url = `url("${c.toDataURL("image/png")}")`;
+      document.documentElement.style.setProperty("--paper-grain-url", url);
+      const el = document.getElementById("paperGrain");
+      if (el) el.style.backgroundImage = url;
+    })();
+
+    /* 将高饱和刺眼的底色自动柔化为 Stripe Press 美术馆级低饱和哑光颜料色（保留每本书辨识度，去数码廉价感） */
+    const museumThemeCache = new Map();
+    function getMuseumTheme(book) {
+      const rawGround = book?.theme?.ground || "#2B2926";
+      const rawInk = book?.theme?.ink || "#EFEAE0";
+      const key = rawGround + "|" + rawInk;
+      if (museumThemeCache.has(key)) return museumThemeCache.get(key);
+
+      const clean = rawGround.replace("#", "").trim();
+      const n = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
+      if (Number.isNaN(n)) return { ground: "#2B2926", ink: "#EFEAE0" };
+      let r = ((n >> 16) & 255) / 255;
+      let g = ((n >> 8) & 255) / 255;
+      let b = (n & 255) / 255;
+
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) * 0.5;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+
+      // 压低过冲饱和度（Stripe 美术馆色饱和度多在 12%–36%），并将刺眼亮中调沉稳为深沉或粉雅纸色
+      if (s > 0.24) s = 0.16 + (s - 0.16) * 0.44;
+      s = Math.min(s, 0.36);
+      if (l > 0.30 && l < 0.70 && s > 0.14) {
+        l = l < 0.52 ? l * 0.80 : Math.min(0.84, l * 0.92 + 0.08);
+      }
+
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      let rr, gg, bb;
+      if (s === 0) { rr = gg = bb = l; }
+      else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        rr = hue2rgb(p, q, h + 1 / 3);
+        gg = hue2rgb(p, q, h);
+        bb = hue2rgb(p, q, h - 1 / 3);
+      }
+      const toHex = (v) => Math.round(clamp(v * 255, 0, 255)).toString(16).padStart(2, "0");
+      const ground = `#${toHex(rr)}${toHex(gg)}${toHex(bb)}`;
+      const lum = 0.299 * rr + 0.587 * gg + 0.114 * bb;
+      const ink = lum > 0.56 ? "#1E1C19" : "#EAE4D6";
+      const res = { ground, ink };
+      museumThemeCache.set(key, res);
+      return res;
+    }
+
     function hexToRgbTriplet(hex) {
       const clean = (hex || "#18181a").replace("#", "").trim();
       const n = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
@@ -964,7 +1092,7 @@
     const easeEditorial = makeCubicBezier(0.22, 1, 0.36, 1);   // 长尾丝滑减速，零生硬刹车
     const easeDropOut   = makeCubicBezier(0.32, 0, 0.24, 1);   // 旁书干脆沉降离场
 
-    /* ==================== Three.js WebGL 场景初始化 ==================== */
+    /* ==================== Three.js WebGL 场景初始化（真实 3D 软阴影 + 自然美术馆光） ==================== */
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
@@ -973,38 +1101,51 @@
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping || THREE.NoToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 0.95;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 1.75 : 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.VSMShadowMap;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 80);
+    const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 80);
     camera.position.set(0, 0, 11.2);
 
-    /* 自然美术馆日光漫射三点光（清透纸白不发灰、绝无荧光过曝、书脊与封面层次分明） */
-    const ambientLight = new THREE.AmbientLight(0xfaf7f2, 0.22);
+    /* 美术馆上方柔和漫射光（VSM 高斯软阴影打在书后背景纸墙上，自然形成 Stripe 同款天鹅绒柔影） */
+    const ambientLight = new THREE.AmbientLight(0xf8f5ee, 0.24);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xfffdf9, 0xd8d1c7, 0.86);
+    const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xd4cdc2, 0.84);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
-    keyLight.position.set(5.0, 6.8, 7.6);
+    const keyLight = new THREE.DirectionalLight(0xfff9ef, 1.18);
+    keyLight.position.set(2.4, 3.5, 10.6);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(512, 512);
+    keyLight.shadow.camera.near = 2.0;
+    keyLight.shadow.camera.far = 24.0;
+    keyLight.shadow.camera.left = -7.5;
+    keyLight.shadow.camera.right = 7.5;
+    keyLight.shadow.camera.top = 4.6;
+    keyLight.shadow.camera.bottom = -4.6;
+    keyLight.shadow.radius = 6.5;
+    keyLight.shadow.blurSamples = 14;
+    keyLight.shadow.bias = -0.0006;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xebf1f8, 0.28);
-    fillLight.position.set(-6.5, 1.6, 3.2);
+    const fillLight = new THREE.DirectionalLight(0xeaf0f6, 0.26);
+    fillLight.position.set(-6.0, 1.4, 3.6);
     scene.add(fillLight);
 
     const shelfGroup = new THREE.Group();
     scene.add(shelfGroup);
 
-    /* ==================== 共享精装书几何体（无缝硬壳飘口 Overhang + 内凹书芯 + 书脊压痕凹凸贴图） ==================== */
+    /* ==================== 共享精装书几何体（Stripe 同款厚重精装书脊 0.205 + 硬壳飘口 + 亚麻棉纸微纹） ==================== */
     const BOOK_H = 3.0;
-    const BOOK_W = BOOK_H / 1.47;
-    const BOOK_D = BOOK_W * 0.163;
-    const BOARD_T = 0.022;
-    const OVERHANG_Y = 0.044;
-    const OVERHANG_X = 0.046;
+    const BOOK_W = BOOK_H / 1.45;
+    const BOOK_D = BOOK_W * 0.205;
+    const BOARD_T = 0.028;
+    const OVERHANG_Y = 0.048;
+    const OVERHANG_X = 0.052;
 
     const frontBoardGeo = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
     const backBoardGeo  = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
@@ -1015,96 +1156,146 @@
       BOOK_D - BOARD_T * 2
     );
 
-    /* 封面环境光遮蔽贴图（AO）：纯渐变极速生成，烘焙书脊压痕沟槽暗部与四周微压边 */
+    /* 背景墙隐形接影平面（单位 1×1 平面按场景缩放：书架态铺满背景纸墙，详情态严丝合缝贴合油画画框绝不溢边！） */
+    const wallShadowMat = new THREE.ShadowMaterial({ opacity: 0.22 });
+    const wallShadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wallShadowMat);
+    wallShadowPlane.scale.set(36, 18, 1);
+    wallShadowPlane.position.set(0, 0, -BOOK_W - 0.08);
+    wallShadowPlane.receiveShadow = true;
+    scene.add(wallShadowPlane);
+
+    /* 封面环境光遮蔽贴图（AO）：烘焙清晰精装双压痕槽与书边微暗，告别平面贴图感 */
     function createCoverAOTexture(isBack = false) {
       const c = document.createElement("canvas");
       c.width = 128;
       c.height = 128;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#fdfcfa";
+      ctx.fillStyle = "#fcfbf9";
       ctx.fillRect(0, 0, 128, 128);
 
-      const gx = isBack ? 122 : 6;
+      const gx = isBack ? 121 : 7;
       const edgeGrad = isBack
-        ? ctx.createLinearGradient(128, 0, 110, 0)
-        : ctx.createLinearGradient(0, 0, 18, 0);
-      edgeGrad.addColorStop(0, "rgba(0,0,0,0.26)");
-      edgeGrad.addColorStop(0.32, "rgba(0,0,0,0.06)");
+        ? ctx.createLinearGradient(128, 0, 108, 0)
+        : ctx.createLinearGradient(0, 0, 20, 0);
+      edgeGrad.addColorStop(0, "rgba(0,0,0,0.28)");
+      edgeGrad.addColorStop(0.32, "rgba(0,0,0,0.07)");
       edgeGrad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = edgeGrad;
-      ctx.fillRect(isBack ? 110 : 0, 0, 18, 128);
+      ctx.fillRect(isBack ? 108 : 0, 0, 20, 128);
 
-      const groove = ctx.createLinearGradient(gx - 3, 0, gx + 3, 0);
+      // 精装硬壳装订压痕沟槽（清晰可辨的暗槽+亮脊）
+      const groove = ctx.createLinearGradient(gx - 3, 0, gx + 4, 0);
       groove.addColorStop(0, "rgba(0,0,0,0)");
-      groove.addColorStop(0.4, "rgba(0,0,0,0.28)");
-      groove.addColorStop(0.65, "rgba(0,0,0,0.08)");
+      groove.addColorStop(0.35, "rgba(0,0,0,0.34)");
+      groove.addColorStop(0.65, "rgba(0,0,0,0.10)");
       groove.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = groove;
-      ctx.fillRect(gx - 3, 0, 6, 128);
+      ctx.fillRect(gx - 3, 0, 7, 128);
 
-      const topG = ctx.createLinearGradient(0, 0, 0, 6);
-      topG.addColorStop(0, "rgba(0,0,0,0.11)"); topG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = topG; ctx.fillRect(0, 0, 128, 6);
+      const topG = ctx.createLinearGradient(0, 0, 0, 7);
+      topG.addColorStop(0, "rgba(0,0,0,0.12)"); topG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topG; ctx.fillRect(0, 0, 128, 7);
 
-      const botG = ctx.createLinearGradient(0, 128, 0, 121);
-      botG.addColorStop(0, "rgba(0,0,0,0.14)"); botG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = botG; ctx.fillRect(0, 121, 128, 7);
+      const botG = ctx.createLinearGradient(0, 128, 0, 120);
+      botG.addColorStop(0, "rgba(0,0,0,0.16)"); botG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = botG; ctx.fillRect(0, 120, 128, 8);
 
       const farG = isBack
-        ? ctx.createLinearGradient(0, 0, 6, 0)
-        : ctx.createLinearGradient(128, 0, 122, 0);
-      farG.addColorStop(0, "rgba(0,0,0,0.11)"); farG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = farG; ctx.fillRect(isBack ? 0 : 122, 0, 6, 128);
+        ? ctx.createLinearGradient(0, 0, 7, 0)
+        : ctx.createLinearGradient(128, 0, 121, 0);
+      farG.addColorStop(0, "rgba(0,0,0,0.12)"); farG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = farG; ctx.fillRect(isBack ? 0 : 121, 0, 7, 128);
 
       const tex = new THREE.CanvasTexture(c);
       tex.channel = 0;
       return tex;
     }
 
-    /* 书脊圆柱微弧 AO 贴图：加强左右书缝立体收暗，彻底消除浅色书脊连成荧光灯管感 */
+    /* 书脊圆柱微弧 AO 贴图：仿 Stripe 紧排书缝间的厚实暗影，让每本厚书脊独立成块 */
     function createSpineAOTexture() {
       const c = document.createElement("canvas");
       c.width = 64;
       c.height = 128;
       const ctx = c.getContext("2d");
       const g = ctx.createLinearGradient(0, 0, 64, 0);
-      g.addColorStop(0, "#b8b8b8");
-      g.addColorStop(0.14, "#f0f0f0");
-      g.addColorStop(0.5, "#fcfbf9");
-      g.addColorStop(0.86, "#ededed");
-      g.addColorStop(1, "#b2b2b2");
+      g.addColorStop(0, "#949494");
+      g.addColorStop(0.14, "#e8e8e8");
+      g.addColorStop(0.5, "#fbfaf7");
+      g.addColorStop(0.86, "#e4e4e4");
+      g.addColorStop(1, "#8e8e8e");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 64, 128);
 
-      const topG = ctx.createLinearGradient(0, 0, 0, 8);
-      topG.addColorStop(0, "rgba(0,0,0,0.18)"); topG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = topG; ctx.fillRect(0, 0, 64, 8);
-      const botG = ctx.createLinearGradient(0, 128, 0, 120);
-      botG.addColorStop(0, "rgba(0,0,0,0.20)"); botG.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = botG; ctx.fillRect(0, 120, 64, 8);
+      const topG = ctx.createLinearGradient(0, 0, 0, 9);
+      topG.addColorStop(0, "rgba(0,0,0,0.20)"); topG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topG; ctx.fillRect(0, 0, 64, 9);
+      const botG = ctx.createLinearGradient(0, 128, 0, 119);
+      botG.addColorStop(0, "rgba(0,0,0,0.22)"); botG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = botG; ctx.fillRect(0, 119, 64, 9);
 
       const tex = new THREE.CanvasTexture(c);
       tex.channel = 0;
       return tex;
     }
 
-    /* 极速精装压痕槽凹凸贴图（无像素循环，首屏生成 <0.2ms） */
+    /* 轻量 128×128 亚麻布/棉纸纤维微纹理 + 精装压痕槽凹凸贴图（<1.5ms 极速生成，彻底去塑料光滑感！） */
+    function createLinenBumpTexture(seedInit = 5171) {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext("2d");
+      const img = ctx.createImageData(128, 128);
+      const d = img.data;
+      let seed = seedInit;
+      for (let y = 0; y < 128; y++) {
+        for (let x = 0; x < 128; x++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const grain = ((seed >>> 24) % 24) - 12;
+          const weave = ((x & 1) ? 5 : -5) + ((y & 1) ? 4 : -4);
+          const v = clamp(128 + grain + weave, 80, 176);
+          const idx = (y * 128 + x) * 4;
+          d[idx] = d[idx + 1] = d[idx + 2] = v;
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 5);
+      return tex;
+    }
+
     function createCoverBumpTexture(isBack = false) {
       const c = document.createElement("canvas");
       c.width = 128;
-      c.height = 4;
+      c.height = 128;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#808080";
-      ctx.fillRect(0, 0, 128, 4);
+      const img = ctx.createImageData(128, 128);
+      const d = img.data;
+      let seed = isBack ? 9187 : 4219;
+      for (let y = 0; y < 128; y++) {
+        for (let x = 0; x < 128; x++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const grain = ((seed >>> 24) % 22) - 11;
+          const weave = ((x & 1) ? 4 : -4) + ((y & 1) ? 3 : -3);
+          const v = clamp(128 + grain + weave, 82, 174);
+          const idx = (y * 128 + x) * 4;
+          d[idx] = d[idx + 1] = d[idx + 2] = v;
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
 
-      const gx = isBack ? 122 : 6;
-      const groove = ctx.createLinearGradient(gx - 3, 0, gx + 3, 0);
+      // 靠近书脊的立体双压痕沟槽（Hinge Groove）
+      const gx = isBack ? 121 : 7;
+      const groove = ctx.createLinearGradient(gx - 3, 0, gx + 4, 0);
       groove.addColorStop(0, "rgba(128,128,128,0)");
-      groove.addColorStop(0.32, "rgba(48,48,48,0.92)");
-      groove.addColorStop(0.60, "rgba(210,210,210,0.78)");
+      groove.addColorStop(0.30, "rgba(28,28,28,0.95)");
+      groove.addColorStop(0.58, "rgba(224,224,224,0.85)");
       groove.addColorStop(1, "rgba(128,128,128,0)");
       ctx.fillStyle = groove;
-      ctx.fillRect(gx - 3, 0, 6, 4);
+      ctx.fillRect(gx - 3, 0, 7, 128);
 
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.ClampToEdgeWrapping;
@@ -1117,6 +1308,7 @@
     const spineAOTex   = createSpineAOTexture();
     const frontBumpTex = createCoverBumpTexture(false);
     const backBumpTex  = createCoverBumpTexture(true);
+    const spineBumpTex = createLinenBumpTexture(7331);
     const boardInnerMat = new THREE.MeshStandardMaterial({
       color: 0xdcd6cb, roughness: 0.96, metalness: 0
     });
@@ -1128,9 +1320,9 @@
       const ctx = c.getContext("2d");
       ctx.fillStyle = "#ece6da";
       ctx.fillRect(0, 0, c.width, c.height);
-      const count = 30;
+      const count = 32;
       for (let i = 0; i < count; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "#dfd8ca" : "#f0ebe1";
+        ctx.fillStyle = i % 2 === 0 ? "#ded7c9" : "#f1ece2";
         if (horizontal) ctx.fillRect(0, (i / count) * c.height, c.width, c.height / count);
         else ctx.fillRect((i / count) * c.width, 0, c.width / count, c.height);
       }
@@ -1148,38 +1340,8 @@
       return tex;
     }
 
-    function createObliqueShadowTexture() {
-      const c = document.createElement("canvas");
-      c.width = 128;
-      c.height = 128;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0, 0, 128, 128);
-      const grad = ctx.createLinearGradient(0, 0, 0, 128);
-      grad.addColorStop(0, "rgba(0, 0, 0, 0.34)");
-      grad.addColorStop(0.18, "rgba(0, 0, 0, 0.22)");
-      grad.addColorStop(0.55, "rgba(0, 0, 0, 0.08)");
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(10, 0, 108, 128);
-      ctx.globalCompositeOperation = "destination-in";
-      const mask = ctx.createLinearGradient(0, 0, 128, 0);
-      mask.addColorStop(0, "rgba(0,0,0,0)");
-      mask.addColorStop(0.14, "rgba(0,0,0,1)");
-      mask.addColorStop(0.86, "rgba(0,0,0,1)");
-      mask.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = mask;
-      ctx.fillRect(0, 0, 128, 128);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
     const pagesSideMat = new THREE.MeshStandardMaterial({ map: createPagesTexture(false), roughness: 0.96, metalness: 0 });
     const pagesCapMat  = new THREE.MeshStandardMaterial({ map: createPagesTexture(true),  roughness: 0.96, metalness: 0 });
-    const shadowGeo = new THREE.PlaneGeometry(1, 1);
-    shadowGeo.translate(0, -0.5, 0);
-    shadowGeo.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, -0.42, 0, 0, 0));
-    const shadowTex = createObliqueShadowTexture();
 
     /* ==================== 离屏解码 + 分帧上传纹理池（首屏秒开零卡顿，斜角文字 16x 锐利） ==================== */
     const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
@@ -1414,7 +1576,8 @@
         const targetVisibleHeight = targetVisibleWidth / camera.aspect;
         camZ = Math.max(8.4, (targetVisibleHeight * 0.5) / tanHalfFov);
       } else {
-        const targetVisibleHeight = BOOK_H / 0.54;
+        // Stripe Press 桌面端大精装比例：单书占视口高度 ~65%，1440px 恰好呈现左 5 + 中 1 + 右 5 = 11 本
+        const targetVisibleHeight = BOOK_H / 0.65;
         camZ = (targetVisibleHeight * 0.5) / tanHalfFov;
       }
       camera.position.set(0, 0, camZ);
@@ -1438,7 +1601,7 @@
       // 让详情页 3D 书优雅占满展台高度的 ~68%（不顶边框、大气居中）
       const desiredBookPxH = Math.min(stageRect.height * (mobile ? 0.68 : 0.72), stageRect.width * 1.05);
       const baseBookPxHAtHero = (BOOK_H / visHAtHero) * vh;
-      const stageScale = clamp(desiredBookPxH / Math.max(1, baseBookPxHAtHero), 0.78, 1.18);
+      const stageScale = clamp(desiredBookPxH / Math.max(1, baseBookPxHAtHero), 0.72, 1.18);
 
       let shelfY;
       if (mobile) {
@@ -1450,7 +1613,7 @@
           ctrlEl.style.top = `${Math.round(bookBottomPx + 48)}px`;
         }
       } else {
-        shelfY = -visH * 0.045;
+        shelfY = -visH * 0.042;
       }
 
       layoutMetrics = {
@@ -1460,12 +1623,12 @@
         stageScale,
         stageRect,
         pxPerBook: mobile
-          ? Math.max(54, (BOOK_D + 0.045) * pxPerUnit * 1.45)
-          : Math.max(66, (BOOK_D + 0.09) * pxPerUnit * 1.35),
+          ? Math.max(58, (BOOK_D + 0.036) * pxPerUnit * 1.55)
+          : Math.max(76, (BOOK_D + 0.048) * pxPerUnit * 1.35),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
-        gap: mobile ? 0.055 : 0.095,
-        activePad: mobile ? 0.085 : 0.26,
+        gap: mobile ? 0.036 : 0.048,
+        activePad: mobile ? 0.16 : 0.24,
         visW,
         visH
       };
@@ -1495,32 +1658,34 @@
         titleRibbon.appendChild(item);
         ribbonEls[idx] = item;
 
-        // 2. 轻量哑光纸面标准材质（高帧率 60/120fps + 自然无荧光 + 占位色与书脊一致，加载瞬间无白块闪烁）
+        // 2. 亚麻棉纸微纹精装材质（微颗粒凹凸 + 双压痕槽 AO + 真实 3D 投射软阴影，彻底去塑料感）
         const spineColor = book.theme?.spineBg || "#d8d4cc";
         const frontMat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(spineColor),
-          roughness: 0.94,
+          roughness: 0.93,
           metalness: 0.0,
           aoMap: frontAOTex,
           aoMapIntensity: 0.95,
           bumpMap: frontBumpTex,
-          bumpScale: 0.012
+          bumpScale: 0.022
         });
         const spineMat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(spineColor),
-          roughness: 0.95,
+          roughness: 0.94,
           metalness: 0.0,
           aoMap: spineAOTex,
-          aoMapIntensity: 1.0
+          aoMapIntensity: 1.0,
+          bumpMap: spineBumpTex,
+          bumpScale: 0.018
         });
         const backMat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(spineColor),
-          roughness: 0.95,
+          roughness: 0.94,
           metalness: 0.0,
           aoMap: backAOTex,
           aoMapIntensity: 0.95,
           bumpMap: backBumpTex,
-          bumpScale: 0.012
+          bumpScale: 0.022
         });
         const spineEdgeMat = new THREE.MeshStandardMaterial({
           color: new THREE.Color(spineColor),
@@ -1532,17 +1697,20 @@
         mesh.userData.bookIdx = idx;
         mesh.visible = false;
 
-        // 硬壳外沿统一采用本书封面/布面同色（深色精装书不再露白纸边），仅内侧衬纸用 boardInnerMat
+        // 硬壳外沿统一采用本书封面/布面同色，并开启真实 3D 投射阴影
         const frontBoard = new THREE.Mesh(frontBoardGeo, [spineEdgeMat, spineEdgeMat, spineEdgeMat, spineEdgeMat, frontMat, boardInnerMat]);
         frontBoard.position.set(BOARD_T * 0.5, 0, (BOOK_D - BOARD_T) * 0.5);
+        frontBoard.castShadow = true;
         mesh.add(frontBoard);
 
         const backBoard = new THREE.Mesh(backBoardGeo, [spineEdgeMat, spineEdgeMat, spineEdgeMat, spineEdgeMat, boardInnerMat, backMat]);
         backBoard.position.set(BOARD_T * 0.5, 0, -(BOOK_D - BOARD_T) * 0.5);
+        backBoard.castShadow = true;
         mesh.add(backBoard);
 
         const spineBoard = new THREE.Mesh(spineBoardGeo, [boardInnerMat, spineMat, spineEdgeMat, spineEdgeMat, spineEdgeMat, spineEdgeMat]);
         spineBoard.position.x = -(BOOK_W - BOARD_T) * 0.5;
+        spineBoard.castShadow = true;
         mesh.add(spineBoard);
 
         const pageBlock = new THREE.Mesh(pageBlockGeo, [pagesSideMat, boardInnerMat, pagesCapMat, pagesCapMat, boardInnerMat, boardInnerMat]);
@@ -1551,19 +1719,8 @@
 
         shelfGroup.add(mesh);
 
-        const shadowMat = new THREE.MeshBasicMaterial({
-          map: shadowTex,
-          transparent: true,
-          opacity: 0.9,
-          depthWrite: false
-        });
-        const shadow = new THREE.Mesh(shadowGeo, shadowMat);
-        shadow.renderOrder = -10;
-        shadow.visible = false;
-        shelfGroup.add(shadow);
-
         bookItems.push({
-          idx, mesh, shadow, frontMat, spineMat, backMat, shadowMat,
+          idx, mesh, frontMat, spineMat, backMat,
           loadedFront: false, loadedSpine: false, loadedBack: false
         });
       });
@@ -1582,7 +1739,7 @@
         const article = document.createElement("article");
         article.className = "detail-book-entry";
         article.dataset.idx = idx;
-        const entryInk = book.theme?.ink || "#FAF5EB";
+        const entryInk = getMuseumTheme(book).ink;
         article.style.setProperty("--entry-ink", entryInk);
         article.style.setProperty("--entry-ink-rgb", hexToRgbTriplet(entryInk));
 
@@ -1715,7 +1872,7 @@
     function setStagePlate(which, idx) {
       const book = BOOKS[idx];
       if (!book) return;
-      const ground = book.theme?.ground || "#18181a";
+      const { ground } = getMuseumTheme(book);
       const rgb = hexToRgbTriplet(ground);
       if (which === "A") {
         if (plateAIdx === idx) return;
@@ -1737,14 +1894,13 @@
       entryEls.forEach((el, i) => el.classList.toggle("is-entry-stagger", i === idx));
     }
 
-    /* ==================== 主题色与标题带同步 ==================== */
+    /* ==================== 主题色与标题带同步（详情页采用低饱和美术馆色，书架页保持暖米白典藏纸墙） ==================== */
     function applyTheme(idx) {
       const book = BOOKS[idx];
       if (!book) return;
       activeIdx = idx;
 
-      const ground = book.theme?.ground || "#18181A";
-      const ink = book.theme?.ink || "#EBE5D8";
+      const { ground, ink } = getMuseumTheme(book);
       document.documentElement.style.setProperty("--book-ground", ground);
       document.documentElement.style.setProperty("--book-ground-rgb", hexToRgbTriplet(ground));
       document.documentElement.style.setProperty("--book-ink", ink);
@@ -2611,11 +2767,21 @@
       const vh = window.innerHeight;
 
       if (state === "settled") {
-        // ==================== 详情阅读态（单帧零浪费：只渲染当前书 A + 可选推幕书 B，并用硬件 Scissor 完美分界！） ====================
+        // ==================== 详情阅读态（单帧零浪费：只渲染当前书 A + 可选推幕书 B，真实软影严丝合缝落在油画画框内！） ====================
         for (let i = 0; i < bookItems.length; i++) {
           bookItems[i].mesh.visible = false;
-          bookItems[i].shadow.visible = false;
         }
+        const detailShadowZ = -0.52;
+        const depthRatioShadow = (camera.position.z - detailShadowZ) / camera.position.z;
+        const visHShadow = layoutMetrics.visH * depthRatioShadow;
+        const visWShadow = visHShadow * camera.aspect;
+        const sr = layoutMetrics.stageRect;
+        const shCenterX = (((sr.left + sr.width * 0.5) - vw * 0.5) / vw) * visWShadow;
+        const shCenterY = ((vh * 0.5 - (sr.top + sr.height * 0.5)) / vh) * visHShadow;
+        wallShadowPlane.position.set(shCenterX, shCenterY, detailShadowZ);
+        wallShadowPlane.scale.set((sr.width / vw) * visWShadow, (sr.height / vh) * visHShadow, 1);
+        wallShadowMat.opacity = 0.20;
+        wallShadowPlane.visible = true;
 
         const heroIdx = scrollState.isMidBoundary ? scrollState.pairIdx : activeIdx;
         const heroItem = bookItems[heroIdx];
@@ -2701,39 +2867,56 @@
         return;
       }
 
-      // ==================== 书架态 & 进退详情过渡态 ====================
+      // ==================== 书架态 & 进退详情过渡态（Stripe 恒定总宽零乱动轨道 + Z 轴前浮避让 + 真实 3D 墙面软影） ====================
       const centerIdx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
-      const visRadius = isMobile() ? 5 : 13;
+      const visRadius = isMobile() ? 4 : 8;
       const minI = Math.max(0, centerIdx - visRadius);
       const maxI = Math.min(BOOKS.length - 1, centerIdx + visRadius);
-
-      const opens = shelfOpensArr;
-      const rotYs = shelfRotYsArr;
-      const hws = shelfHwsArr;
-      for (let i = minI; i <= maxI; i++) {
-        const o = smoothstep(1 - Math.abs(i - scrollPos));
-        const ry = lerp(Math.PI * 0.5, 0.13, o);
-        opens[i] = o;
-        rotYs[i] = ry;
-        hws[i] = halfWidthForRotY(ry);
-      }
 
       const baseIdx = clamp(Math.floor(scrollPos), minI, maxI);
       const nextIdx = Math.min(maxI, baseIdx + 1);
       const frac = clamp01(scrollPos - baseIdx);
+      const s = smoothstep(frac);
 
+      const standingW = BOOK_D + gap;
+      const openW = BOOK_W + activePad;
+      const extraW = openW - standingW;
+
+      // 恒定总宽槽位：slotA + slotB ≡ standingW + openW（常数！），所以左右所有旁书只做平稳匀速滑动、0 抽搐乱晃！
+      const oA = nextIdx === baseIdx ? 1 : (1 - s);
+      const oB = nextIdx === baseIdx ? 0 : s;
+      const slotA = standingW + oA * extraW;
+      const slotB = standingW + oB * extraW;
+
+      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，全程 0°~90° 3D 零碰撞！
+      const uA = clamp01(s / 0.5);
+      const uB = clamp01((s - 0.5) / 0.5);
+      const rotOpenA = nextIdx === baseIdx ? 1 : Math.pow(1 - uA, 1.65);
+      const rotOpenB = nextIdx === baseIdx ? 0 : Math.pow(uB, 1.65);
+
+      const leftEdgeOfBase = -openW * 0.5 - (nextIdx === baseIdx ? 0 : s * standingW);
       const xs = shelfXsArr;
-      const stepBase = hws[baseIdx] + hws[nextIdx] + gap + (opens[baseIdx] + opens[nextIdx]) * activePad * 0.5;
-      xs[baseIdx] = -frac * stepBase;
-      if (nextIdx !== baseIdx) xs[nextIdx] = (1 - frac) * stepBase;
+      const opens = shelfOpensArr;
+      const rotYs = shelfRotYsArr;
 
-      for (let i = nextIdx + 1; i <= maxI; i++) {
-        const pad = Math.max(opens[i - 1], opens[i]) * activePad;
-        xs[i] = xs[i - 1] + hws[i - 1] + hws[i] + gap + pad;
-      }
-      for (let i = baseIdx - 1; i >= minI; i--) {
-        const pad = Math.max(opens[i + 1], opens[i]) * activePad;
-        xs[i] = xs[i + 1] - (hws[i + 1] + hws[i] + gap + pad);
+      for (let i = minI; i <= maxI; i++) {
+        if (i < baseIdx) {
+          xs[i] = leftEdgeOfBase - (baseIdx - i - 0.5) * standingW;
+          opens[i] = 0;
+          rotYs[i] = Math.PI * 0.5;
+        } else if (i === baseIdx) {
+          xs[i] = leftEdgeOfBase + slotA * 0.5;
+          opens[i] = rotOpenA;
+          rotYs[i] = lerp(Math.PI * 0.5, 0.015, rotOpenA);
+        } else if (i === nextIdx) {
+          xs[i] = leftEdgeOfBase + slotA + slotB * 0.5;
+          opens[i] = rotOpenB;
+          rotYs[i] = lerp(Math.PI * 0.5, 0.015, rotOpenB);
+        } else {
+          xs[i] = leftEdgeOfBase + slotA + slotB + (i - nextIdx - 0.5) * standingW;
+          opens[i] = 0;
+          rotYs[i] = Math.PI * 0.5;
+        }
       }
 
       const dropTravelY = Math.max(6.8, layoutMetrics.visH * 0.95);
@@ -2743,15 +2926,14 @@
         const it = bookItems[i];
         if (i < minI || i > maxI) {
           it.mesh.visible = false;
-          it.shadow.visible = false;
           continue;
         }
 
         const isHero = i === activeIdx;
         const o = opens[i];
         const shelfRotY = rotYs[i];
-        // 前缘精确齐平在 Z=0（展开主角书优雅前浮 +0.18，绝不再被两侧站立书脊挡角碰撞！）
-        const shelfPosZ = -halfDepthForRotY(shelfRotY) + o * 0.18;
+        // 站立书脊齐平于书架前沿 Z=0；主角书展开后优雅前浮 +0.30（自然投出比旁书更低更柔的 Stripe 同款墙面软影！）
+        const shelfPosZ = -halfDepthForRotY(shelfRotY) + o * 0.30;
 
         if (isHero) {
           it.mesh.visible = true;
@@ -2765,8 +2947,8 @@
             lerp(shelfRotY, HERO_POSE.ry, easeHero),
             lerp(0, HERO_POSE.rz, easeHero)
           );
-          const s = lerp(1, stageScale, easeHero);
-          it.mesh.scale.set(s, s, s);
+          const sc = lerp(1, stageScale, easeHero);
+          it.mesh.scale.set(sc, sc, sc);
         } else {
           const dist = Math.min(7, Math.max(0, Math.abs(i - activeIdx) - 1));
           const delayMs = dist * SIB_STAGGER;
@@ -2789,18 +2971,12 @@
           it.mesh.rotation.set(0, shelfRotY, 0);
           it.mesh.scale.set(1, 1, 1);
         }
-
-        const bookShadowAlpha = isHero ? shadowAlpha : shadowAlpha * (1 - clamp01((shelfY - it.mesh.position.y) / 1.8));
-        if (bookShadowAlpha > 0.01 && it.mesh.visible) {
-          it.shadow.visible = true;
-          it.shadow.scale.set(hws[i] * 2.02, lerp(0.95, 1.18, o), 1);
-          // 投影锚定在书架前沿底部（Z ≈ -0.02），每本书按序号微错 0.0012 杜绝 Z-Fighting 闪烁
-          it.shadow.position.set(it.mesh.position.x, it.mesh.position.y - BOOK_H * 0.5 + 0.02, o * 0.14 - 0.02 - i * 0.0012);
-          it.shadowMat.opacity = clamp01(bookShadowAlpha) * lerp(0.82, 0.94, o);
-        } else {
-          it.shadow.visible = false;
-        }
       }
+
+      wallShadowPlane.position.set(0, 0, -BOOK_W - 0.08);
+      wallShadowPlane.scale.set(36, 18, 1);
+      wallShadowMat.opacity = 0.22 * clamp01(shadowAlpha);
+      wallShadowPlane.visible = shadowAlpha > 0.01;
 
       if (trans.sibMode === "dropping" && allSiblingsDone) trans.sibMode = "down";
       else if (trans.sibMode === "rising" && allSiblingsDone) trans.sibMode = "up";
@@ -2836,11 +3012,10 @@
         scrollPos = startIdx;
         scrollTarget = startIdx;
 
-        // 设定初始主题色（但不重复触发纹理加载）
+        // 设定初始详情主题色（书架默认展示暖米白典藏纸墙，进详情再切换）
         activeIdx = startIdx;
         const startBook = BOOKS[startIdx];
-        const ground = startBook.theme?.ground || "#18181A";
-        const ink = startBook.theme?.ink || "#EBE5D8";
+        const { ground, ink } = getMuseumTheme(startBook);
         document.documentElement.style.setProperty("--book-ground", ground);
         document.documentElement.style.setProperty("--book-ground-rgb", hexToRgbTriplet(ground));
         document.documentElement.style.setProperty("--book-ink", ink);
@@ -2899,6 +3074,12 @@
         scrollPos = pos;
         scrollTarget = pos;
         scrollVel = 0;
+      },
+      getBookSpan: (leftIdx, rightIdx) => {
+        const a = bookItems[leftIdx]?.mesh;
+        const b = bookItems[rightIdx]?.mesh;
+        if (!a || !b) return null;
+        return +(b.position.x - a.position.x).toFixed(4);
       },
       checkShelfCollisions: () => {
         const visible = bookItems.filter((it) => it.mesh.visible);

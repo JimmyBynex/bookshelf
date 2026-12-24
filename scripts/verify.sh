@@ -58,15 +58,22 @@ try {
   assert(deskShelf.left1.hasFront && deskShelf.left1.hasSpine, "Left-side shelf books have front + spine loaded");
   assert(deskShelf.restCollisions.length === 0, "Desktop resting shelf zero 3D collisions");
 
-  // Mid-turn 3D collision sweep (2.25, 2.50, 2.75)
+  // Mid-turn 3D collision & zero-wobble constant-span sweep (2.0, 2.25, 2.50, 2.75, 3.0)
   const midTurnHits = [];
-  for (const pos of [2.25, 2.5, 2.75]) {
+  const outerSpans = [];
+  for (const pos of [2.0, 2.25, 2.5, 2.75, 3.0]) {
     await page.evaluate((p) => window.__bookshelfDebug.setShelfPos(p), pos);
     await page.waitForTimeout(80);
-    const hits = await page.evaluate(() => window.__bookshelfDebug.checkShelfCollisions());
-    if (hits.length) midTurnHits.push({ pos, hits });
+    const res = await page.evaluate(() => ({
+      hits: window.__bookshelfDebug.checkShelfCollisions(),
+      span: window.__bookshelfDebug.getBookSpan(0, 5)
+    }));
+    if (res.hits.length) midTurnHits.push({ pos, hits: res.hits });
+    outerSpans.push(res.span);
   }
+  const spanDrift = Math.max(...outerSpans) - Math.min(...outerSpans);
   assert(midTurnHits.length === 0, "Desktop mid-turn (0.25/0.50/0.75) zero 3D collisions");
+  assert(spanDrift < 0.002, "Surrounding books rock-steady constant span during turn (drift " + spanDrift.toFixed(4) + ")");
   await page.evaluate(() => window.__bookshelfDebug.setShelfPos(2));
   await page.waitForTimeout(120);
 
