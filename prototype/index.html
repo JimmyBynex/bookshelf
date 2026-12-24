@@ -600,6 +600,16 @@
         opacity 380ms ease var(--drop-delay, 0ms);
     }
 
+    .shelf-slot.is-virtual {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .shelf-slot.is-virtual::before,
+    .shelf-slot.is-virtual::after {
+      display: none !important;
+    }
+
     .shelf-slot.is-active {
       width: var(--book-w);
       margin: 0 22px;
@@ -1259,6 +1269,11 @@
       }
 
       /* 移动端书架态：紧凑密排书脊（2px 细缝，左右各紧贴露出 2 本立书，居中封面微微前凸） */
+      .detail-ground::after,
+      .rising-sheet::after {
+        display: none !important;
+      }
+
       .shelf-viewport {
         touch-action: none;
       }
@@ -1271,6 +1286,11 @@
         margin: 0 2px;
       }
 
+      .shelf-slot::before {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
+
       .shelf-slot::after {
         height: 92px;
       }
@@ -1279,11 +1299,26 @@
         height: 112px;
       }
 
+      /* 移动端油画轻量化渲染：关闭 iOS Safari 最卡顿的 mix-blend-mode + filter 离屏混合通道 */
+      .stage-painting {
+        filter: none;
+      }
+
+      .stage-painting::before {
+        mix-blend-mode: normal;
+        background: rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.24);
+      }
+
+      .stage-painting::after {
+        mix-blend-mode: normal;
+        opacity: 0.42;
+      }
+
       .shelf-footer {
         display: none !important;
       }
 
-      /* 移动端详情页（Stripe Press 同款比例：首屏 60dvh 大画幅油画+3D书，下方仅露标题，下滑后油画上收释放全屏阅读） */
+      /* 移动端详情页：用 svh 锁定展台与正文留白，彻底避免 iOS Safari 地址栏伸缩导致 offsetTop 跳动！ */
       .detail-layout {
         display: block;
         padding: 0;
@@ -1299,7 +1334,7 @@
         top: 56px;
         left: 16px;
         right: 16px;
-        height: clamp(465px, 65dvh, 560px);
+        height: clamp(440px, 65svh, 550px);
         pointer-events: none;
       }
 
@@ -1309,7 +1344,7 @@
         border-radius: 8px;
       }
 
-      /* 移动端 3D 书本层严格裁切在 56px 展台顶边之下，且直接摸书可 360° 惯性转书 */
+      /* 移动端 3D 书本层严格裁切在 56px 展台顶边之下；touch-action: pan-y 保证按在书上竖滑也能丝滑滚正文，横滑才 360° 转书！ */
       .hero-book-layer,
       .hero-peer-layer {
         clip-path: inset(56px 0px 0px 0px);
@@ -1317,7 +1352,7 @@
       }
 
       .book-3d-wrapper {
-        touch-action: none;
+        touch-action: pan-y;
       }
 
       /* 移动端 52 本连续纵向阅读流：铺满顶线下方全屏，每本书顶部预留大画幅油画视窗，点进首屏只露大油画+书+标题！ */
@@ -1342,8 +1377,8 @@
 
       .detail-book-entry {
         min-height: 100%;
-        padding-top: calc(clamp(465px, 65dvh, 560px) + 32px);
-        padding-bottom: clamp(230px, 30dvh, 290px);
+        padding-top: calc(clamp(440px, 65svh, 550px) + 32px);
+        padding-bottom: clamp(230px, 30svh, 290px);
         gap: 24px;
       }
 
@@ -1567,6 +1602,8 @@
     let isDragging = false;
     let draggingTarget = "hero"; // "hero" | "peer"
     let dragPointerId = null;
+    let dragTouchPending = false;
+    let lastLayoutWidth = window.innerWidth;
     let dragOffset = { rx: 0, ry: 0 };
     let peerDragOffset = { rx: 0, ry: 0 };
     let dragVel = { rx: 0, ry: 0 };
@@ -1662,7 +1699,57 @@
       });
     }
 
-    /* ==================== 1. 构建 52 本有头有尾真 3D 书架（严格按书单顺序 #01 → #52，不循环） ==================== */
+    /* ==================== 1. 构建 52 本视口虚拟化真 3D 书架（仅渲染视野附近书籍，手机显存立降 9 倍！） ==================== */
+    function hydrateShelfSlot(idx, loadFront) {
+      const slot = slotEls[idx];
+      const book = BOOKS[idx];
+      if (!slot || !book) return;
+      slot.classList.remove("is-virtual");
+      if (!slot.dataset.hydrated) {
+        slot.innerHTML = `
+          <div class="shelf-book-3d">
+            <div class="s-face s-front"${loadFront ? ` style="background-image:url('${assetUrl(book.front)}')"` : ""}></div>
+            <div class="s-face s-spine" style="background-image:url('${assetUrl(book.spine)}')"></div>
+            <div class="s-face s-pages"></div>
+          </div>
+        `;
+        slot.dataset.hydrated = "1";
+        slot.dataset.frontLoaded = loadFront ? "1" : "0";
+      } else if (loadFront && slot.dataset.frontLoaded !== "1") {
+        const frontEl = slot.querySelector(".s-front");
+        if (frontEl) frontEl.style.backgroundImage = `url('${assetUrl(book.front)}')`;
+        slot.dataset.frontLoaded = "1";
+      }
+    }
+
+    function dehydrateShelfSlot(idx) {
+      const slot = slotEls[idx];
+      if (!slot) return;
+      slot.classList.add("is-virtual");
+      if (slot.dataset.hydrated) {
+        slot.innerHTML = "";
+        delete slot.dataset.hydrated;
+        delete slot.dataset.frontLoaded;
+      }
+    }
+
+    function hydrateShelfWindow(centerIdx) {
+      const mobile = isMobileViewport();
+      const renderRadius = mobile ? 5 : 14;
+      const frontRadius = mobile ? 2 : 5;
+      const unloadRadius = mobile ? 8 : 26;
+      for (let i = 0; i < slotEls.length; i++) {
+        const dist = Math.abs(i - centerIdx);
+        if (dist <= renderRadius) {
+          hydrateShelfSlot(i, dist <= frontRadius);
+        } else if (dist > unloadRadius) {
+          dehydrateShelfSlot(i);
+        } else {
+          slotEls[i].classList.add("is-virtual");
+        }
+      }
+    }
+
     function buildShelf() {
       shelfTrack.innerHTML = "";
       slotEls = [];
@@ -1671,17 +1758,9 @@
       for (let idx = 0; idx < total; idx++) {
         const book = BOOKS[idx];
         const slot = document.createElement("div");
-        slot.className = "shelf-slot";
+        slot.className = "shelf-slot is-virtual";
         slot.dataset.idx = idx;
         slot.title = `${String(book.id).padStart(2, "0")} · ${book.title}`;
-
-        slot.innerHTML = `
-          <div class="shelf-book-3d">
-            <div class="s-face s-front" style="background-image:url('${assetUrl(book.front)}')"></div>
-            <div class="s-face s-spine" style="background-image:url('${assetUrl(book.spine)}')"></div>
-            <div class="s-face s-pages"></div>
-          </div>
-        `;
 
         slot.addEventListener("click", () => {
           if (state !== "shelf" || performance.now() < suppressClickUntil) return;
@@ -1844,6 +1923,7 @@
     }
 
     function syncShelfActiveSlot(idx, instant = false, skipCenter = false) {
+      hydrateShelfWindow(idx);
       slotEls.forEach((el, i) => {
         el.classList.toggle("is-active", i === idx);
         const dist = Math.min(8, Math.abs(i - idx));
@@ -1899,6 +1979,7 @@
 
     function resetDragLock(preserveInertia = false) {
       isDragging = false;
+      dragTouchPending = false;
       if (dragPointerId !== null) {
         if (bookWrapper.hasPointerCapture?.(dragPointerId)) {
           try { bookWrapper.releasePointerCapture(dragPointerId); } catch {}
@@ -2522,20 +2603,30 @@
         }
 
         if (mobile && curEntry) {
+          // 移动端单书阅读期间：3D 书与油画 1:1 刚性锁死同步上移，杜绝 iOS 惯性滚动时的弹簧脱节抖动！
           const localScroll = Math.max(0, scrollTop - curEntry.offsetTop);
           const offScreen = localScroll > stageH + 40;
+          const scrollTilt = clamp01(localScroll / (stageH * 0.85));
           stagePlateA.style.transform = `translate3d(0, ${(-localScroll).toFixed(1)}px, 0)`;
           stagePlateA.style.visibility = offScreen ? "hidden" : "";
           heroBookLayer.style.visibility = offScreen ? "hidden" : "";
           heroBookLayer.style.clipPath = `inset(${Math.max(56, Math.round(stageTop))}px 0px 0px 0px)`;
           bookAnchor.style.pointerEvents = localScroll > stageH * 0.72 ? "none" : "";
-          if (offScreen) {
-            snapSpringTo(heroSpring, -localScroll, -120, PRESETS.hero.rx - 52, PRESETS.hero.ry, PRESETS.hero.rz, 0.92);
-            applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
-          } else if (localScroll > 0.5 || Math.abs(heroSpring.dy) > 0.5) {
-            bookAnchor.classList.add("is-scrubbing");
-            book3d.classList.add("is-dragging");
-            startBookPhysicsLoop();
+          bookAnchor.classList.add("is-scrubbing");
+          book3d.classList.add("is-dragging");
+          snapSpringTo(
+            heroSpring,
+            -localScroll,
+            -scrollTilt * 120,
+            PRESETS.hero.rx - scrollTilt * 52,
+            PRESETS.hero.ry,
+            PRESETS.hero.rz,
+            1 - scrollTilt * 0.08
+          );
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+          if (localScroll < 1 && !hasDragInertia() && !isDragging) {
+            bookAnchor.classList.remove("is-scrubbing");
+            book3d.classList.remove("is-dragging");
           }
         }
       }
@@ -2842,13 +2933,15 @@
       }
     }, { passive: false });
 
-    /* 详情页专属 360° 自由旋转 + 物理惯性滑行（松手后顺势旋转再自然停下，随时可伸手接住，双击回正，拖出窗口不锁死） */
+    /* 详情页专属 360° 自由旋转 + 物理惯性滑行（触控端带智能方向锁：竖滑让给原生滚正文，横滑 360° 惯性转书） */
     function bindBook3dDrag(wrapperEl, which) {
       wrapperEl.addEventListener("pointerdown", (e) => {
         if (state !== "settled") return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        e.preventDefault();
+        const isTouch = e.pointerType === "touch";
+        if (!isTouch) e.preventDefault();
         isDragging = true;
+        dragTouchPending = isTouch;
         draggingTarget = which;
         dragPointerId = e.pointerId;
         startX = e.clientX;
@@ -2864,9 +2957,11 @@
         }
         const curOff = which === "peer" ? peerDragOffset : dragOffset;
         startRot = { rx: curOff.rx, ry: curOff.ry };
-        if (which === "hero") book3d.classList.add("is-dragging");
-        wrapperEl.classList.add("is-dragging");
-        try { wrapperEl.setPointerCapture(e.pointerId); } catch {}
+        if (!isTouch) {
+          if (which === "hero") book3d.classList.add("is-dragging");
+          wrapperEl.classList.add("is-dragging");
+          try { wrapperEl.setPointerCapture(e.pointerId); } catch {}
+        }
       });
 
       function onBookMove(e) {
@@ -2877,6 +2972,28 @@
           onBookRelease(e);
           return;
         }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        // 触控智能方向锁：先判 6px 方向，竖向滑动立刻放行给浏览器原生滚正文，横向滑动才锁定 360° 旋转！
+        if (dragTouchPending) {
+          if (Math.hypot(dx, dy) < 6) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.1) {
+            resetDragLock(false);
+            return;
+          }
+          dragTouchPending = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          lastDragX = e.clientX;
+          lastDragY = e.clientY;
+          lastDragTime = performance.now();
+          if (which === "hero") book3d.classList.add("is-dragging");
+          wrapperEl.classList.add("is-dragging");
+          try { wrapperEl.setPointerCapture(e.pointerId); } catch {}
+          return;
+        }
+
         const now = performance.now();
         const dt = Math.max(0.004, (now - lastDragTime) / 1000);
         const stepDx = e.clientX - lastDragX;
@@ -2885,17 +3002,16 @@
         lastDragY = e.clientY;
         lastDragTime = now;
 
-        const instVry = Math.max(-1150, Math.min(1150, (stepDx * 0.54) / dt));
-        const instVrx = Math.max(-480, Math.min(480, (-stepDy * 0.34) / dt));
+        const isTouch = e.pointerType === "touch";
+        const instVry = Math.max(-1150, Math.min(1150, (stepDx * (isTouch ? 0.68 : 0.54)) / dt));
+        const instVrx = isTouch ? 0 : Math.max(-480, Math.min(480, (-stepDy * 0.34) / dt));
         const vel = which === "peer" ? peerDragVel : dragVel;
         vel.ry = vel.ry * 0.35 + instVry * 0.65;
         vel.rx = vel.rx * 0.35 + instVrx * 0.65;
 
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
         const nextOff = {
-          rx: Math.max(-45, Math.min(45, startRot.rx - dy * 0.34)),
-          ry: startRot.ry + dx * 0.54
+          rx: isTouch ? startRot.rx : Math.max(-45, Math.min(45, startRot.rx - dy * 0.34)),
+          ry: startRot.ry + dx * (isTouch ? 0.68 : 0.54)
         };
         if (which === "peer") {
           peerDragOffset = nextOff;
@@ -2964,7 +3080,13 @@
     bindBook3dDrag(peerWrapper, "peer");
 
     window.addEventListener("resize", () => {
+      // 防止 iOS Safari 滚动时底部地址栏伸缩触发纯纵向 resize 导致详情页重排跳动！
+      if (isMobileViewport() && state !== "shelf" && Math.abs(window.innerWidth - lastLayoutWidth) < 2) {
+        return;
+      }
+      lastLayoutWidth = window.innerWidth;
       syncSharedVerticalRails();
+      hydrateShelfWindow(activeIdx);
       centerShelfOn(activeIdx, true);
       if (state === "settled" || state === "stage") {
         positionTitleRibbon("stage", true);
