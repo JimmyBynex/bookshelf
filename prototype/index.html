@@ -248,7 +248,7 @@
     }
 
     .ribbon-name {
-      font-size: clamp(38px, 4.4vw, 62px);
+      font-size: clamp(40px, 4.6vw, 66px);
       font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.06;
@@ -1741,10 +1741,10 @@
 
       let tx = -centerX;
       if (!isMobile() && stageEase > 0.001) {
-        // 桌面端进详情：标题沿同一水平线顺滑滑到左侧展台左对齐
-        const targetLeftPx = layoutMetrics.stageRect.left || 36;
-        const itemLeft = cachedRibbonCenters[activeIdx]?.left ?? centerX;
-        const detailTx = targetLeftPx - window.innerWidth * 0.5 - itemLeft;
+        // 桌面端进详情：标题沿同一水平线顺滑滑到左侧背景油画的正上方居中
+        const stageRect = layoutMetrics.stageRect;
+        const stageCenterX = stageRect.left + stageRect.width * 0.5;
+        const detailTx = (stageCenterX - window.innerWidth * 0.5) - centerX;
         tx = lerp(tx, detailTx, stageEase);
       }
       titleRibbon.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
