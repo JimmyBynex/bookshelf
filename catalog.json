@@ -1,0 +1,2266 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-23",
+  "site": {
+    "name": "Jason 推荐书架",
+    "description": "杰森 Jason 推荐的 52 本精选书单双端 3D 交互展示站（原视频 50 条，《黑天鹅三部曲》已拆分为 3 本独立书目）。",
+    "curator": "@杰森Jason（抖音号：71087320370）",
+    "sourceVideo": "https://www.douyin.com/user/MS4wLjABAAAATJX5oEerUYmVJZ7peIurePrk35tfTHZvb8FyNdWo9wnZLtmPi5tUV4DZja_IPVs2?from_tab_name=main&modal_id=7640158652757740851",
+    "entryUrl": "/prototype/",
+    "llmGuide": "/llms.txt",
+    "llmFullText": "/llms-full.txt"
+  },
+  "totalBooks": 52,
+  "categories": [
+    {
+      "name": "风险、不确定性与统计识破",
+      "count": 5,
+      "bookIds": [
+        1,
+        2,
+        3,
+        4,
+        49
+      ],
+      "titles": [
+        "黑天鹅",
+        "随机漫步的傻瓜",
+        "反脆弱",
+        "非对称风险",
+        "为什么数据会说谎"
+      ]
+    },
+    {
+      "name": "社会结构、反抗与政治哲学",
+      "count": 12,
+      "bookIds": [
+        5,
+        6,
+        17,
+        18,
+        19,
+        20,
+        27,
+        30,
+        45,
+        46,
+        47,
+        48
+      ],
+      "titles": [
+        "反谷",
+        "弱者的武器",
+        "狂热分子",
+        "人为何物",
+        "公正",
+        "秩序",
+        "正序论",
+        "消费社会",
+        "六论自发性",
+        "暴力拓扑学",
+        "精英的黄昏",
+        "乌托邦年代"
+      ]
+    },
+    {
+      "name": "复杂科学、网络与系统指标",
+      "count": 5,
+      "bookIds": [
+        7,
+        10,
+        11,
+        15,
+        16
+      ],
+      "titles": [
+        "为什么伟大不能被计划",
+        "人类网络",
+        "难逃单调",
+        "复杂",
+        "混沌"
+      ]
+    },
+    {
+      "name": "思维、认知与人文启迪",
+      "count": 4,
+      "bookIds": [
+        8,
+        35,
+        43,
+        51
+      ],
+      "titles": [
+        "人类群星闪耀时",
+        "破圈",
+        "思考，快与慢",
+        "认知觉醒"
+      ]
+    },
+    {
+      "name": "创新、商业叙事与消费机制",
+      "count": 10,
+      "bookIds": [
+        9,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        36,
+        50
+      ],
+      "titles": [
+        "意义革命",
+        "支付战争",
+        "创新及其敌人",
+        "创新的两难",
+        "创新者的窘境",
+        "创新的错觉",
+        "创新的神话",
+        "利益相关者",
+        "钓愚",
+        "谁说商业直觉是天生的"
+      ]
+    },
+    {
+      "name": "奥派经济学、自由秩序与个人主权",
+      "count": 6,
+      "bookIds": [
+        12,
+        13,
+        14,
+        28,
+        44,
+        52
+      ],
+      "titles": [
+        "通往奴役之路",
+        "人的行为",
+        "货币的非国家化",
+        "经济演化：探索一般演化范式",
+        "主权个人",
+        "欧洲你个垃圾"
+      ]
+    },
+    {
+      "name": "经济学与逻辑入门启蒙",
+      "count": 4,
+      "bookIds": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "titles": [
+        "小狗钱钱",
+        "小岛经济学",
+        "牛奶可乐经济学",
+        "逻辑新引"
+      ]
+    },
+    {
+      "name": "科技趋势与媒介批评",
+      "count": 6,
+      "bookIds": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "titles": [
+        "必然",
+        "失控",
+        "科技想要什么",
+        "未来简史",
+        "娱乐至死",
+        "童年的消逝"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "id": 1,
+      "slug": "01_black_swan",
+      "url": "/prototype/?book=1",
+      "title": "黑天鹅",
+      "originalTitle": "The Black Swan: The Impact of the Highly Improbable",
+      "author": "纳西姆·尼古拉斯·塔勒布 著 · 万丹 / 刘宁 译",
+      "isbn13": "978-7-5086-3030-4",
+      "enIsbn13": "9780812973815",
+      "category": "风险、不确定性与统计识破",
+      "jasonNote": "讲烂了、讲了 100 次了，塔勒布「黑天鹅三部曲」之一（与《随机漫步的傻瓜》《反脆弱》同系列），基本上都很值得看。",
+      "summary": "塔勒布拆解了人类对平滑历史与正态分布的盲目迷信：真正决定历史与个人命运的，往往不是平均数，而是极低概率却造成巨大冲击的「黑天鹅」事件。",
+      "keyPoints": [
+        {
+          "topic": "区分平均斯坦与极端斯坦",
+          "detail": "身高体重服从钟形曲线，但财富、畅销书和金融危机都属于赢家通吃的极端斯坦。"
+        },
+        {
+          "topic": "警惕叙事谬误",
+          "detail": "人类大脑天生爱给随机事件强行编造事后因果，把偶然包装成必然。"
+        },
+        {
+          "topic": "拥抱正面黑天鹅",
+          "detail": "无法预测黑天鹅，但可以封死下行亏损、敞开上行收益的敞口。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/01_black_swan/front.jpg",
+        "spine": "/assets/covers/01_black_swan/spine.jpg",
+        "back": "/assets/covers/01_black_swan/back.jpg",
+        "backdrop": "/assets/backdrops/01_black_swan.jpg",
+        "paintingCredit": "Carl Rottmann · Landscape (ca. 1835–45)"
+      },
+      "theme": {
+        "spineBg": "#E6E1D8",
+        "spineInk": "#1A1918",
+        "ground": "#18181A",
+        "ink": "#EBE5D8"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "01b_fooled_by_randomness",
+      "url": "/prototype/?book=2",
+      "title": "随机漫步的傻瓜",
+      "originalTitle": "Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets",
+      "author": "纳西姆·尼古拉斯·塔勒布 著 · 盛逢时 译",
+      "isbn13": "978-7-5086-3467-8",
+      "enIsbn13": "9780812975215",
+      "category": "风险、不确定性与统计识破",
+      "jasonNote": "塔勒布「黑天鹅三部曲」开篇之作，Jason 强烈推荐的塔勒布必读系列之一。",
+      "summary": "塔勒布以华尔街交易员与哲学家的双重视角，揭露人类如何把纯粹的运气误认为实力，以及幸存者偏差与噪音如何在金融市场和人生选择中系统性欺骗我们的直觉。",
+      "keyPoints": [
+        {
+          "topic": "识破幸存者偏差",
+          "detail": "我们只看见舞台上侥幸成功的少数人，却看不见沉默墓地里同样策略的无数失败者。"
+        },
+        {
+          "topic": "区分噪音与信号",
+          "detail": "盯盘频率越高，看到的随机噪音就越多，情绪波动也越容易摧毁长期理性。"
+        },
+        {
+          "topic": "用期望值替代胜率",
+          "detail": "高胜率小赚、低概率爆仓的策略不是稳健，而是把命运押在俄罗斯轮盘赌上。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/01b_fooled_by_randomness/front.jpg",
+        "spine": "/assets/covers/01b_fooled_by_randomness/spine.jpg",
+        "back": "/assets/covers/01b_fooled_by_randomness/back.jpg",
+        "backdrop": "/assets/backdrops/01b_fooled_by_randomness.jpg",
+        "paintingCredit": "Joseph Mallord William Turner · Venice, from the Porch of Madonna della Salute (ca. 1835)"
+      },
+      "theme": {
+        "ground": "#CCA358",
+        "ink": "#121110",
+        "spineBg": "#111113",
+        "spineInk": "#F5F2EA"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "01c_antifragile",
+      "url": "/prototype/?book=3",
+      "title": "反脆弱",
+      "originalTitle": "Antifragile: Things That Gain from Disorder",
+      "author": "纳西姆·尼古拉斯·塔勒布 著 · 雨珂 译",
+      "isbn13": "978-7-5086-4161-4",
+      "enIsbn13": "9780812979688",
+      "category": "风险、不确定性与统计识破",
+      "jasonNote": "塔勒布「黑天鹅三部曲」核心收束作，从识破不确定性走向真正从混乱与波动中获益。",
+      "summary": "风会熄灭蜡烛，却能使火越烧越旺。塔勒布超越「脆弱」与「坚韧」的二分法，提出「反脆弱」结构与杠铃策略，教你打造越受冲击越强大的个人与系统。",
+      "keyPoints": [
+        {
+          "topic": "脆弱、坚韧与反脆弱",
+          "detail": "脆弱怕波动，坚韧抗波动，而反脆弱像肌肉和火焰一样，需要适度压力才能变强。"
+        },
+        {
+          "topic": "杠铃策略",
+          "detail": "把大部分筹码放在极度安全处，同时用极小成本押注高赔率、无上限的非对称机会。"
+        },
+        {
+          "topic": "林迪效应与减法智慧",
+          "detail": "经受住时间考验的事物寿命更长；规避脆弱往往靠「少做什么」而不是过度干预。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/01c_antifragile/front.jpg",
+        "spine": "/assets/covers/01c_antifragile/spine.jpg",
+        "back": "/assets/covers/01c_antifragile/back.jpg",
+        "backdrop": "/assets/backdrops/01c_antifragile.jpg",
+        "paintingCredit": "Thomas Cole · The Oxbow (1836)"
+      },
+      "theme": {
+        "ground": "#B4231C",
+        "ink": "#F0DFC4",
+        "spineBg": "#F4F1EC",
+        "spineInk": "#181716"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "02_skin_in_the_game",
+      "url": "/prototype/?book=4",
+      "title": "非对称风险",
+      "originalTitle": "Skin in the Game: Hidden Asymmetries in Daily Life",
+      "author": "纳西姆·尼古拉斯·塔勒布 著 · 周洛华 译",
+      "isbn13": "978-7-5086-9847-2",
+      "enIsbn13": "9780425284629",
+      "category": "风险、不确定性与统计识破",
+      "jasonNote": "这是塔勒布写的哲学性最好的一本，从根本上讲清楚了人为什么要合作、什么是代理人危机、为什么存在非对称性，还提到《汉谟拉比法典》等内容。",
+      "summary": "作为塔勒布“不确定性系列”的思想收官之作，全书用一条锋利的铁律贯通商业、政治与日常决策：不要听信任何不用为自己建议承担代价的人。",
+      "keyPoints": [
+        {
+          "topic": "汉谟拉比法典的对称性",
+          "detail": "建筑师盖的房子若倒塌致房主身亡，建筑师亦须偿命。这是人类最早消除“收益归己、风险归人”的制度设计。"
+        },
+        {
+          "topic": "识别代理人危机",
+          "detail": "当决策者只拿收益却不承担亏损时，系统必然滑向隐性脆弱。"
+        },
+        {
+          "topic": "切肤之痛检验真理",
+          "detail": "真正的理性不是纸上谈兵，而是敢于把自己押在桌面上接受现实筛选。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/feiduicheng_zh/front.jpg",
+        "spine": "/assets/covers/feiduicheng_zh/spine.jpg",
+        "back": "/assets/covers/feiduicheng_zh/back.jpg",
+        "backdrop": "/assets/backdrops/feiduicheng_oil_d.jpg",
+        "paintingCredit": "古典大气油画定制展台"
+      },
+      "theme": {
+        "ink": "#F4EFE6",
+        "spineInk": "#1A1918",
+        "ground": "#9F3117",
+        "spineBg": "#ECE8E1"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "03_against_the_grain",
+      "url": "/prototype/?book=5",
+      "title": "反谷",
+      "originalTitle": "Against the Grain: A Deep History of the Earliest States",
+      "author": "詹姆斯·C·斯科特 著 · 翁海贞 译",
+      "isbn13": "978-7-5228-0214-5",
+      "enIsbn13": "9780300182910",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "之前讲过，关于人是如何被农业束缚、如何被谷物束缚、如何被可计算和可看见的东西束缚的。",
+      "summary": "斯科特以人类学与考古学证据颠覆了“农业与国家必然代表进步”的传统叙事，揭示早期国家之所以独爱谷物，是因为谷物定时成熟、位于地表、极易被丈量与征税。",
+      "keyPoints": [
+        {
+          "topic": "谷物的可计算性",
+          "detail": "相比根茎作物与渔猎采集，小麦和水稻最容易被国家统计、评估和征收。"
+        },
+        {
+          "topic": "驯化的双向束缚",
+          "detail": "人类驯化了谷物与牲畜，却也反过来被定居农耕、繁重劳役和传染病牢牢驯化。"
+        },
+        {
+          "topic": "「蛮族」的黄金时代",
+          "detail": "国家疆域之外的游牧与山地群体并非落后，而是主动逃避赋税与奴役的自由选择。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/03_against_the_grain/front.jpg",
+        "spine": "/assets/covers/03_against_the_grain/spine.jpg",
+        "back": "/assets/covers/03_against_the_grain/back.jpg",
+        "backdrop": "/assets/backdrops/03_against_the_grain.jpg",
+        "paintingCredit": "Vincent van Gogh · Irises (1890)"
+      },
+      "theme": {
+        "ink": "#EBE8E0",
+        "spineInk": "#1A1918",
+        "ground": "#181715",
+        "spineBg": "#E6E1D8"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "04_weapons_of_the_weak",
+      "url": "/prototype/?book=6",
+      "title": "弱者的武器",
+      "originalTitle": "Weapons of the Weak: Everyday Forms of Peasant Resistance",
+      "author": "詹姆斯·C·斯科特 著 · 郑广怀 等译",
+      "isbn13": "978-7-5447-2055-7",
+      "enIsbn13": "9780300036411",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "教大家如何摸鱼、如何磨洋工来换取自己的自由。",
+      "summary": "斯科特在马来西亚农村田野调查两年的经典之作，指出历史上最普遍的反抗并非轰轰烈烈的起义，而是日常的怠工、装糊涂、暗地讥讽与软性不合作。",
+      "keyPoints": [
+        {
+          "topic": "日常隐蔽反抗",
+          "detail": "正面冲突代价过高，弱者会本能演化出磨洋工、假意顺从等低风险博弈策略。"
+        },
+        {
+          "topic": "公开文本与隐藏文本",
+          "detail": "舞台上维持礼貌服从，私下里却保留着清醒的批判与尊严。"
+        },
+        {
+          "topic": "微小摩擦改变格局",
+          "detail": "千万个体看似微不足道的软抵抗，长期累积足以令庞大的自上而下政策失效。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/04_weapons_of_the_weak/front.jpg",
+        "spine": "/assets/covers/04_weapons_of_the_weak/spine.jpg",
+        "back": "/assets/covers/04_weapons_of_the_weak/back.jpg",
+        "backdrop": "/assets/backdrops/04_weapons_of_the_weak.jpg",
+        "paintingCredit": "Jacques Louis David · The Death of Socrates (1787)"
+      },
+      "theme": {
+        "ink": "#F3E7CC",
+        "spineInk": "#1B1A18",
+        "ground": "#6A432C",
+        "spineBg": "#E1D3CB"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "05_why_greatness_cannot_be_planned",
+      "url": "/prototype/?book=7",
+      "title": "为什么伟大不能被计划",
+      "originalTitle": "Why Greatness Cannot Be Planned: The Myth of the Objective",
+      "author": "肯尼斯·O·斯坦利 / 乔尔·雷曼 著",
+      "isbn13": "978-7-111-72364-6",
+      "enIsbn13": "9783319155234",
+      "category": "复杂科学、网络与系统指标",
+      "jasonNote": "可以理解为对复杂科学启蒙的一本书，讲明白了为什么线性规划、分治法和第一性原理不可能带来涌现和复杂的结构。",
+      "summary": "前 OpenAI 研究员通过演化计算实验证明了一个惊人悖论：越是死盯宏大目标做优化，越容易卡死在局部陷阱；真正伟大的突破往往诞生于放弃目标、追随“新奇性”的踏脚石。",
+      "keyPoints": [
+        {
+          "topic": "目标的欺骗性",
+          "detail": "通往电脑的踏脚石是真空管而不是更快的算盘，直奔目标反而会错过关键拐点。"
+        },
+        {
+          "topic": "新奇性搜索算法",
+          "detail": "只奖励「有趣和新奇」而不设KPI的算法，反而在迷宫与图像生成中击败了目标导向算法。"
+        },
+        {
+          "topic": "寻宝者思维",
+          "detail": "在不确定的创新领域，保护好奇心与探索空间比严密路线图更有价值。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/05_why_greatness_cannot_be_planned/front.jpg",
+        "spine": "/assets/covers/05_why_greatness_cannot_be_planned/spine.jpg",
+        "back": "/assets/covers/05_why_greatness_cannot_be_planned/back.jpg",
+        "backdrop": "/assets/backdrops/05_why_greatness_cannot_be_planned.jpg",
+        "paintingCredit": "Edouard Manet · The Monet Family in Their Garden at Argenteuil (1874)"
+      },
+      "theme": {
+        "spineBg": "#E6E1D8",
+        "spineInk": "#1A1918",
+        "ground": "#252F37",
+        "ink": "#CEDAE2"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "06_sternstunden",
+      "url": "/prototype/?book=8",
+      "title": "人类群星闪耀时",
+      "originalTitle": "Sternstunden der Menschheit",
+      "author": "斯蒂芬·茨威格 著",
+      "isbn13": "978-7-5442-9388-4",
+      "enIsbn13": "9781906548964",
+      "category": "思维、认知与人文启迪",
+      "jasonNote": "一本情节文学的书，讲述了二十多个（原著14篇）人类历史巨大转变瞬间的选择故事，特别有意思，特别适合人在低潮的时候看。",
+      "summary": "茨威格以极具电影感的笔触定格了十四个人类命运骤然改写的瞬间——从太平洋的发现、亨德尔谱写《弥赛亚》到斯科特南极远征，写尽人在宏大历史面前的勇气与悲壮。",
+      "keyPoints": [
+        {
+          "topic": "命运的决定性瞬间",
+          "detail": "平庸岁月漫长而沉寂，但历史常常在某个不可逆转的一小时里被彻底改写。"
+        },
+        {
+          "topic": "低谷中的精神灯塔",
+          "detail": "即使如斯科特晚到一步、西塞罗明知必死，人的尊严依然在绝境中熠熠生辉。"
+        },
+        {
+          "topic": "高密度叙事美学",
+          "detail": "每一篇都像一场浓缩的交响乐，极具情绪张力与鼓舞人心的力量。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/06_sternstunden/front.jpg",
+        "spine": "/assets/covers/06_sternstunden/spine.jpg",
+        "back": "/assets/covers/06_sternstunden/back.jpg",
+        "backdrop": "/assets/backdrops/06_sternstunden.jpg",
+        "paintingCredit": "Nicolas Poussin · The Abduction of the Sabine Women (probably 1633–34)"
+      },
+      "theme": {
+        "spineBg": "#D2E4C9",
+        "spineInk": "#1B1A18",
+        "ground": "#3E6330",
+        "ink": "#F3EED9"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "07_meaning_revolution",
+      "url": "/prototype/?book=9",
+      "title": "意义革命",
+      "originalTitle": "The Meaning Revolution: The Power of Transcendent Leadership",
+      "author": "弗雷德·考夫曼 著",
+      "isbn13": "978-7-5217-1208-7",
+      "enIsbn13": "9781524762070",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "讲清楚叙事型的企业，以及如何讲好一个故事来让大家有参与感。",
+      "summary": "曾任 LinkedIn 与 Google 领导力顾问的考夫曼提出：金钱与胡萝卜只能买来服从，唯有超越功利的共同叙事与使命意义，才能激发团队真正的创造力与归属感。",
+      "keyPoints": [
+        {
+          "topic": "超越胡萝卜与大棒",
+          "detail": "把员工当工具驱动的组织效率终有上限，把人当使命同行者才能释放内在驱动力。"
+        },
+        {
+          "topic": "企业即叙事共同体",
+          "detail": "伟大领导者的核心工作是讲清「我们为何而战」，让日常琐碎拥有宏大坐标。"
+        },
+        {
+          "topic": "承诺高于服从",
+          "detail": "当个人价值与组织故事共振，协作成本会大幅下降，主动担当自然涌现。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/07_meaning_revolution/front.jpg",
+        "spine": "/assets/covers/07_meaning_revolution/spine.jpg",
+        "back": "/assets/covers/07_meaning_revolution/back.jpg",
+        "backdrop": "/assets/backdrops/07_meaning_revolution.jpg",
+        "paintingCredit": "Gaspard Dughet · Imaginary Landscape"
+      },
+      "theme": {
+        "ink": "#F7E9C8",
+        "spineInk": "#1B1A18",
+        "ground": "#B82218",
+        "spineBg": "#E0CEB0"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "08_human_network",
+      "url": "/prototype/?book=10",
+      "title": "人类网络",
+      "originalTitle": "The Human Network: How Your Social Position Determines Your Power, Beliefs, and Behaviors",
+      "author": "马修·O·杰克逊 著",
+      "isbn13": "978-7-5217-0829-5",
+      "enIsbn13": "9781101871430",
+      "category": "复杂科学、网络与系统指标",
+      "jasonNote": "对网络科学、人脉关系、六度分隔理论以及人类记忆/社交网络图谱的基本入门。",
+      "summary": "斯坦福经济学家用清晰易懂的图论视角解释社会运转：你在关系网中的节点位置，比单打独斗的个人努力更能决定你的信息视野、机会分配与群体传染效应。",
+      "keyPoints": [
+        {
+          "topic": "友谊悖论",
+          "detail": "统计学上，你朋友的平均朋友数往往多于你——因为中心枢纽节点更容易连到你。"
+        },
+        {
+          "topic": "同质性与回音室",
+          "detail": "相似的人聚在一起降低了沟通成本，却也导致观念极化与阶层固化。"
+        },
+        {
+          "topic": "弱连接的桥梁价值",
+          "detail": "真正带来新机遇与跨界信息的，往往不是密友圈，而是连接不同社群的弱关系。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/08_human_network/front.jpg",
+        "spine": "/assets/covers/08_human_network/spine.jpg",
+        "back": "/assets/covers/08_human_network/back.jpg",
+        "backdrop": "/assets/backdrops/08_human_network.jpg",
+        "paintingCredit": "Paul Gauguin · Tahitian Landscape (1892)"
+      },
+      "theme": {
+        "ink": "#EEF5FA",
+        "spineInk": "#1B1A18",
+        "ground": "#196C9E",
+        "spineBg": "#BBD6E6"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "09_monoculture",
+      "url": "/prototype/?book=11",
+      "title": "难逃单调",
+      "originalTitle": "Monoculture: How One Story Is Changing Everything",
+      "author": "F·S·迈克尔斯 著",
+      "isbn13": "978-7-5086-4552-0",
+      "enIsbn13": "9780987687807",
+      "category": "复杂科学、网络与系统指标",
+      "jasonNote": "讲单指标优化带来的问题——当对单一指标（如 KPI、GDP）过度优化时，会导致「古德哈特定律」（Goodhart's Law），这本书主要就讲这个。",
+      "summary": "作者借生态学“单一栽培”的隐喻，犀利剖析了经济效率这一个“主叙事”如何悄然吞噬教育、医疗、艺术与人际关系，让丰富的社会退化成脆弱的单指标机器。",
+      "keyPoints": [
+        {
+          "topic": "古德哈特定律陷阱",
+          "detail": "当一项衡量指标变成考核目标，它就不再是一个好指标，所有行动都会异化为刷分。"
+        },
+        {
+          "topic": "生态多样性的丧失",
+          "detail": "就像只种单一作物的农田一遇病虫害便全军覆没，单一价值观的社会抗风险能力极弱。"
+        },
+        {
+          "topic": "重建多元尺度",
+          "detail": "工作、创造与关系里最珍贵的部分，往往恰好是无法被财务报表量化的部分。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/09_monoculture/front.jpg",
+        "spine": "/assets/covers/09_monoculture/spine.jpg",
+        "back": "/assets/covers/09_monoculture/back.jpg",
+        "backdrop": "/assets/backdrops/09_monoculture.jpg",
+        "paintingCredit": "Thomas Gainsborough · Wooded Upland Landscape (probably 1783)"
+      },
+      "theme": {
+        "spineBg": "#ACBFD7",
+        "spineInk": "#1B1A18",
+        "ground": "#21233B",
+        "ink": "#D3D2F6"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "10_road_to_serfdom",
+      "url": "/prototype/?book=12",
+      "title": "通往奴役之路",
+      "originalTitle": "The Road to Serfdom",
+      "author": "弗里德里希·哈耶克 著",
+      "isbn13": "978-7-5004-2128-3",
+      "enIsbn13": "9780226320557",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "哈耶克的成名作，讲计划规划与大政府是如何导致所谓「善意铺就通往地狱之路」的。",
+      "summary": "20世纪最具影响力的自由主义经典之一。哈耶克警示世人：即便初衷充满善意，一旦权力试图通过集中计划替所有人决定价值排序，经济控制必然一步步滑向对个人自由的全面吞噬。",
+      "keyPoints": [
+        {
+          "topic": "知识的分散性",
+          "detail": "没有人或机构能掌握全社会分散在千万个体脑中的局部知识，全盘计划注定失灵。"
+        },
+        {
+          "topic": "法治与任意权力",
+          "detail": "真正的法治是制定人人遵守的普遍交通规则，而非指定每个人的目的地。"
+        },
+        {
+          "topic": "警惕善意的集中",
+          "detail": "通往地狱的路往往由最宏大的善意铺就，分散决策才是自由最可靠的防火墙。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/10_road_to_serfdom/front.jpg",
+        "spine": "/assets/covers/10_road_to_serfdom/spine.jpg",
+        "back": "/assets/covers/10_road_to_serfdom/back.jpg",
+        "backdrop": "/assets/backdrops/10_road_to_serfdom.jpg",
+        "paintingCredit": "Arnold Böcklin · Roman Landscape (ca. 1850–52)"
+      },
+      "theme": {
+        "ink": "#0E3946",
+        "spineInk": "#F3EFE7",
+        "ground": "#A8D1DA",
+        "spineBg": "#266675"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "11_human_action",
+      "url": "/prototype/?book=13",
+      "title": "人的行为",
+      "originalTitle": "Human Action: A Treatise on Economics",
+      "author": "路德维希·冯·米塞斯 著",
+      "isbn13": "978-7-5426-4165-6",
+      "enIsbn13": "9780865976313",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "米塞斯（奥地利学派经济学鼻祖之一）所著，讲如何从个体行为博弈的分析视角去看自发秩序、自由经济与保守主义为何比建构秩序更高效。",
+      "summary": "奥地利学派经济学的集大成巨著。米塞斯不依赖机械数学模型，而是从“人是有目的的行动者”这一公理出发，严密推演了时间偏好、主观价值、价格信号与市场自发秩序。",
+      "keyPoints": [
+        {
+          "topic": "主观价值论",
+          "detail": "商品没有客观固定的内在价值，一切价值都源自具体个体在特定时刻的主观选择。"
+        },
+        {
+          "topic": "经济计算问题",
+          "detail": "离开自由市场形成的价格信号，任何庞大系统都无法判断资源投入究竟是创造还是浪费。"
+        },
+        {
+          "topic": "企业家精神的本质",
+          "detail": "企业家不是流水线管理者，而是直面未来不确定性、率先承担风险的发现者。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/11_human_action/front.jpg",
+        "spine": "/assets/covers/11_human_action/spine.jpg",
+        "back": "/assets/covers/11_human_action/back.jpg",
+        "backdrop": "/assets/backdrops/11_human_action.jpg",
+        "paintingCredit": "Philips Koninck · Wide River Landscape (ca. 1648–49)"
+      },
+      "theme": {
+        "spineBg": "#D0EEBF",
+        "spineInk": "#1B1A18",
+        "ground": "#E6C245",
+        "ink": "#1C1720"
+      }
+    },
+    {
+      "id": 14,
+      "slug": "12_denationalisation_of_money",
+      "url": "/prototype/?book=14",
+      "title": "货币的非国家化",
+      "originalTitle": "Denationalisation of Money",
+      "author": "弗里德里希·哈耶克 著",
+      "isbn13": "978-7-5004-6440-2",
+      "enIsbn13": "9780255362399",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "哈耶克的著作，探讨如果我们把货币和信用挂钩、视为一种个人主权发行（例如「今天我借你钱其实也算发行货币」）会是什么样子。",
+      "summary": "哈耶克晚年最具前瞻性的思想实验——甚至被视为现代加密数字货币的精神源头。他大胆设想废除货币发行垄断，让不同信用主体竞争发行货币，由市场淘汰滥发通胀的劣币。",
+      "keyPoints": [
+        {
+          "topic": "打破货币垄断",
+          "detail": "哈耶克认为，正是政府对货币发行的垄断权，造就了历史上反复上演的通胀与经济周期。"
+        },
+        {
+          "topic": "竞争催生良币",
+          "detail": "如果用户能自由选择信任的货币，发行方为了保住信用就必须严守币值稳定。"
+        },
+        {
+          "topic": "信用即货币本质",
+          "detail": "货币本质上是社会分工中的信用凭证，这一洞见在几十年后的去中心化金融中反复回响。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/12_denationalisation_of_money/front.jpg",
+        "spine": "/assets/covers/12_denationalisation_of_money/spine.jpg",
+        "back": "/assets/covers/12_denationalisation_of_money/back.jpg",
+        "backdrop": "/assets/backdrops/12_denationalisation_of_money.jpg",
+        "paintingCredit": "Théodore Rousseau · A River Landscape (ca. 1845–50)"
+      },
+      "theme": {
+        "spineBg": "#58777E",
+        "spineInk": "#F3EFE7",
+        "ground": "#DCD84B",
+        "ink": "#202320"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "13_complexity",
+      "url": "/prototype/?book=15",
+      "title": "复杂",
+      "originalTitle": "Complexity: A Guided Tour",
+      "author": "梅拉妮·米歇尔 著",
+      "isbn13": "978-7-5428-7022-3",
+      "enIsbn13": "9780199798100",
+      "category": "复杂科学、网络与系统指标",
+      "jasonNote": "与下一本《混沌》一并介绍：都是讲复杂科学的书。",
+      "summary": "圣塔菲研究所学者写给大众的复杂科学全景导览：从蚁群、免疫系统到互联网与经济体，揭示没有中央总司令的简单个体，如何通过局部互动涌现出令人惊叹的智慧秩序。",
+      "keyPoints": [
+        {
+          "topic": "涌现现象",
+          "detail": "整体远大于部分之和——单只蚂蚁毫无规划，百万蚁群却能修建出精密通风的地下城。"
+        },
+        {
+          "topic": "信息与计算视角",
+          "detail": "复杂系统本质上都在不断感知环境、处理信息并完成适应性演化。"
+        },
+        {
+          "topic": "自组织临界态",
+          "detail": "许多自然与社会系统都游走在秩序与混乱的边缘，微扰即可触发幂律级联。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/13_complexity/front.jpg",
+        "spine": "/assets/covers/13_complexity/spine.jpg",
+        "back": "/assets/covers/13_complexity/back.jpg",
+        "backdrop": "/assets/backdrops/13_complexity.jpg",
+        "paintingCredit": "Aert van der Neer · Landscape at Sunset (1650s)"
+      },
+      "theme": {
+        "ink": "#EFF8F2",
+        "spineInk": "#1B1A18",
+        "ground": "#0D7A41",
+        "spineBg": "#A5E7C8"
+      }
+    },
+    {
+      "id": 16,
+      "slug": "14_chaos",
+      "url": "/prototype/?book=16",
+      "title": "混沌",
+      "originalTitle": "Chaos: Making a New Science",
+      "author": "詹姆斯·格雷克 著",
+      "isbn13": "978-7-5357-3328-3",
+      "enIsbn13": "9780143113454",
+      "category": "复杂科学、网络与系统指标",
+      "jasonNote": "与上一本《复杂》一并介绍：都是讲复杂科学的书。",
+      "summary": "科普写作史上的传世经典，生动再现了蝴蝶效应、分形几何与奇异吸引子的发现历程，打破了牛顿时代“只要算力足够就能精准预测一切”的决定论幻觉。",
+      "keyPoints": [
+        {
+          "topic": "蝴蝶效应",
+          "detail": "确定性系统对初始条件具有极端敏感性，微小误差会呈指数级放大，令长期精准预测失效。"
+        },
+        {
+          "topic": "分形的自相似之美",
+          "detail": "从海岸线、树枝到血管，自然界藏着跨越尺度的分形秩序，而非教科书里的平滑圆锥。"
+        },
+        {
+          "topic": "混沌中的隐秘秩序",
+          "detail": "看似杂乱无章的湍流与天气背后，其实遵循着优雅的数学吸引子结构。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/14_chaos/front.jpg",
+        "spine": "/assets/covers/14_chaos/spine.jpg",
+        "back": "/assets/covers/14_chaos/back.jpg",
+        "backdrop": "/assets/backdrops/14_chaos.jpg",
+        "paintingCredit": "Sébastien Bourdon · A Classical Landscape (probably 1660s)"
+      },
+      "theme": {
+        "spineBg": "#276C92",
+        "spineInk": "#F3EFE7",
+        "ground": "#52C0F2",
+        "ink": "#0B1020"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "15_true_believer",
+      "url": "/prototype/?book=17",
+      "title": "狂热分子",
+      "originalTitle": "The True Believer: Thoughts on the Nature of Mass Movements",
+      "author": "埃里克·霍弗 著 · 梁永安 译",
+      "isbn13": "978-7-5633-7534-9",
+      "enIsbn13": "9780060505462",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "讲群众运动的，也可以理解为讲爆火营销、病毒营销背后机制的那类东西。",
+      "summary": "一位码头工人写出的社会心理学神作。霍弗以冷峻如刀的格言式笔法，剖开了狂热追随者的共同心理底色——与其说他们热爱某种理念，不如说他们急于逃离空虚失意的自我。",
+      "keyPoints": [
+        {
+          "topic": "逃离自我与群体归属",
+          "detail": "越是内心失意、缺乏独立意义感的人，越渴望融入宏大口号来获得存在感。"
+        },
+        {
+          "topic": "共同的敌人比崇高理想更有效",
+          "detail": "凝聚狂热群体最快的方式，往往不是讲清爱什么，而是树立一个清晰可恨的共同靶子。"
+        },
+        {
+          "topic": "狂热的可互换性",
+          "detail": "狂热分子效忠的是“狂热本身”，他们可以一夜之间从一种极端教条无缝跳入另一种极端。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/15_true_believer/front.jpg",
+        "spine": "/assets/covers/15_true_believer/spine.jpg",
+        "back": "/assets/covers/15_true_believer/back.jpg",
+        "backdrop": "/assets/backdrops/15_true_believer.jpg",
+        "paintingCredit": "Frans Post · A Brazilian Landscape (1650)"
+      },
+      "theme": {
+        "spineBg": "#EEBFD8",
+        "spineInk": "#1B1A18",
+        "ground": "#8F1F1D",
+        "ink": "#E8DFD5"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "16_what_is_man",
+      "url": "/prototype/?book=18",
+      "title": "人为何物",
+      "originalTitle": "What Is Man: The Logic of Evolution",
+      "author": "王一江 著",
+      "isbn13": "978-7-5086-9122-0",
+      "enIsbn13": "",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "与《公正》《秩序》一起归类：剩下后面这些基本上都是讲社会结构的。",
+      "summary": "从进化心理学与经济学交叉视角重新追问人性本质：合作、自私、制度与文化并非凭空发明，而是在漫长资源稀缺与群体竞争中演化出的生存算法。",
+      "keyPoints": [
+        {
+          "topic": "进化塑造的行为底层",
+          "detail": "理解人类社会制度，必须先承认人性的自利本能与小群体互助基因。"
+        },
+        {
+          "topic": "制度是行为的外部延伸",
+          "detail": "好的社会结构不是要求人人成圣，而是让自利行为在规则内自然导向公共善。"
+        },
+        {
+          "topic": "跨学科看社会演化",
+          "detail": "打通生物学、博弈论与制度经济学，重新校准对文明变迁的认知。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/16_what_is_man/front.jpg",
+        "spine": "/assets/covers/16_what_is_man/spine.jpg",
+        "back": "/assets/covers/16_what_is_man/back.jpg",
+        "backdrop": "/assets/backdrops/16_what_is_man.jpg",
+        "paintingCredit": "Pieter de Molijn · Landscape with a Cottage (1629)"
+      },
+      "theme": {
+        "ink": "#B8D2E5",
+        "spineInk": "#1B1A18",
+        "ground": "#1E2C3B",
+        "spineBg": "#C0D2D3"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "17_justice",
+      "url": "/prototype/?book=19",
+      "title": "公正",
+      "originalTitle": "Justice: What's the Right Thing to Do?",
+      "author": "迈克尔·桑德尔 著 · 朱慧玲 译",
+      "isbn13": "978-7-5086-2593-5",
+      "enIsbn13": "9780374532505",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "与《人为何物》《秩序》一起概括为：基本上都是讲社会结构的。",
+      "summary": "哈佛最受欢迎的公开课精华版。桑德尔用电车难题、天价救灾物资、代孕与平权法案等鲜活案例，把功利主义、自由意志主义、康德伦理与罗尔斯正义论讲得扣人心弦。",
+      "keyPoints": [
+        {
+          "topic": "功利主义的边界",
+          "detail": "追求「最大多数人的最大幸福」看似合理，却可能以牺牲无辜少数人的基本权利为代价。"
+        },
+        {
+          "topic": "罗尔斯的无知之幕",
+          "detail": "如果设计规则前你不知道自己会投胎成富翁还是穷人，你会选出最公平的社会契约。"
+        },
+        {
+          "topic": "道德思辨没有标准答案",
+          "detail": "政治哲学真正的价值，是在价值冲突中训练独立判断，而非盲从单一教条。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/17_justice/front.jpg",
+        "spine": "/assets/covers/17_justice/spine.jpg",
+        "back": "/assets/covers/17_justice/back.jpg",
+        "backdrop": "/assets/backdrops/17_justice.jpg",
+        "paintingCredit": "Joseph Anton Koch · Heroic Landscape with Rainbow (1824)"
+      },
+      "theme": {
+        "ink": "#151213",
+        "spineInk": "#F3EFE7",
+        "ground": "#E35054",
+        "spineBg": "#A53F31"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "18_order",
+      "url": "/prototype/?book=20",
+      "title": "秩序",
+      "originalTitle": "The Origins of Political Order",
+      "author": "弗朗西斯·福山 著",
+      "isbn13": "978-7-5495-2104-3",
+      "enIsbn13": "9780374533229",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "与《人为何物》《公正》一起概括为：基本上都是讲社会结构的。",
+      "summary": "全景梳理人类如何从血缘部落走向现代国家，提出支撑良治社会的三根支柱：强有力的国家能力、独立于权力的法治，以及对公民负责的问责制。",
+      "keyPoints": [
+        {
+          "topic": "走出家族裙带",
+          "detail": "现代政治秩序的第一步，是用非人格化的公共规则替代亲族血缘庇护。"
+        },
+        {
+          "topic": "三大制度支柱的平衡",
+          "detail": "国家能力、法治与问责制缺一不可，三者失衡就会走向低效混乱或权力失控。"
+        },
+        {
+          "topic": "制度的演化与衰败",
+          "detail": "没有一劳永逸的完美秩序，制度若不能随环境更新，终会滑向利益集团僵化。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/18_order/front.jpg",
+        "spine": "/assets/covers/18_order/spine.jpg",
+        "back": "/assets/covers/18_order/back.jpg",
+        "backdrop": "/assets/backdrops/18_order.jpg",
+        "paintingCredit": "Georges Seurat · Landscape at Saint-Ouen (1878 or 1879)"
+      },
+      "theme": {
+        "ink": "#D3D7D3",
+        "spineInk": "#1A1918",
+        "ground": "#181A19",
+        "spineBg": "#E6E1D8"
+      }
+    },
+    {
+      "id": 21,
+      "slug": "19_paypal_wars",
+      "url": "/prototype/?book=21",
+      "title": "支付战争",
+      "originalTitle": "The PayPal Wars",
+      "author": "埃里克·M·杰克逊 著",
+      "isbn13": "978-7-5086-4919-1",
+      "enIsbn13": "9781936488599",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "非常经典的一本书，讲当年的 PayPal 以及这些支付渠道是如何把如今的大家引导进消费陷阱里的。",
+      "summary": "由 PayPal 早期营销负责人亲历写成的硅谷商战实录。不仅还原了彼得·蒂尔与马斯克在生死边缘的补贴大战、反欺诈攻防，也折射出无摩擦在线支付如何彻底重塑现代消费心理。",
+      "keyPoints": [
+        {
+          "topic": "消除支付痛感",
+          "detail": "当掏现金的物理阻力被“一键支付”抹平，消费者的冲动决策门槛被大幅拉低。"
+        },
+        {
+          "topic": "病毒裂变鼻祖",
+          "detail": "用真金白银的“邀请双方各得 10 美元”烧出网络效应，奠定了后来互联网增长黑客模板。"
+        },
+        {
+          "topic": "巨头夹缝中的生存战",
+          "detail": "在 eBay 封杀、信用卡组织围剿与网络诈骗夹击下，快速试错与狠准执行决定了胜负。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/19_paypal_wars/front.jpg",
+        "spine": "/assets/covers/19_paypal_wars/spine.jpg",
+        "back": "/assets/covers/19_paypal_wars/back.jpg",
+        "backdrop": "/assets/backdrops/19_paypal_wars.jpg",
+        "paintingCredit": "Barend Cornelis Koekkoek · Winter Landscape, Holland (1833)"
+      },
+      "theme": {
+        "ink": "#172559",
+        "spineInk": "#F3EFE7",
+        "ground": "#DFC284",
+        "spineBg": "#404F78"
+      }
+    },
+    {
+      "id": 22,
+      "slug": "20_innovation_and_its_enemies",
+      "url": "/prototype/?book=22",
+      "title": "创新及其敌人",
+      "originalTitle": "Innovation and Its Enemies: Why People Resist New Technologies",
+      "author": "卡莱斯图斯·朱马 著",
+      "isbn13": "978-7-5086-9881-6",
+      "enIsbn13": "9780190467036",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "归入「创新系列」：都可以理解为反主流、反思当下创业叙事的一些东西。",
+      "summary": "哈佛教授回溯六百年技术史——从咖啡、印刷术、人造黄油到电力与基因工程，揭示人类抵制新技术从来不只是愚昧保守，而是背后深刻的既得利益重组与身份焦虑。",
+      "keyPoints": [
+        {
+          "topic": "抵制源于损失厌恶",
+          "detail": "新技术往往让收益分散给大众，却把替代冲击集中砸在特定行业群体头上。"
+        },
+        {
+          "topic": "咖啡也曾被当成异端",
+          "detail": "历史上每项如今习以为常的发明，都曾遭遇道德恐慌与行会联合围剿。"
+        },
+        {
+          "topic": "技术落地是社会协商",
+          "detail": "真正成功的创新不只靠参数领先，更要懂得化解制度摩擦与公众信任成本。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/20_innovation_and_its_enemies/front.jpg",
+        "spine": "/assets/covers/20_innovation_and_its_enemies/spine.jpg",
+        "back": "/assets/covers/20_innovation_and_its_enemies/back.jpg",
+        "backdrop": "/assets/backdrops/20_innovation_and_its_enemies.jpg",
+        "paintingCredit": "Jacob van Strij · Landscape with Cattle (probably ca. 1800)"
+      },
+      "theme": {
+        "spineBg": "#E6E1D8",
+        "spineInk": "#1A1918",
+        "ground": "#7F1218",
+        "ink": "#E6EBF2"
+      }
+    },
+    {
+      "id": 23,
+      "slug": "21_innovators_dilemma_tw",
+      "url": "/prototype/?book=23",
+      "title": "创新的两难",
+      "originalTitle": "The Innovator's Dilemma (繁中译本)",
+      "author": "克莱顿·克里斯坦森 著",
+      "isbn13": "978-986-479-083-8",
+      "enIsbn13": "9781633691780",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "归入「创新系列」一并介绍：反主流关于创业叙事的内容（注：与 #22 为同原著繁体/简体版）。",
+      "summary": "商业管理史上最具穿透力的理论之一：伟大企业走向衰落，往往不是因为管理糊涂，恰恰是因为他们太听大客户的话、太擅长把利润率做到极致，从而对粗糙却快速演化的边缘颠覆视而不见。",
+      "keyPoints": [
+        {
+          "topic": "延续性创新 vs 破坏性创新",
+          "detail": "巨头总擅长在既有赛道把产品越做越精，却难以下沉去抢利润微薄的低端新市场。"
+        },
+        {
+          "topic": "大客户绑架效应",
+          "detail": "现有高价值客户会不断把公司推向高端，令组织主动放弃那些尚未成熟的新物种。"
+        },
+        {
+          "topic": "用独立小团队破局",
+          "detail": "唯一有效的应对方式是设立独立考核的新组织，容忍早期小规模和低毛利试错。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/21_innovators_dilemma_tw/front.jpg",
+        "spine": "/assets/covers/21_innovators_dilemma_tw/spine.jpg",
+        "back": "/assets/covers/21_innovators_dilemma_tw/back.jpg",
+        "backdrop": "/assets/backdrops/21_innovators_dilemma_tw.jpg",
+        "paintingCredit": "Philips Koninck · An Extensive Wooded Landscape (1670s)"
+      },
+      "theme": {
+        "spineBg": "#276788",
+        "spineInk": "#F3EFE7",
+        "ground": "#5BCBE8",
+        "ink": "#0E111B"
+      }
+    },
+    {
+      "id": 24,
+      "slug": "22_innovators_dilemma_cn",
+      "url": "/prototype/?book=24",
+      "title": "创新者的窘境",
+      "originalTitle": "The Innovator's Dilemma",
+      "author": "克莱顿·克里斯坦森 著 · 胡建桥 译",
+      "isbn13": "978-7-5086-4119-5",
+      "enIsbn13": "9781633691780",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "归入「创新系列」一并介绍：反主流关于创业叙事的内容（与 #21 为同一英文原著陆版译名）。",
+      "summary": "克里斯坦森通过硬盘、挖掘机与钢铁行业的详实案例，揭示了行业霸主被边缘小厂逆袭的底层结构定律——优秀公司的成功流程本身，就是它在范式转移时的最大枷锁。",
+      "keyPoints": [
+        {
+          "topic": "性能过度供给",
+          "detail": "当主流产品性能超出普通用户实际需求时，更便宜、更轻便的新方案就会迅速接管市场。"
+        },
+        {
+          "topic": "流程与价值观的刚性",
+          "detail": "大公司引以为傲的财务纪律与决策流程，天然排斥看不清市场规模的早期颠覆。"
+        },
+        {
+          "topic": "小市场无法解大厂的渴",
+          "detail": "千亿巨头看不上的千万级边缘市场，恰好是新霸主毫无干扰发育成长的温室。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/22_innovators_dilemma_cn/front.jpg",
+        "spine": "/assets/covers/22_innovators_dilemma_cn/spine.jpg",
+        "back": "/assets/covers/22_innovators_dilemma_cn/back.jpg",
+        "backdrop": "/assets/backdrops/22_innovators_dilemma_cn.jpg",
+        "paintingCredit": "Simon Denis · Mountainous Landscape at Vicovaro (ca. 1786–97)"
+      },
+      "theme": {
+        "ink": "#F2ECE3",
+        "spineInk": "#1B1A18",
+        "ground": "#16665C",
+        "spineBg": "#C8E1E5"
+      }
+    },
+    {
+      "id": 25,
+      "slug": "23_innovation_illusion",
+      "url": "/prototype/?book=25",
+      "title": "创新的错觉",
+      "originalTitle": "The Innovation Illusion",
+      "author": "弗雷德里克·埃里克森 / 比约恩·韦格尔 著",
+      "isbn13": "978-7-5086-8215-0",
+      "enIsbn13": "9780300217407",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "归入「创新系列」一并介绍：反主流关于创业叙事的内容。",
+      "summary": "两位瑞典学者泼向科技乐观主义的一盆冷水：尽管媒体天天鼓吹颠覆，但西方经济体的真实生产率增速与创业活力其实已放缓数十年，资本正变得越来越保守与官僚化。",
+      "keyPoints": [
+        {
+          "topic": "「灰犀牛」式官僚大企业",
+          "detail": "现代跨国公司更热衷股票回购、合规套利与防御性并购，而非真刀真枪冒大险研发。"
+        },
+        {
+          "topic": "监管壁垒压死新锐",
+          "detail": "日益繁复的法规无意中成了大企业的护城河，小创业者根本负担不起合规成本。"
+        },
+        {
+          "topic": "区分真突破与营销泡沫",
+          "detail": "真正的资本主义活力来自敢于毁灭旧格局的创业家，而不是沉迷PPT的创新表演。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/23_innovation_illusion/front.jpg",
+        "spine": "/assets/covers/23_innovation_illusion/spine.jpg",
+        "back": "/assets/covers/23_innovation_illusion/back.jpg",
+        "backdrop": "/assets/backdrops/23_innovation_illusion.jpg",
+        "paintingCredit": "Simon Denis · Mountainous Landscape at Tivoli (ca. 1786–97)"
+      },
+      "theme": {
+        "ink": "#FCE035",
+        "spineInk": "#F3EFE7",
+        "ground": "#B01E23",
+        "spineBg": "#876B24"
+      }
+    },
+    {
+      "id": 26,
+      "slug": "24_myths_of_innovation",
+      "url": "/prototype/?book=26",
+      "title": "创新的神话",
+      "originalTitle": "The Myths of Innovation",
+      "author": "斯科特·别尔昆 著",
+      "isbn13": "978-7-121-15195-8",
+      "enIsbn13": "9781449389628",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "归入「创新系列」一并介绍：反主流关于创业叙事的内容。",
+      "summary": "前微软项目经理用历史事实戳破了硅谷最流行的十个创新鸡汤：根本不存在灵光乍现的“顿悟时刻”，也没有完美的创新公式，绝大多数突破都是漫长笨拙的组合与死磕。",
+      "keyPoints": [
+        {
+          "topic": "破除「顿悟」迷思",
+          "detail": "牛顿的苹果与瓦特的水壶都是事后精简的寓言，真实突破背后往往是十几年枯燥积累。"
+        },
+        {
+          "topic": "好点子其实最廉价",
+          "detail": "历史上无数先驱想到了好主意却无人问津，决定成败的是执行时机、渠道与持久迭代。"
+        },
+        {
+          "topic": "少喊口号多做实事",
+          "detail": "与其花钱请大师开“头脑风暴会”，不如给一线实干者留出安静试错的空间。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/24_myths_of_innovation/front.jpg",
+        "spine": "/assets/covers/24_myths_of_innovation/spine.jpg",
+        "back": "/assets/covers/24_myths_of_innovation/back.jpg",
+        "backdrop": "/assets/backdrops/24_myths_of_innovation.jpg",
+        "paintingCredit": "Henri Mauperché · Classical Landscape with Figures"
+      },
+      "theme": {
+        "spineBg": "#E5D2B9",
+        "spineInk": "#1B1A18",
+        "ground": "#8A5828",
+        "ink": "#F2E6CE"
+      }
+    },
+    {
+      "id": 27,
+      "slug": "25_just_hierarchy",
+      "url": "/prototype/?book=27",
+      "title": "正序论",
+      "originalTitle": "Just Hierarchy: Why Social Hierarchies Matter in China and the Rest of the World",
+      "author": "贝淡宁 / 汪沛 著",
+      "isbn13": "978-7-5217-2910-8",
+      "enIsbn13": "9780691200897",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "收录于杰森原书单中（视频口播略过未展开），聚焦现代社会中平等、正义与合理等级秩序的哲学探讨。",
+      "summary": "两位政治哲学家直面现代社会最敏感的议题：并非所有等级秩序都是压迫。从家庭代际、专业分工到国际关系，全书试图辨析哪些“有流动性的正当秩序”反而能促进关怀与效率。",
+      "keyPoints": [
+        {
+          "topic": "区分正当秩序与僵化压迫",
+          "detail": "关键不在于消灭一切差异，而在于角色能否随能力与时间动态流动，并伴随责任对等。"
+        },
+        {
+          "topic": "东亚与西方视角对话",
+          "detail": "将儒家关系伦理与现代平等理念放在同一桌面审视，提供了跳出单一话语的参照系。"
+        },
+        {
+          "topic": "责任与权威相称",
+          "detail": "任何享有更高权责的位置，都必须接受更严格的道德与绩效约束。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/25_just_hierarchy/front.jpg",
+        "spine": "/assets/covers/25_just_hierarchy/spine.jpg",
+        "back": "/assets/covers/25_just_hierarchy/back.jpg",
+        "backdrop": "/assets/backdrops/25_just_hierarchy.jpg",
+        "paintingCredit": "Théodore Caruelle d'Aligny · Landscape with a Cave"
+      },
+      "theme": {
+        "ink": "#1D4BA8",
+        "spineInk": "#1B1A18",
+        "ground": "#E8E3D8",
+        "spineBg": "#99B9E0"
+      }
+    },
+    {
+      "id": 28,
+      "slug": "26_liu_yejin",
+      "url": "/prototype/?book=28",
+      "title": "经济演化：探索一般演化范式",
+      "originalTitle": "Evolution of Spontaneous Order",
+      "author": "刘业进 著（书单推荐学者：刘业进教授）",
+      "isbn13": "978-7-5086-7512-1",
+      "enIsbn13": "",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "刘业进教授的书都很推荐看，是国内非常厉害的一位讲奥地利学派经济学的老师。",
+      "summary": "国内奥地利学派与演化经济学代表学者刘业进教授的标志性著作，系统引介并本土化阐释了哈耶克、米塞斯的自发秩序思想，帮中文读者建立清晰的市场演化世界观。",
+      "keyPoints": [
+        {
+          "topic": "自发秩序 vs 建构理性",
+          "detail": "语言、货币、习惯法与繁荣市场都不是某个天才设计出来的，而是无数个体互动长出来的。"
+        },
+        {
+          "topic": "奥派思想的中文桥梁",
+          "detail": "用贴近当代现实案例的清晰语言，把晦涩的欧洲经济学传统讲得通透好懂。"
+        },
+        {
+          "topic": "敬畏复杂系统的生长",
+          "detail": "承认理性的有限性，给个体试错与民间自组织留白，才是长久繁荣的土壤。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/26_liu_yejin/front.jpg",
+        "spine": "/assets/covers/26_liu_yejin/spine.jpg",
+        "back": "/assets/covers/26_liu_yejin/back.jpg",
+        "backdrop": "/assets/backdrops/26_liu_yejin.jpg",
+        "paintingCredit": "Charles-François Daubigny · A River Landscape with Storks (1864)"
+      },
+      "theme": {
+        "ink": "#C5C4E8",
+        "spineInk": "#1B1A18",
+        "ground": "#222340",
+        "spineBg": "#BCBACF"
+      }
+    },
+    {
+      "id": 29,
+      "slug": "27_stakeholder",
+      "url": "/prototype/?book=29",
+      "title": "利益相关者",
+      "originalTitle": "Stakeholder Capitalism",
+      "author": "克劳斯·施瓦布 等著",
+      "isbn13": "978-7-5217-2697-8",
+      "enIsbn13": "9781119756132",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "大概意思是讲如何「把朋友搞得多多的、把敌人搞得少少的」，可以理解为一个西方哲学版的策略思路。",
+      "summary": "围绕现代商业治理的核心争论展开：企业究竟只需对短期股价负责，还是必须把客户、员工、供应链与社区共同纳入长期利益同盟？提供了一种系统化经营多边关系的策略框架。",
+      "keyPoints": [
+        {
+          "topic": "从零和博弈到多方共赢",
+          "detail": "只盯着短期榨取利润容易四面树敌，把上下游拉入同一条利益船才能走得更远。"
+        },
+        {
+          "topic": "识别关键利益方地图",
+          "detail": "任何复杂决策背后都有多组诉求，先画清谁受益、谁受损，才能找到最大公约数。"
+        },
+        {
+          "topic": "长期信誉即护城河",
+          "detail": "在信息高度透明的时代，照顾好各相关方的合理预期本身就是最高效的风控。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/27_stakeholder/front.jpg",
+        "spine": "/assets/covers/27_stakeholder/spine.jpg",
+        "back": "/assets/covers/27_stakeholder/back.jpg",
+        "backdrop": "/assets/backdrops/27_stakeholder.jpg",
+        "paintingCredit": "Emile Loubon · Landscape Study with Clouds (ca. 1829–31)"
+      },
+      "theme": {
+        "spineBg": "#C9D3BF",
+        "spineInk": "#1B1A18",
+        "ground": "#182217",
+        "ink": "#CADAC0"
+      }
+    },
+    {
+      "id": 30,
+      "slug": "28_consumer_society",
+      "url": "/prototype/?book=30",
+      "title": "消费社会",
+      "originalTitle": "La Société de consommation",
+      "author": "让·鲍德里亚 著 · 刘成富 / 全志钢 译",
+      "isbn13": "978-7-305-03478-7",
+      "enIsbn13": "9781526401533",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "作者承接前一条带过：《消费社会》也是类似的（剖析现代商业与社会结构）。",
+      "summary": "法国哲学家鲍德里亚穿透现代消费主义迷雾的传世名作：我们早就不再为了物品的使用价值买单，而是在购买“符号”与“阶层差异”，消费成了一场永不满足的自我编码游戏。",
+      "keyPoints": [
+        {
+          "topic": "符号价值压倒使用价值",
+          "detail": "一只包或一杯咖啡售卖的早已不是盛物或解渴，而是“我是谁、我属于哪类人”的身份标签。"
+        },
+        {
+          "topic": "丰盛背后的匮乏制造",
+          "detail": "商业广告的本质是不断制造新的审美焦虑与匮乏感，让欲望永远跑在满足前面。"
+        },
+        {
+          "topic": "清醒的消费自觉",
+          "detail": "看穿符号游戏的规则后，人才能重新夺回注意力与生活的主动权。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/28_consumer_society/front.jpg",
+        "spine": "/assets/covers/28_consumer_society/spine.jpg",
+        "back": "/assets/covers/28_consumer_society/back.jpg",
+        "backdrop": "/assets/backdrops/28_consumer_society.jpg",
+        "paintingCredit": "Perugino (Pietro di Cristoforo Vannucci) · Landscape (recto); Landscape (verso) (1489–90)"
+      },
+      "theme": {
+        "spineBg": "#252423",
+        "spineInk": "#ECE7DF",
+        "ground": "#181715",
+        "ink": "#E8E3D9"
+      }
+    },
+    {
+      "id": 31,
+      "slug": "29_dog_called_money",
+      "url": "/prototype/?book=31",
+      "title": "小狗钱钱",
+      "originalTitle": "Ein Hund namens Money",
+      "author": "博多·舍费尔 著 · 王景男 译",
+      "isbn13": "978-7-5442-9234-4",
+      "enIsbn13": "9781492363248",
+      "category": "经济学与逻辑入门启蒙",
+      "jasonNote": "与《小岛经济学》《牛奶可乐经济学》并称「傻子都能看的经济学启蒙三部曲」：小孩子、老人都看得懂，小学生到 70 岁都可以看。",
+      "summary": "用一只会说话的拉布拉多犬教小女孩理财的童话故事，把复利、资产配置、成功日记与“先存下鹅再花蛋”这些最朴素却最难做到的财富底线讲得深入浅出。",
+      "keyPoints": [
+        {
+          "topic": "别杀掉会下金蛋的鹅",
+          "detail": "本金是鹅、利息收益是蛋，守住本金雪球绝不轻易透支，是普通人积累资产的第一课。"
+        },
+        {
+          "topic": "写下愿望清单与成功日记",
+          "detail": "把模糊的「想有钱」具象成明确目标，用每天微小正反馈建立自信。"
+        },
+        {
+          "topic": "解决别人的问题就能赚钱",
+          "detail": "钱本质上是为他人提供价值后的副产品，把热爱与帮人解难结合是最稳的路径。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/29_dog_called_money/front.jpg",
+        "spine": "/assets/covers/29_dog_called_money/spine.jpg",
+        "back": "/assets/covers/29_dog_called_money/back.jpg",
+        "backdrop": "/assets/backdrops/29_dog_called_money.jpg",
+        "paintingCredit": "Albert Bierstadt · The Rocky Mountains, Lander's Peak (1863)"
+      },
+      "theme": {
+        "spineBg": "#E4D2B3",
+        "spineInk": "#1B1A18",
+        "ground": "#8A1C58",
+        "ink": "#FCE38A"
+      }
+    },
+    {
+      "id": 32,
+      "slug": "30_how_an_economy_grows",
+      "url": "/prototype/?book=32",
+      "title": "小岛经济学",
+      "originalTitle": "How an Economy Grows and Why It Crashes",
+      "author": "彼得·希夫 / 安德鲁·希夫 著",
+      "isbn13": "978-7-5086-2779-3",
+      "enIsbn13": "9780470526705",
+      "category": "经济学与逻辑入门启蒙",
+      "jasonNote": "归入「经济学启蒙三部曲」：适合各年龄层（小学生到 70 岁）的通俗经济学入门书。",
+      "summary": "从荒岛上三个徒手抓鱼的人讲起：有人忍住饥饿编出第一张渔网（储蓄与资本），随后借贷、银行、通胀、央行印钞与次贷危机依次登场，堪称最生动易懂的奥派宏观经济学寓言。",
+      "keyPoints": [
+        {
+          "topic": "储蓄与生产才是财富源头",
+          "detail": "真正让小岛变富的不是印更多纸条，而是延迟消费换来渔网、渔船等生产力工具。"
+        },
+        {
+          "topic": "看懂通胀如何偷走鱼",
+          "detail": "当鱼票越印越多、条数不变时，每张票能换到的真鱼缩水，这就是通胀的直观真相。"
+        },
+        {
+          "topic": "消费不能凭空拉动繁荣",
+          "detail": "脱离真实生产支撑的借债狂欢，终究会在危机时刻迎来剧烈出清。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/30_how_an_economy_grows/front.jpg",
+        "spine": "/assets/covers/30_how_an_economy_grows/spine.jpg",
+        "back": "/assets/covers/30_how_an_economy_grows/back.jpg",
+        "backdrop": "/assets/backdrops/30_how_an_economy_grows.jpg",
+        "paintingCredit": "Charles-François Daubigny · Landscape on a River (1863)"
+      },
+      "theme": {
+        "spineBg": "#CBD3E1",
+        "spineInk": "#1B1A18",
+        "ground": "#1A4684",
+        "ink": "#EFF4F9"
+      }
+    },
+    {
+      "id": 33,
+      "slug": "31_economic_naturalist",
+      "url": "/prototype/?book=33",
+      "title": "牛奶可乐经济学",
+      "originalTitle": "The Economic Naturalist",
+      "author": "罗伯特·弗兰克 著",
+      "isbn13": "978-7-300-08819-8",
+      "enIsbn13": "9780465003570",
+      "category": "经济学与逻辑入门启蒙",
+      "jasonNote": "归入「经济学启蒙三部曲」：适合各年龄层（小学生到 70 岁）的通俗经济学入门书。",
+      "summary": "康奈尔教授把经济学从黑板拉回超市与街头：为什么牛奶装方盒可乐装圆瓶？为什么女装扣子在左男装在右？用一百多个日常脑洞，瞬间练出「成本—收益」的经济学直觉。",
+      "keyPoints": [
+        {
+          "topic": "冷柜空间决定牛奶方盒",
+          "detail": "冷藏柜电费昂贵，方盒能塞进更多牛奶；可乐放常温货架，圆瓶更适合直接拿在手里喝。"
+        },
+        {
+          "topic": "边际成本看清定价秘密",
+          "detail": "商业世界里看似奇怪的折扣与包装，背后几乎都藏着精明的成本效益与价格歧视逻辑。"
+        },
+        {
+          "topic": "做生活的「博物学家」",
+          "detail": "养成多问一句「这背后谁付成本、谁得好处」的习惯，看世界的清晰度会立刻翻倍。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/31_economic_naturalist/front.jpg",
+        "spine": "/assets/covers/31_economic_naturalist/spine.jpg",
+        "back": "/assets/covers/31_economic_naturalist/back.jpg",
+        "backdrop": "/assets/backdrops/31_economic_naturalist.jpg",
+        "paintingCredit": "Gustave Courbet · River and Rocks (1873–77)"
+      },
+      "theme": {
+        "ink": "#F8D638",
+        "spineInk": "#F3EFE7",
+        "ground": "#8F1D18",
+        "spineBg": "#A99B2D"
+      }
+    },
+    {
+      "id": 34,
+      "slug": "32_logic_intro",
+      "url": "/prototype/?book=34",
+      "title": "逻辑新引",
+      "originalTitle": "A New Introduction to Logic",
+      "author": "殷海光 著",
+      "isbn13": "978-7-5327-6866-0",
+      "enIsbn13": "",
+      "category": "经济学与逻辑入门启蒙",
+      "jasonNote": "逻辑入门书，如果觉得自己没什么逻辑，可以看《逻辑新引》。",
+      "summary": "华语世界最经典、最具温度的逻辑启蒙小书。殷海光先生借两位青年的二十次散步对话，把概念界定、三段论、归谬法与常见诡辩讲得幽默清澈，毫无教科书的枯燥感。",
+      "keyPoints": [
+        {
+          "topic": "先定义概念再辩论",
+          "detail": "生活中八成争吵都是鸡同鸭讲，双方对同一个词的定义根本不在同一频道。"
+        },
+        {
+          "topic": "识破偷换概念与情绪绑架",
+          "detail": "训练把「事实判断」「逻辑推理」与「情绪煽动」干净拆开的能力。"
+        },
+        {
+          "topic": "逻辑是独立思考的护甲",
+          "detail": "掌握基本推演法则，就不容易被华丽修辞、权威光环和群体情绪牵着鼻子走。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/32_logic_intro/front.jpg",
+        "spine": "/assets/covers/32_logic_intro/spine.jpg",
+        "back": "/assets/covers/32_logic_intro/back.jpg",
+        "backdrop": "/assets/backdrops/32_logic_intro.jpg",
+        "paintingCredit": "Salomon van Ruysdael · Fishing Boats on a River (early 1660s)"
+      },
+      "theme": {
+        "spineBg": "#A9902D",
+        "spineInk": "#F3EFE7",
+        "ground": "#23262C",
+        "ink": "#F5C82E"
+      }
+    },
+    {
+      "id": 35,
+      "slug": "33_breaking_out",
+      "url": "/prototype/?book=35",
+      "title": "破圈",
+      "originalTitle": "Breaking Through Cognitive Boundaries",
+      "author": "顾及 著",
+      "isbn13": "978-7-5217-1892-8",
+      "enIsbn13": "",
+      "category": "思维、认知与人文启迪",
+      "jasonNote": "作者口播坦承：「忘了是讲什么的了，反正也在我的书单里」。",
+      "summary": "聚焦个人如何打破固有信息茧房与职业路径依赖：当旧经验从资产变成思维惯性，唯有主动跨界输入、迭代心智模型，才能跳出低水平重复的舒适圈。",
+      "keyPoints": [
+        {
+          "topic": "警惕经验反噬",
+          "detail": "过去让你成功的套路，在环境剧变时往往最容易让你反应迟钝。"
+        },
+        {
+          "topic": "跨界输入制造连接",
+          "detail": "走出同温层，把不同领域的底层规律迁移到自己的问题上，常能降维破局。"
+        },
+        {
+          "topic": "用行动倒逼认知升级",
+          "detail": "真正打破边界的不是纯看书焦虑，而是走进陌生真实场景拿反馈。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/33_breaking_out/front.jpg",
+        "spine": "/assets/covers/33_breaking_out/spine.jpg",
+        "back": "/assets/covers/33_breaking_out/back.jpg",
+        "backdrop": "/assets/backdrops/33_breaking_out.jpg",
+        "paintingCredit": "Théodore Rousseau · A River in a Meadow (ca. 1840)"
+      },
+      "theme": {
+        "ink": "#E5F684",
+        "spineInk": "#1B1A18",
+        "ground": "#356214",
+        "spineBg": "#E8ECC0"
+      }
+    },
+    {
+      "id": 36,
+      "slug": "34_phishing_for_phools",
+      "url": "/prototype/?book=36",
+      "title": "钓愚",
+      "originalTitle": "Phishing for Phools: The Economics of Manipulation and Deception",
+      "author": "乔治·阿克洛夫 / 罗伯特·席勒 著",
+      "isbn13": "978-7-5086-5679-3",
+      "enIsbn13": "9780691168319",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "讲的就是如何设计这些专门吸引「傻子」的（商业与消费）诱惑机制。",
+      "summary": "两位诺贝尔经济学奖得主的重磅合著：自由市场不仅满足人的理性需求，只要有利可图，市场同样会自动演化出无数精准利用人性弱点的“钓愚”陷阱——从金融衍生品、健身年卡到香烟营销。",
+      "keyPoints": [
+        {
+          "topic": "钓愚均衡",
+          "detail": "只要存在认知盲点与意志力薄弱处，竞争就会迫使商家设计诱饵，不钓愚者反而亏钱。"
+        },
+        {
+          "topic": "心理钩子与信息不对称",
+          "detail": "复杂免责条款、锚定原价和分期零感支付，都是教科书级的行为经济学陷阱。"
+        },
+        {
+          "topic": "防钓指南",
+          "detail": "知道自己同样是会犯傻的普通人，在做大额金融与消费决策前强制设立冷静期与外部核对。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/34_phishing_for_phools/front.jpg",
+        "spine": "/assets/covers/34_phishing_for_phools/spine.jpg",
+        "back": "/assets/covers/34_phishing_for_phools/back.jpg",
+        "backdrop": "/assets/backdrops/34_phishing_for_phools.jpg",
+        "paintingCredit": "Jan van Goyen · Castle by a River (1647)"
+      },
+      "theme": {
+        "spineBg": "#E8E1C5",
+        "spineInk": "#1B1A18",
+        "ground": "#27221B",
+        "ink": "#F0E3A8"
+      }
+    },
+    {
+      "id": 37,
+      "slug": "35_the_inevitable",
+      "url": "/prototype/?book=37",
+      "title": "必然",
+      "originalTitle": "The Inevitable: Understanding the 12 Technological Forces That Will Shape Our Future",
+      "author": "凯文·凯利 著 · 周峰 等译",
+      "isbn13": "978-7-121-27792-4",
+      "enIsbn13": "9780525428084",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "与《失控》《科技想要什么》并称：凯文·凯利的三本最经典的、对科技未来进行预测的书。",
+      "summary": "《连线》杂志创始主编 KK 提炼出驱动未来三十年的 12 个动词——形成、知化、流动、屏读、使用、共享、过滤、重混、互动、追踪、提问、开始，勾勒出数字文明的底层方向。",
+      "keyPoints": [
+        {
+          "topic": "使用权取代所有权",
+          "detail": "从买唱片到流媒体订阅，一切产品都在服务化、流动化，轻资产连接成为常态。"
+        },
+        {
+          "topic": "知化与万物接入智能",
+          "detail": "人工智能会像百年前的电力一样，渗透进每一件日常器物成为隐形基础设施。"
+        },
+        {
+          "topic": "提问比答案更值钱",
+          "detail": "当获取标准答案的成本趋近于零，提出好问题的能力才是最稀缺的杠杆。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/35_the_inevitable/front.jpg",
+        "spine": "/assets/covers/35_the_inevitable/spine.jpg",
+        "back": "/assets/covers/35_the_inevitable/back.jpg",
+        "backdrop": "/assets/backdrops/35_the_inevitable.jpg",
+        "paintingCredit": "Eugène Boudin · Village by a River (probably 1867)"
+      },
+      "theme": {
+        "ink": "#D2E4EE",
+        "spineInk": "#1B1A18",
+        "ground": "#A62224",
+        "spineBg": "#A4C4D5"
+      }
+    },
+    {
+      "id": 38,
+      "slug": "36_out_of_control",
+      "url": "/prototype/?book=38",
+      "title": "失控",
+      "originalTitle": "Out of Control: The New Biology of Machines, Social Systems, and the Economic World",
+      "author": "凯文·凯利 著 · 东西文库 译",
+      "isbn13": "978-7-5133-0071-1",
+      "enIsbn13": "9780201483406",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "凯文·凯利三本最经典的预测科技未来的书之一。",
+      "summary": "写于 1994 年却精准预言了互联网、云计算、分布式协作与 AI 演化的科技奇书。核心洞见震撼人心：当人造机器足够复杂时，它必须放弃自上而下的绝对控制，向生物界学习“失控的演化”。",
+      "keyPoints": [
+        {
+          "topic": "蜂群思维",
+          "detail": "没有中心控制器的分布式网络，具备极强的容错力、自愈力与创造性涌现。"
+        },
+        {
+          "topic": "人造与天生的融合",
+          "detail": "机器越来越像生物（自学习、演化），生物也越来越工程化，二者边界正彻底消融。"
+        },
+        {
+          "topic": "从掌控到培育",
+          "detail": "面对超复杂系统，最高级的管理不是紧盯每个零件，而是设计好演化环境。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/36_out_of_control/front.jpg",
+        "spine": "/assets/covers/36_out_of_control/spine.jpg",
+        "back": "/assets/covers/36_out_of_control/back.jpg",
+        "backdrop": "/assets/backdrops/36_out_of_control.jpg",
+        "paintingCredit": "Jules Dupré · Valley of the River Loire"
+      },
+      "theme": {
+        "spineBg": "#EEE3BF",
+        "spineInk": "#1B1A18",
+        "ground": "#F0C43E",
+        "ink": "#1B1E22"
+      }
+    },
+    {
+      "id": 39,
+      "slug": "37_what_technology_wants",
+      "url": "/prototype/?book=39",
+      "title": "科技想要什么",
+      "originalTitle": "What Technology Wants",
+      "author": "凯文·凯利 著 · 熊祥 译",
+      "isbn13": "978-7-5086-3037-3",
+      "enIsbn13": "9780143120179",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "凯文·凯利三本最经典的预测科技未来的书之一。",
+      "summary": "KK 把整个人类技术总和命名为“技术元素”（Technium），将其视为地球生命的第七大演化王国——科技不仅服务人类，它自身也带着向更复杂、更多样、更自由演进的内在趋势。",
+      "keyPoints": [
+        {
+          "topic": "技术元素作为生命延续",
+          "detail": "从石器到芯片，技术演化延续着生物进化的方向：增加选择空间与信息密度。"
+        },
+        {
+          "topic": "同步发明的必然性",
+          "detail": "电灯、微积分与进化论都由多人在同年代独立发现，说明技术成熟时自带方向引力。"
+        },
+        {
+          "topic": "主动选择而非被动拒绝",
+          "detail": "彻底抵制技术行不通，明智的做法是看清其脾性，为新工具划定人性化的使用边界。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/37_what_technology_wants/front.jpg",
+        "spine": "/assets/covers/37_what_technology_wants/spine.jpg",
+        "back": "/assets/covers/37_what_technology_wants/back.jpg",
+        "backdrop": "/assets/backdrops/37_what_technology_wants.jpg",
+        "paintingCredit": "Aert van der Neer · Sports on a Frozen River (ca. 1660)"
+      },
+      "theme": {
+        "spineBg": "#542E3C",
+        "spineInk": "#F3EFE7",
+        "ground": "#C6DA60",
+        "ink": "#241627"
+      }
+    },
+    {
+      "id": 40,
+      "slug": "38_homo_deus",
+      "url": "/prototype/?book=40",
+      "title": "未来简史",
+      "originalTitle": "Homo Deus: A Brief History of Tomorrow",
+      "author": "尤瓦尔·赫拉利 著 · 林俊宏 译",
+      "isbn13": "978-7-5086-7206-9",
+      "enIsbn13": "9780062464316",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "作者口播提及并收录书单（实际作者为《人类简史》作者尤瓦尔·赫拉利）。",
+      "summary": "继《人类简史》之后，赫拉利把目光投向未来百年：当饥荒、瘟疫与战争不再是人类头号威胁，生命科学和算法将把人类推向“智人变神人”的岔路口，也逼迫我们重思自由意志与数据主义。",
+      "keyPoints": [
+        {
+          "topic": "人文主义的黄昏",
+          "detail": "当外部算法比你更了解你的偏好与情绪，以「个人内心感受」为权威的时代正遭遇挑战。"
+        },
+        {
+          "topic": "无用阶层焦虑",
+          "detail": "AI 取代的不仅是体力劳动，更是大量高度模式化的认知工作，社会分配面临重塑。"
+        },
+        {
+          "topic": "数据主义兴起",
+          "detail": "把宇宙万物视为信息流处理系统，警示人类别把意义全权外包给黑箱算法。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/38_homo_deus/front.jpg",
+        "spine": "/assets/covers/38_homo_deus/spine.jpg",
+        "back": "/assets/covers/38_homo_deus/back.jpg",
+        "backdrop": "/assets/backdrops/38_homo_deus.jpg",
+        "paintingCredit": "Jan van Goyen · River View with a Village Church"
+      },
+      "theme": {
+        "spineBg": "#E4D8C8",
+        "spineInk": "#1B1A18",
+        "ground": "#7D5E2C",
+        "ink": "#F1EDE4"
+      }
+    },
+    {
+      "id": 41,
+      "slug": "39_amusing_ourselves_to_death",
+      "url": "/prototype/?book=41",
+      "title": "娱乐至死",
+      "originalTitle": "Amusing Ourselves to Death",
+      "author": "尼尔·波兹曼 著 · 章艳 译",
+      "isbn13": "978-7-5086-4971-9",
+      "enIsbn13": "9780143036531",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "与《童年的消逝》一并介绍：讲媒介对人的腐蚀，是对媒介建立基本理解最重要的两本书。",
+      "summary": "媒介批评史上震耳发聩的先知之作：毁掉我们的不是奥威尔担心的残酷禁令，而是赫胥黎预言的“我们热爱的东西”——当电视与短视频把一切严肃议题都变成 15 秒娱乐秀，公共思考便悄然窒息。",
+      "keyPoints": [
+        {
+          "topic": "媒介即隐喻",
+          "detail": "印刷术训练线性逻辑与耐心，图像流与短视频则天然偏爱碎片、反转与即时多巴胺。"
+        },
+        {
+          "topic": "一切话语的娱乐化",
+          "detail": "当新闻、教育与政治都必须靠「好不好看、刺不刺激」争抢注意力，深度便成了累赘。"
+        },
+        {
+          "topic": "保护深度阅读能力",
+          "detail": "在信息洪流时代，主动选择长文本与慢思考，本身就是最珍贵的精神自律。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/39_amusing_ourselves_to_death/front.jpg",
+        "spine": "/assets/covers/39_amusing_ourselves_to_death/spine.jpg",
+        "back": "/assets/covers/39_amusing_ourselves_to_death/back.jpg",
+        "backdrop": "/assets/backdrops/39_amusing_ourselves_to_death.jpg",
+        "paintingCredit": "Pietro Testa · Alexander the Great Rescued from the River Cydnus (ca. 1650)"
+      },
+      "theme": {
+        "spineBg": "#7E544E",
+        "spineInk": "#F3EFE7",
+        "ground": "#DFA39D",
+        "ink": "#3B171E"
+      }
+    },
+    {
+      "id": 42,
+      "slug": "40_disappearance_of_childhood",
+      "url": "/prototype/?book=42",
+      "title": "童年的消逝",
+      "originalTitle": "The Disappearance of Childhood",
+      "author": "尼尔·波兹曼 著 · 吴燕莛 译",
+      "isbn13": "978-7-5086-5152-1",
+      "enIsbn13": "9780679751663",
+      "category": "科技趋势与媒介批评",
+      "jasonNote": "与《娱乐至死》一并介绍：讲媒介对人的腐蚀，是对媒介建立基本理解最重要的两本书。",
+      "summary": "波兹曼指出，“童年”并非古已有之的自然状态，而是印刷术造就的产物——识字门槛把成人世界的秘密与孩子隔离开来；而电子屏幕彻底拆掉了这道围墙，让孩子过早成人化，也让成人日渐幼稚化。",
+      "keyPoints": [
+        {
+          "topic": "印刷术发明了童年",
+          "detail": "因为阅读需要多年系统训练，社会才专门划出「童年」阶段来循序渐进地启蒙。"
+        },
+        {
+          "topic": "信息围墙的坍塌",
+          "detail": "视频与手机零门槛向所有年龄敞开，暴力、欲望与犬儒情绪不再分龄，羞耻感与敬畏感被稀释。"
+        },
+        {
+          "topic": "守护成长的节奏感",
+          "detail": "为孩子保留延迟接触成人嘈杂信息的缓冲带，就是保护他们发展想象力与专注力的土壤。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/40_disappearance_of_childhood/front.jpg",
+        "spine": "/assets/covers/40_disappearance_of_childhood/spine.jpg",
+        "back": "/assets/covers/40_disappearance_of_childhood/back.jpg",
+        "backdrop": "/assets/backdrops/40_disappearance_of_childhood.jpg",
+        "paintingCredit": "Paul Cézanne · Mont Sainte-Victoire and the Viaduct of the Arc River Valley (1882–85)"
+      },
+      "theme": {
+        "ink": "#8C3B14",
+        "spineInk": "#F3EFE7",
+        "ground": "#F3E6D4",
+        "spineBg": "#99653D"
+      }
+    },
+    {
+      "id": 43,
+      "slug": "41_thinking_fast_and_slow",
+      "url": "/prototype/?book=43",
+      "title": "思考，快与慢",
+      "originalTitle": "Thinking, Fast and Slow",
+      "author": "丹尼尔·卡尼曼 著 · 胡晓娇 等译",
+      "isbn13": "978-7-5086-3355-8",
+      "enIsbn13": "9780374533557",
+      "category": "思维、认知与人文启迪",
+      "jasonNote": "非常经典的告诉你如何思考的书，讲快系统与慢系统（快系统就是通过直觉、本能和感性去思考）。",
+      "summary": "诺贝尔经济学奖得主卡尼曼毕生研究精华。全书用“系统 1（快、直觉、自动）”和“系统 2（慢、理性、费力）”两位主角，系统揭开了锚定效应、损失厌恶与可得性偏见如何悄悄替我们做决定。",
+      "keyPoints": [
+        {
+          "topic": "大脑天生爱省电",
+          "detail": "系统 2 极其懒惰，大多数时候只会给系统 1 的冲动直觉事后找合理化借口。"
+        },
+        {
+          "topic": "前景理论与损失厌恶",
+          "detail": "丢掉 100 元的痛苦远大于捡到 100 元的快乐，这解释了无数非理性投资与决策死扛。"
+        },
+        {
+          "topic": "把关键决策放慢一拍",
+          "detail": "我们无法消除直觉偏见，但可以在重大选择前通过检查清单和外部视角强行唤醒系统 2。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/41_thinking_fast_and_slow/front.jpg",
+        "spine": "/assets/covers/41_thinking_fast_and_slow/spine.jpg",
+        "back": "/assets/covers/41_thinking_fast_and_slow/back.jpg",
+        "backdrop": "/assets/backdrops/41_thinking_fast_and_slow.jpg",
+        "paintingCredit": "Wilhelm von Kobell · A Huntsman and a Peasant Woman by the Isar River with a View of Munich (1823)"
+      },
+      "theme": {
+        "ink": "#F5F1E9",
+        "spineInk": "#1B1A18",
+        "ground": "#A84B10",
+        "spineBg": "#DFD0CD"
+      }
+    },
+    {
+      "id": 44,
+      "slug": "42_sovereign_individual",
+      "url": "/prototype/?book=44",
+      "title": "主权个人",
+      "originalTitle": "The Sovereign Individual",
+      "author": "詹姆斯·戴尔·戴维森 / 威廉·里斯-莫格 著",
+      "isbn13": "978-0-684-83272-2",
+      "enIsbn13": "9780684832722",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "作者在视频中说明「之前介绍过了」，是一本极具前瞻性的个人主权与信息时代预言名作。",
+      "summary": "写于 1997 年却精准预言了远程办公、数字游民、网络加密货币与民族国家征税权挑战的传奇著作。核心论点极其硬核：暴力与保护的成本逻辑，决定了每一代人类社会的组织形态。",
+      "keyPoints": [
+        {
+          "topic": "信息时代的权力下移",
+          "detail": "当核心生产力变成大脑中的代码与认知，顶尖个体不再被物理土地绑死，开始具备全球流动性。"
+        },
+        {
+          "topic": "保护成本重塑历史",
+          "detail": "从骑士铠甲、火药到互联网加密，每次改变进攻与防御成本的技术都会重构社会秩序。"
+        },
+        {
+          "topic": "成为高自主权个体",
+          "detail": "建立可跨地域变现的稀缺技能与数字资产，是普通人应对大周期波动的底气。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/42_sovereign_individual/front.jpg",
+        "spine": "/assets/covers/42_sovereign_individual/spine.jpg",
+        "back": "/assets/covers/42_sovereign_individual/back.jpg",
+        "backdrop": "/assets/backdrops/42_sovereign_individual.jpg",
+        "paintingCredit": "Frederic Edwin Church · Heart of the Andes (1859)"
+      },
+      "theme": {
+        "ink": "#0D354D",
+        "spineInk": "#1B1A18",
+        "ground": "#F29A32",
+        "spineBg": "#E3C096"
+      }
+    },
+    {
+      "id": 45,
+      "slug": "43_two_cheers_for_anarchism",
+      "url": "/prototype/?book=45",
+      "title": "六论自发性",
+      "originalTitle": "Two Cheers for Anarchism",
+      "author": "詹姆斯·C·斯科特 著 · 袁子奇 译",
+      "isbn13": "978-7-5598-1818-8",
+      "enIsbn13": "9780691161037",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "作者认为对小孩子启蒙特别有用的一本书，讲清楚了如何保留小孩子的自发性。",
+      "summary": "斯科特充满温度与幽默的随笔集，为日常生活里的“自发性、即兴感与小规模自治”热烈鼓掌——从没有红绿灯反而更安全的路口，到让孩子自由搭木板的冒险游乐场，反对把生活修剪成千篇一律的盆景。",
+      "keyPoints": [
+        {
+          "topic": "保护孩子的冒险游乐场",
+          "detail": "过度标准化与零风险保护会剥夺孩子自己解决问题、建立合作秩序的珍贵机会。"
+        },
+        {
+          "topic": "地方性实践智慧（Metis）",
+          "detail": "任何精巧的顶层说明书都覆盖不了鲜活现场，必须尊重一线实践者的临场变通。"
+        },
+        {
+          "topic": "给生活留一点不规整",
+          "detail": "城市、教育与团队之所以充满生命力，往往来自那些计划之外的即兴碰撞。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/43_two_cheers_for_anarchism/front.jpg",
+        "spine": "/assets/covers/43_two_cheers_for_anarchism/spine.jpg",
+        "back": "/assets/covers/43_two_cheers_for_anarchism/back.jpg",
+        "backdrop": "/assets/backdrops/43_two_cheers_for_anarchism.jpg",
+        "paintingCredit": "Charles-François Daubigny · The Banks of the Oise (1863)"
+      },
+      "theme": {
+        "spineBg": "#E396C1",
+        "spineInk": "#1B1A18",
+        "ground": "#B81266",
+        "ink": "#E5E9E4"
+      }
+    },
+    {
+      "id": 46,
+      "slug": "44_topology_of_violence",
+      "url": "/prototype/?book=46",
+      "title": "暴力拓扑学",
+      "originalTitle": "Topologie der Gewalt",
+      "author": "韩炳哲 著 · 安尼 译",
+      "isbn13": "978-7-5217-0158-6",
+      "enIsbn13": "9780262534956",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "挺有用的一本书，用「暴力」的视角去理解这个社会里面很多商业模式。",
+      "summary": "当代德籍韩裔哲学家韩炳哲的锋利短论：现代社会并非消灭了暴力，而是让暴力从外部斩首与鞭笞“内化”成了自我剥削——在“你可以做到一切”的绩效口号里，人既是奴隶主又是奴隶。",
+      "keyPoints": [
+        {
+          "topic": "从外部压迫到自我剥削",
+          "detail": "当代绩效社会不再需要鞭子，人们在“自律”“逆袭”的自我鞭策中主动耗尽心力。"
+        },
+        {
+          "topic": "肯定性暴力与过度刺激",
+          "detail": "信息过载、永不下线与消费诱惑并非强制命令，却同样以温和方式瓦解着人的专注与安宁。"
+        },
+        {
+          "topic": "看穿商业的情绪杠杆",
+          "detail": "许多高效变现的商业模式，本质上都是在贩卖缓解「绩效焦虑」的速效止痛药。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/44_topology_of_violence/front.jpg",
+        "spine": "/assets/covers/44_topology_of_violence/spine.jpg",
+        "back": "/assets/covers/44_topology_of_violence/back.jpg",
+        "backdrop": "/assets/backdrops/44_topology_of_violence.jpg",
+        "paintingCredit": "Canaletto (Giovanni Antonio Canal) · Piazza San Marco (late 1720s)"
+      },
+      "theme": {
+        "spineBg": "#D7B7A2",
+        "spineInk": "#1B1A18",
+        "ground": "#F3EBE0",
+        "ink": "#7A3E1B"
+      }
+    },
+    {
+      "id": 47,
+      "slug": "45_twilight_of_the_elites",
+      "url": "/prototype/?book=47",
+      "title": "精英的黄昏",
+      "originalTitle": "Twilight of the Elites: America After Meritocracy",
+      "author": "克里斯托弗·海耶斯 著",
+      "isbn13": "978-7-5086-6991-5",
+      "enIsbn13": "9780307720467",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "大概意思就是说明白了其实精英主义已经死掉了，大家已经不再相信精英主义的叙事了。",
+      "summary": "犀利解剖“优绩主义（Meritocracy）”的内部悖论：原本用来打破世袭的选拔体制，在运转几十年后演变成了精英自我复制的封闭俱乐部，并因屡次闯祸却无人担责而彻底透支了公众信任。",
+      "keyPoints": [
+        {
+          "topic": "「失败定律」",
+          "detail": "精英距离普通人的真实痛感越远，决策就越容易脱离现实，且越容易靠圈子互相掩护逃避惩罚。"
+        },
+        {
+          "topic": "优绩制的阶层固化",
+          "detail": "当第一代靠考试胜出的精英开始用重金为下一代铺路，向上通道便悄然收窄。"
+        },
+        {
+          "topic": "权威坍塌后的新世界",
+          "detail": "当大众不再迷信专家头衔，真实透明与利益绑定成为重建信任的唯一货币。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/45_twilight_of_the_elites/front.jpg",
+        "spine": "/assets/covers/45_twilight_of_the_elites/spine.jpg",
+        "back": "/assets/covers/45_twilight_of_the_elites/back.jpg",
+        "backdrop": "/assets/backdrops/45_twilight_of_the_elites.jpg",
+        "paintingCredit": "Georges Seurat · View of the Seine (1882–83)"
+      },
+      "theme": {
+        "spineBg": "#E49E9A",
+        "spineInk": "#1B1A18",
+        "ground": "#1B2B63",
+        "ink": "#D8DCE3"
+      }
+    },
+    {
+      "id": 48,
+      "slug": "46_age_of_utopia",
+      "url": "/prototype/?book=48",
+      "title": "乌托邦年代",
+      "originalTitle": "The Age of Utopia",
+      "author": "让-克劳德·卡里耶尔 等著",
+      "isbn13": "978-7-5086-8812-1",
+      "enIsbn13": "",
+      "category": "社会结构、反抗与政治哲学",
+      "jasonNote": "讲社会需要一个「乌托邦的幻想」这个概念。",
+      "summary": "探讨理想主义图景在人类文明中的双面角色：虽然强行把乌托邦蓝图按在现实头上常酿成灾难，但一个完全失去远方想象与共同愿景的社会，同样会陷入犬儒与精神萎缩。",
+      "keyPoints": [
+        {
+          "topic": "远方坐标的价值",
+          "detail": "乌托邦不是用来照搬施工的图纸，而是用来照见当下荒谬、提醒我们“生活还能更好”的灯塔。"
+        },
+        {
+          "topic": "警惕封闭完美主义",
+          "detail": "一旦有人宣称掌握了终极完美方案并禁止质疑，乌托邦就会立刻翻面成反乌托邦。"
+        },
+        {
+          "topic": "保持建设性想象力",
+          "detail": "在清醒认清人性局限的同时，仍保留对更良善社会的追求与微光实践。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/46_age_of_utopia/front.jpg",
+        "spine": "/assets/covers/46_age_of_utopia/spine.jpg",
+        "back": "/assets/covers/46_age_of_utopia/back.jpg",
+        "backdrop": "/assets/backdrops/46_age_of_utopia.jpg",
+        "paintingCredit": "Martín Rico y Ortega · On the Seine (1869)"
+      },
+      "theme": {
+        "ink": "#174529",
+        "spineInk": "#1B1A18",
+        "ground": "#EFE1B4",
+        "spineBg": "#B5C1D4"
+      }
+    },
+    {
+      "id": 49,
+      "slug": "47_why_data_lies",
+      "url": "/prototype/?book=49",
+      "title": "为什么数据会说谎",
+      "originalTitle": "How to Lie with Statistics / Bad Data",
+      "author": "达莱尔·哈夫 / 彼得·施莱弗斯 著",
+      "isbn13": "978-7-5086-7910-5",
+      "enIsbn13": "9780393310726",
+      "category": "风险、不确定性与统计识破",
+      "jasonNote": "讲有很多人喜欢用数据来骗人，但实际上他们的数据立不住脚；书里教会你如何用数据骗人，以及如何识别别人在用数据骗你。",
+      "summary": "现代信息社会人人必备的“防忽悠体检手册”：抽样偏差、截断纵坐标、混淆平均数与中位数、强行把相关性说成因果——看懂数据造假的戏法，才能在报告与热点前保持清醒。",
+      "keyPoints": [
+        {
+          "topic": "看清样本是怎么来的",
+          "detail": "样本有偏，数字再精确也是垃圾；看到震撼百分比时先问一句「分母是谁、一共问了多少人」。"
+        },
+        {
+          "topic": "识破图表视觉魔术",
+          "detail": "把纵轴从 95% 而不是 0% 开始画，微不足道的 2% 波动就能被画成翻天覆地的暴涨。"
+        },
+        {
+          "topic": "相关不等于因果",
+          "detail": "冰淇淋销量和溺水人数同时暴涨，不是因为吃冰导致溺水，而是因为夏天到了。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/47_why_data_lies/front.jpg",
+        "spine": "/assets/covers/47_why_data_lies/spine.jpg",
+        "back": "/assets/covers/47_why_data_lies/back.jpg",
+        "backdrop": "/assets/backdrops/47_why_data_lies.jpg",
+        "paintingCredit": "Frits Thaulow · Picquigny (1899)"
+      },
+      "theme": {
+        "spineBg": "#EEC2BF",
+        "spineInk": "#1B1A18",
+        "ground": "#B51C21",
+        "ink": "#F5F2EE"
+      }
+    },
+    {
+      "id": 50,
+      "slug": "48_wired_to_care",
+      "url": "/prototype/?book=50",
+      "title": "谁说商业直觉是天生的",
+      "originalTitle": "Wired to Care: How Companies Prosper When They Create Widespread Empathy",
+      "author": "戴夫·帕特奈克 / 彼得·莫滕森 著",
+      "isbn13": "978-7-5086-1780-0",
+      "enIsbn13": "9780137142347",
+      "category": "创新、商业叙事与消费机制",
+      "jasonNote": "大概就是作者常说的「后天论」：大多数能力/东西都是可以后天习得的，并不是先天获取的。",
+      "summary": "打破“商业嗅觉全靠天赋”的迷思：真正顶级的产品直觉与商业洞察，本质上是把“同理心”做成可训练的习惯——走出会议室，真正站进用户的真实处境里去感受痛点。",
+      "keyPoints": [
+        {
+          "topic": "直觉是后天浸泡出来的",
+          "detail": "所谓商业天才的灵光，其实是大量一线观察与用户共情在大脑中沉淀出的模式识别。"
+        },
+        {
+          "topic": "走下报表走进现场",
+          "detail": "耐克与 IBM 的转机往往不始于 PPT，而始于管理者亲自体验一线客户每天面对的糟心事。"
+        },
+        {
+          "topic": "同理心可以组织化复制",
+          "detail": "把换位思考变成团队日常工作流，普通人也能稳定做出打动人心的好产品。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/48_wired_to_care/front.jpg",
+        "spine": "/assets/covers/48_wired_to_care/spine.jpg",
+        "back": "/assets/covers/48_wired_to_care/back.jpg",
+        "backdrop": "/assets/backdrops/48_wired_to_care.jpg",
+        "paintingCredit": "Ralph Albert Blakelock · Landscape (1885–95)"
+      },
+      "theme": {
+        "ink": "#F4D3DC",
+        "spineInk": "#1B1A18",
+        "ground": "#6B1D42",
+        "spineBg": "#EEDFBF"
+      }
+    },
+    {
+      "id": 51,
+      "slug": "49_cognitive_awakening",
+      "url": "/prototype/?book=51",
+      "title": "认知觉醒",
+      "originalTitle": "Cognitive Awakening",
+      "author": "周岭 著",
+      "isbn13": "978-7-115-54342-4",
+      "enIsbn13": "",
+      "category": "思维、认知与人文启迪",
+      "jasonNote": "很典型的讲思考的书，可以理解为「思考如何思考」（元认知）的书。",
+      "summary": "一本把脑科学、心理学与个人成长打通的诚恳之作。作者借“本能脑、情绪脑、理智脑”三层结构，讲透了焦虑与拖延的根源，并给出冥想、阅读写作与刻意练习等可落地的元认知工具。",
+      "keyPoints": [
+        {
+          "topic": "锻炼「元认知」能力",
+          "detail": "跳出当下情绪，像旁观者一样审视「我现在为什么分心、为什么焦躁」，是自我改变的起点。"
+        },
+        {
+          "topic": "顺应而非硬刚天性",
+          "detail": "理智脑力量很弱，靠纯意志力苦撑必然崩盘；要靠清晰目标、小步反馈与环境设计借力。"
+        },
+        {
+          "topic": "用输出倒逼深度思考",
+          "detail": "真正的阅读不是刷完多少页，而是把触动自己的那一点用自己的话写出来并用到生活里。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/49_cognitive_awakening/front.jpg",
+        "spine": "/assets/covers/49_cognitive_awakening/spine.jpg",
+        "back": "/assets/covers/49_cognitive_awakening/back.jpg",
+        "backdrop": "/assets/backdrops/49_cognitive_awakening.jpg",
+        "paintingCredit": "Edgar Degas · Landscape (1892)"
+      },
+      "theme": {
+        "spineBg": "#9BC4E4",
+        "spineInk": "#1B1A18",
+        "ground": "#144894",
+        "ink": "#F4F1EB"
+      }
+    },
+    {
+      "id": 52,
+      "slug": "50_eurotrash",
+      "url": "/prototype/?book=52",
+      "title": "欧洲你个垃圾",
+      "originalTitle": "Eurotrash: Why America Must Reject the Failed Ideas of a Dying Continent",
+      "author": "戴维·哈萨尼 著",
+      "isbn13": "978-986-213-224-1",
+      "enIsbn13": "9780307405111",
+      "category": "奥派经济学、自由秩序与个人主权",
+      "jasonNote": "讲欧洲这种福利主义如何导致了社会的腐化。",
+      "summary": "一篇立场鲜明、文风辛辣的自由市场评论集：作者剖析了欧洲高税收、高福利与严密劳动管制背后的隐性代价——当社会过度托底却惩罚进取，创新活力、人口结构与财政韧性便会悄然失血。",
+      "keyPoints": [
+        {
+          "topic": "高福利的激励扭曲",
+          "detail": "当不工作拿到的补贴与辛苦工作相差无几，整个社会的奋斗意愿与创业冒险精神会被缓慢侵蚀。"
+        },
+        {
+          "topic": "过度监管的隐性账单",
+          "detail": "看似温柔的职场保护与繁复审批，实则抬高了雇佣门槛，反而把年轻人挡在机会门外。"
+        },
+        {
+          "topic": "兼听则明的思辨价值",
+          "detail": "作为强烈反福利主义的尖锐样本，适合与北欧福利赞歌对照阅读，形成立体的制度判断。"
+        }
+      ],
+      "assets": {
+        "front": "/assets/covers/50_eurotrash/front.jpg",
+        "spine": "/assets/covers/50_eurotrash/spine.jpg",
+        "back": "/assets/covers/50_eurotrash/back.jpg",
+        "backdrop": "/assets/backdrops/50_eurotrash.jpg",
+        "paintingCredit": "Samuel Scott · The Building of Westminster Bridge"
+      },
+      "theme": {
+        "ink": "#0C3F78",
+        "spineInk": "#F3EFE7",
+        "ground": "#F5D636",
+        "spineBg": "#256C8A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+
+# 中间抓取与切图备份（未在 data/books.json 中引用，不推入线上仓库）
+assets/covers/*/front_raw.jpg
+assets/covers/*/jacket_spread.jpg
+assets/covers/skin_in_the_game_en.jpg
+assets/covers/feiduicheng_zh/0*.jpg

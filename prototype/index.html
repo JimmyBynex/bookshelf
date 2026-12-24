@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jason 推荐书架 · 52 本书单</title>
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Guide (llms.txt)" />
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full Booklist for LLMs (llms-full.txt)" />
+  <link rel="alternate" type="application/json" href="/catalog.json" title="Structured Book Catalog (JSON)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --shelf-bg: #0b0b0c;
+      --shelf-ink: #f4efe6;
+
+      /* 动态一书一色（主辅色反转） */
+      --book-ground: #9f3117;
+      --book-ground-rgb: 159, 49, 23;
+      --book-ink: #faf5eb;
+      --book-ink-rgb: 250, 245, 235;
+
+      /* The Type 风格字体栈 */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+
+      /* 书籍几何尺寸：真实平装/精装书脊比例（高宽比 ~9:1，不横向拉伸压扁文字） */
+      --book-h: clamp(300px, min(58vh, 33vw), 468px);
+      --book-w: calc(var(--book-h) / 1.47);
+      --book-d: calc(var(--book-w) * 0.163);
+      --book-d-detail: calc(var(--book-w) * 0.163);
+
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-curtain: cubic-bezier(0.25, 0.85, 0.3, 1);
+      --ease-exit-in: cubic-bezier(0.58, 0, 0.86, 0.24); /* 退场专用先慢后快加速曲线 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--book-ground);
+      color: var(--book-ink);
+      font-family: var(--font-sans);
+      font-feature-settings: "tnum" 1;
+      overflow: hidden;
+      overscroll-behavior-x: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      user-select: none;
+      transition: background-color 560ms var(--ease-editorial), color 420ms ease;
+    }
+
+    .app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--book-ground);
+      color: var(--book-ink);
+      transition: background-color 560ms var(--ease-editorial), color 420ms ease;
+    }
+
+    /* ==================== 全页纸质微纹理层（书架页与详情页共用同一动态书籍主题色，跨视图无缝连续） ==================== */
+    .detail-ground {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: transparent;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .detail-ground::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ==================== 顶部贯穿细线（书架页 → 详情页全程固定，且随书籍文字色同步变化） ==================== */
+    .top-chrome-rule {
+      position: fixed;
+      top: 44px;
+      left: 36px;
+      right: 36px;
+      height: 1px;
+      z-index: 20;
+      background: rgba(var(--book-ink-rgb), 0.34);
+      pointer-events: none;
+      transition: background-color 520ms var(--ease-editorial);
+    }
+
+    /* ==================== 详情页 60/40 非对称双栏（2行×2列网格，锁定左侧油画顶边与右侧标题顶线水平齐平） ==================== */
+    .detail-layout {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: minmax(0, 59%) minmax(0, 41%);
+      grid-template-rows: clamp(82px, 11.5vh, 114px) minmax(0, 1fr);
+      padding: 45px 36px 24px;
+      column-gap: 46px;
+      row-gap: 12px;
+      pointer-events: none;
+      color: var(--book-ink);
+    }
+
+    .app.phase-content .detail-layout { pointer-events: auto; }
+
+    .detail-top-bar {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 540px;
+      padding-top: 12px;
+      opacity: 0;
+      transform: translate3d(24px, 0, 0);
+      will-change: opacity, transform;
+      transition: opacity 420ms var(--ease-editorial), transform 520ms var(--ease-editorial);
+    }
+
+    .app.phase-content .detail-top-bar {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .app:not(.phase-content) .detail-top-bar {
+      transition: opacity 320ms var(--ease-exit-in) 0ms, transform 340ms var(--ease-exit-in) 0ms;
+      transform: translate3d(44px, 0, 0);
+    }
+
+    .back-link {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      color: rgba(var(--book-ink-rgb), 0.78);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: color 200ms ease;
+    }
+    .back-link:hover { color: var(--book-ink); }
+
+    .detail-title-slot {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .stage-slot {
+      grid-column: 1;
+      grid-row: 2;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* ==================== 动态展台背景卡：直接锚定在左侧展台位，自下而上从容缓慢拉幕展开 ==================== */
+    /* ==================== 整页色块推幕层（Full-Bleed Rising Sheet Curtain）：下一本书的整屏专色+油画自下而上推起 ==================== */
+    .rising-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--sheet-ground, var(--book-ground));
+      transform: translate3d(0, 100vh, 0);
+      visibility: hidden;
+      will-change: transform;
+    }
+
+    .rising-sheet.is-active {
+      visibility: visible;
+    }
+
+    .rising-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .rising-sheet-plate {
+      position: absolute;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--plate-ground, var(--sheet-ground));
+      will-change: transform;
+    }
+
+    /* ==================== 动态展台背景卡：当前书的油画展台（位于推幕层之下，进入推幕时利落上滑清场） ==================== */
+    .floating-stage-card {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 3;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: transparent;
+      clip-path: inset(100% 0% 0% 0% round 10px);
+      -webkit-clip-path: inset(100% 0% 0% 0% round 10px);
+      opacity: 0;
+      will-change: clip-path, opacity;
+      transition:
+        clip-path 1150ms var(--ease-curtain) 110ms,
+        -webkit-clip-path 1150ms var(--ease-curtain) 110ms,
+        opacity 480ms ease 80ms;
+    }
+
+    .app.phase-stage .floating-stage-card {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 10px);
+      -webkit-clip-path: inset(0% 0% 0% 0% round 10px);
+    }
+
+    /* 退出第 1 拍（phase-retract）：油画自上而下收拢，与右侧详情退场严格同步！ */
+    .app.phase-retract .floating-stage-card,
+    .app.phase-closing .floating-stage-card {
+      opacity: 0.96;
+      clip-path: inset(100% 0% 0% 0% round 10px);
+      -webkit-clip-path: inset(100% 0% 0% 0% round 10px);
+      transition:
+        clip-path 480ms var(--ease-exit-in) 0ms,
+        -webkit-clip-path 480ms var(--ease-exit-in) 0ms,
+        opacity 220ms ease 320ms;
+    }
+
+    /* 双画板滚动耦合容器（Plate A 上行退场 + Plate B 下方接力，中间态可同时停留展示两张画边界） */
+    .stage-plate {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--plate-ground, var(--book-ground));
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .stage-plate.is-hidden {
+      visibility: hidden;
+    }
+
+    .stage-painting {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      /* 保留古典油画笔触与明暗层次，同时适度收敛原画跳脱色相，让环境光釉色把油画与页面主色融为一体 */
+      filter: saturate(0.45) contrast(0.96) brightness(0.95);
+      transform: scale(1.04);
+    }
+
+    /* 环境光釉色融合（Ambient Color Glaze）：每张油画板各自披上对应书籍主色的展厅环境光，双画同框时各自和谐 */
+    .stage-painting::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.44);
+      mix-blend-mode: color;
+      pointer-events: none;
+    }
+
+    .stage-painting::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.04) 0%, rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.34) 100%),
+        linear-gradient(180deg, rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.08) 0%, rgba(var(--plate-ground-rgb, var(--book-ground-rgb)), 0.22) 100%);
+      mix-blend-mode: multiply;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    /* ==================== 右侧：52 本连续阅读流（顶部分割线与左侧油画展台顶边 0px 齐平，滚动可停留在相邻两书中间态） ==================== */
+    .detail-right {
+      position: relative;
+      grid-column: 2;
+      grid-row: 2;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      padding: 0 8px 0 0;
+      max-width: 540px;
+      user-select: text;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overscroll-behavior-y: contain;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(44px, 0, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 480ms var(--ease-editorial),
+        transform 600ms var(--ease-editorial),
+        visibility 0ms linear 480ms;
+    }
+
+    .app.phase-content .detail-right {
+      overflow-y: auto;
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 520ms var(--ease-editorial),
+        transform 640ms var(--ease-editorial),
+        visibility 0ms linear 0ms;
+    }
+
+    /* 退出第 1 拍：右侧以「先慢后快（ease-in）」与左侧油画同步收起 */
+    .app:not(.phase-content) .detail-right {
+      opacity: 0;
+      transform: translate3d(64px, 0, 0);
+      transition:
+        opacity 420ms var(--ease-exit-in) 0ms,
+        transform 440ms var(--ease-exit-in) 0ms,
+        visibility 0ms linear 440ms;
+    }
+
+    .detail-right::-webkit-scrollbar { display: none; }
+
+    .detail-book-entry {
+      min-height: 100%;
+      padding-bottom: clamp(460px, 82vh, 720px);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      color: var(--entry-ink, var(--book-ink));
+    }
+
+    .detail-book-entry:last-child {
+      padding-bottom: 64px;
+    }
+
+    .editorial-section {
+      transition: border-color 420ms ease;
+    }
+
+    .editorial-section:first-child {
+      padding-top: 14px;
+      border-top: 1px solid rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.36);
+    }
+
+    .editorial-section + .editorial-section {
+      padding-top: 26px;
+      border-top: 1px solid rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.22);
+    }
+
+    /* 当前焦点书的 3 段文案在进场时保留微错峰节奏 */
+    .detail-book-entry.is-entry-stagger .editorial-section {
+      opacity: 0;
+      transform: translate3d(26px, 0, 0);
+      transition: transform 640ms var(--ease-editorial), opacity 520ms var(--ease-editorial);
+    }
+    .app.phase-content .detail-book-entry.is-entry-stagger .editorial-section { opacity: 1; transform: translate3d(0, 0, 0); }
+    .app.phase-content .detail-book-entry.is-entry-stagger .editorial-section:nth-child(1) { transition-delay: 0ms; }
+    .app.phase-content .detail-book-entry.is-entry-stagger .editorial-section:nth-child(2) { transition-delay: 90ms; }
+    .app.phase-content .detail-book-entry.is-entry-stagger .editorial-section:nth-child(3) { transition-delay: 180ms; }
+    .app:not(.phase-content) .detail-book-entry.is-entry-stagger .editorial-section {
+      opacity: 0;
+      transform: translate3d(32px, 0, 0);
+      transition: opacity 420ms var(--ease-exit-in) 0ms, transform 440ms var(--ease-exit-in) 0ms;
+    }
+
+    .section-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.56);
+      margin-bottom: 8px;
+    }
+
+    .detail-book-title {
+      font-size: clamp(38px, 3.8vw, 58px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--entry-ink, var(--book-ink));
+      margin-bottom: 12px;
+    }
+
+    .detail-book-title.is-long {
+      font-size: clamp(30px, 2.9vw, 44px);
+      line-height: 1.18;
+    }
+
+    .detail-author { font-size: 18px; line-height: 1.48; color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.84); }
+    .detail-isbn { margin-top: 6px; font-size: 12.5px; letter-spacing: 0.06em; color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.46); }
+    .editorial-body { font-size: 18px; line-height: 1.72; color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.94); }
+    .editorial-points { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; font-size: 15.5px; line-height: 1.72; color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.8); }
+    .editorial-points strong { color: var(--entry-ink, var(--book-ink)); font-weight: 600; }
+    .painting-credit { margin-top: 20px; font-size: 12px; color: rgba(var(--entry-ink-rgb, var(--book-ink-rgb)), 0.42); letter-spacing: 0.03em; }
+
+    /* ==================== 连续书名轨道（52 本全量贯通，边缘柔化渐隐，严格等书与油画收净后才随滚动上收） ==================== */
+    .title-ribbon-viewport {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+      clip-path: inset(45px 0px 0px 0px);
+      -webkit-clip-path: inset(45px 0px 0px 0px);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .title-ribbon-y {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, transform;
+      transition: opacity 280ms var(--ease-editorial), transform 340ms var(--ease-editorial);
+    }
+
+    .title-ribbon-y.is-hidden {
+      opacity: 0;
+      transform: translate3d(0, -30px, 0);
+      transition: opacity 220ms var(--ease-exit-in), transform 240ms var(--ease-exit-in);
+    }
+
+    .app.phase-stage .title-ribbon-viewport {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 51%, transparent 58.5%);
+      mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 51%, transparent 58.5%);
+    }
+
+    /* 标题轨道永久锚定在与详情页完全同一条水平线上（Y 轴 0 跳动，只做纯水平顺滑移动！） */
+    .title-ribbon {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      z-index: 12;
+      display: flex;
+      align-items: baseline;
+      gap: clamp(34px, 3.6vw, 56px);
+      white-space: nowrap;
+      pointer-events: none;
+      transform-origin: center bottom;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 940ms var(--ease-editorial);
+    }
+
+    .ribbon-item {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--book-ink);
+      opacity: 0.24;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 420ms var(--ease-editorial), color 420ms ease;
+    }
+
+    .ribbon-item:hover { opacity: 0.48; }
+    .ribbon-item.is-active { opacity: 1; cursor: default; }
+
+    .ribbon-idx {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-top: 8px;
+      opacity: 0.62;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ribbon-name {
+      font-size: clamp(40px, 4.6vw, 66px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+    }
+
+    .ribbon-item.is-active .ribbon-name { font-weight: 700; }
+
+    .app.phase-stage .ribbon-item,
+    .app.phase-closing .ribbon-item {
+      pointer-events: none;
+    }
+    .app.phase-stage .ribbon-item {
+      color: var(--book-ink);
+    }
+    .app.phase-stage .ribbon-item:not(.is-active) { opacity: 0.16; }
+    .app.phase-stage .ribbon-item.is-active { opacity: 1; }
+
+    /* ==================== 真 3D 连续书架轨道（进入详情时邻书向下收起，退出时自下而上升起归位） ==================== */
+    .shelf-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: auto;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .app.is-shelf-dragging,
+    .app.is-shelf-dragging .shelf-viewport,
+    .app.is-shelf-dragging .shelf-slot,
+    .app.is-shelf-dragging .ribbon-item {
+      cursor: grabbing !important;
+    }
+
+    .app.is-shelf-dragging .shelf-track {
+      transition: none !important;
+    }
+
+    .app.is-shelf-dragging .title-ribbon {
+      transition: transform 280ms var(--ease-editorial);
+    }
+
+    .app.is-shelf-dragging .shelf-slot:not(.is-active):hover .shelf-book-3d {
+      transform: translate3d(0, 0, calc(var(--book-w) / -2)) rotateY(90deg);
+    }
+
+    .app.is-shelf-dragging .shelf-slot.is-active:hover .shelf-book-3d {
+      transform: translate3d(0, 0, 0px) rotateY(8deg);
+    }
+
+    /* 过渡与详情期间禁用书架点击，主角交接给 hero-book-anchor */
+    .app.phase-drop .shelf-viewport,
+    .app.phase-stage .shelf-viewport,
+    .app.phase-closing .shelf-viewport {
+      pointer-events: none;
+    }
+
+    /* 主角书在交给 hero-book-anchor 期间隐藏自身，避免重影 */
+    .app.phase-drop .shelf-slot.is-active,
+    .app.phase-stage .shelf-slot.is-active,
+    .app.phase-closing .shelf-slot.is-active {
+      visibility: hidden;
+    }
+
+    /* 详情稳态及原地切书期间隐藏整个书架层，并瞬间复位旧书槽位，彻底杜绝旧书闪现下落穿帮 */
+    .app.phase-content .shelf-viewport,
+    .app.is-book-swapping .shelf-viewport {
+      visibility: hidden;
+    }
+
+    .app.is-book-swapping .shelf-slot {
+      transition: none !important;
+    }
+
+    .shelf-track {
+      position: fixed;
+      top: 55%;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      will-change: transform;
+      transition: transform 680ms var(--ease-out-expo);
+    }
+
+    /* 每本书的布局槽位：默认是书脊宽度，选中后丝滑撑开为正面宽度；非选中书支持向下收起 / 自下而上回归 */
+    .shelf-slot {
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--book-d);
+      height: var(--book-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2000px;
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition:
+        width 680ms var(--ease-out-expo),
+        margin 680ms var(--ease-out-expo),
+        transform 680ms var(--ease-editorial) var(--rise-delay, 0ms),
+        opacity 480ms var(--ease-editorial) var(--rise-delay, 0ms);
+    }
+
+    /* 进入详情第一拍：其他所有书籍向下平滑沉落收起 */
+    .app.phase-drop .shelf-slot:not(.is-active),
+    .app.phase-stage .shelf-slot:not(.is-active),
+    .app.phase-closing .shelf-slot:not(.is-active) {
+      transform: translate3d(0, 74vh, 0);
+      opacity: 0;
+      transition:
+        transform 520ms cubic-bezier(0.32, 0, 0.24, 1) var(--drop-delay, 0ms),
+        opacity 380ms ease var(--drop-delay, 0ms);
+    }
+
+    .shelf-slot.is-active {
+      width: var(--book-w);
+      margin: 0 22px;
+      z-index: 4;
+    }
+
+    /* 书架页斜上方打光地面长投影（Stripe Press 同款：斜前上方主光 → 沿书底向左下方投出平行斜长影，书缝透出细光） */
+    .shelf-slot::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: calc(100% - 1px);
+      left: -2%;
+      width: 104%;
+      height: 5px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+      opacity: 0.9;
+      transition: opacity 300ms var(--ease-editorial), transform 340ms var(--ease-editorial);
+    }
+
+    .shelf-slot::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 96px;
+      pointer-events: none;
+      transform-origin: top center;
+      transform: skewX(-24deg) translate3d(0, 0, 0);
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.20) 24%,
+        rgba(0, 0, 0, 0.08) 58%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 84%, transparent 100%);
+      opacity: 0.92;
+      transition:
+        opacity 320ms var(--ease-editorial),
+        transform 360ms var(--ease-editorial),
+        height 480ms var(--ease-editorial);
+    }
+
+    /* 当前展开正面的主角书：投出同角度（-24°）、更宽更深的斜长地面投影 */
+    .shelf-slot.is-active::after {
+      height: 118px;
+      left: -1%;
+      width: 102%;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.38) 0%,
+        rgba(0, 0, 0, 0.22) 26%,
+        rgba(0, 0, 0, 0.09) 62%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    /* 悬停提起书本时：脚底接触影淡去、斜长影顺光向左下偏移变淡，真实呈现书离台面的立体感 */
+    .shelf-slot:not(.is-active):hover::before {
+      opacity: 0.25;
+      transform: translate3d(-4px, 4px, 0);
+    }
+    .shelf-slot:not(.is-active):hover::after {
+      opacity: 0.48;
+      transform: skewX(-24deg) translate3d(-6px, 8px, 0);
+    }
+    .shelf-slot.is-active:hover::before {
+      opacity: 0.38;
+    }
+    .shelf-slot.is-active:hover::after {
+      opacity: 0.62;
+      transform: skewX(-24deg) translate3d(-5px, 6px, 0);
+    }
+
+    /* 进入详情期间隐藏书架投影，保持详情页 3D 书干净清爽 */
+    .app.phase-drop .shelf-slot::before,
+    .app.phase-drop .shelf-slot::after,
+    .app.phase-stage .shelf-slot::before,
+    .app.phase-stage .shelf-slot::after,
+    .app.phase-closing .shelf-slot::before,
+    .app.phase-closing .shelf-slot::after {
+      opacity: 0;
+    }
+
+    /* 书架上每一本真实 3D 书本 */
+    .shelf-book-3d {
+      position: relative;
+      width: var(--book-w);
+      height: var(--book-h);
+      transform-style: preserve-3d;
+      /* 默认状态：先旋 +90° 露真实书脊，再用 -W/2 Z 轴补偿，让书脊表面精准齐平于 Z=0 平面（绝不因透视变形！） */
+      transform: translate3d(0, 0, calc(var(--book-w) / -2)) rotateY(90deg);
+      transition: transform 680ms var(--ease-out-expo);
+    }
+
+    /* 悬停未选中的书脊：微微抽出、轻转露出一丝封面边缘 */
+    .shelf-slot:not(.is-active):hover .shelf-book-3d {
+      transform: translate3d(0, -10px, calc(var(--book-w) / -2 + 18px)) rotateY(76deg);
+    }
+
+    /* 选中状态：从 90° 书脊丝滑旋转展开成正面（保留 8° 微角，既正视封面也能清晰看到真实书脊！） */
+    .shelf-slot.is-active .shelf-book-3d {
+      transform: translate3d(0, 0, 0px) rotateY(8deg);
+    }
+
+    .shelf-slot.is-active:hover .shelf-book-3d {
+      transform: translate3d(0, -6px, 10px) rotateY(13deg);
+    }
+
+    /* 书架书本的 4 个核心可见面（正面、真实书脊、右侧书页、背面） */
+    .s-face {
+      position: absolute;
+      backface-visibility: hidden;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .s-front {
+      width: var(--book-w);
+      height: var(--book-h);
+      transform: translateZ(calc(var(--book-d) / 2));
+      background-color: #ffffff;
+      background-size: cover;
+      border-radius: 1px 3px 3px 1px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .s-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.22) 2.2%, rgba(0,0,0,0.08) 4%, rgba(0,0,0,0) 14%);
+      pointer-events: none;
+    }
+
+    .s-spine {
+      width: var(--book-d);
+      height: var(--book-h);
+      left: 0;
+      top: 0;
+      /* 精确落于左侧 x=0 平面，朝向 -X；当整书 rotateY(+90deg) 时，书脊正好完美正对读者！ */
+      transform: rotateY(-90deg) translateZ(calc(var(--book-d) / 2));
+      background-color: #d8d3cb;
+      background-size: 100% 100%;
+      /* 与斜右上主光一致：右侧受光微亮、左侧背光微暗 */
+      box-shadow:
+        inset -4px 0 7px rgba(255, 255, 255, 0.22),
+        inset 5px 0 9px rgba(0, 0, 0, 0.30);
+    }
+
+    .s-back {
+      width: var(--book-w);
+      height: var(--book-h);
+      transform: rotateY(180deg) translateZ(calc(var(--book-d) / 2));
+      background-color: #e6e2da;
+      background-size: cover;
+      border-radius: 3px 1px 1px 3px;
+    }
+
+    .s-pages {
+      width: calc(var(--book-d) - 4px);
+      height: calc(var(--book-h) - 6px);
+      top: 3px;
+      left: calc(var(--book-w) - (var(--book-d) - 4px) / 2 - 2px);
+      transform: rotateY(90deg);
+      background: repeating-linear-gradient(90deg, #f5f3ee 0px, #f5f3ee 1.5px, #dedad2 1.5px, #dedad2 2.5px);
+    }
+
+    /* ==================== 详情页专属 3D 主角书层（上下独立裁切窗：上书绝不越过推幕线，下书绝不窜入上书色块） ==================== */
+    .hero-book-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .hero-peer-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    .hero-book-anchor {
+      position: fixed;
+      top: 56%;
+      left: 50%;
+      z-index: 15;
+      perspective: 1050px;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 940ms var(--ease-editorial);
+    }
+
+    .hero-book-anchor.is-scrubbing {
+      transition: none !important;
+    }
+
+    .hero-book-peer {
+      position: fixed;
+      top: 56%;
+      left: 50%;
+      z-index: 15;
+      perspective: 1050px;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .hero-book-peer.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .app.phase-content .hero-book-peer.is-visible {
+      pointer-events: auto;
+    }
+
+    .hero-book-peer .book-3d {
+      transform: rotateX(10deg) rotateY(23deg) rotateZ(-4.2deg);
+      transition: none;
+    }
+
+    .app.phase-drop .hero-book-anchor,
+    .app.phase-stage .hero-book-anchor,
+    .app.phase-closing .hero-book-anchor {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 只有右侧详情完全就位（phase-content）后才解锁 360° 拖动！书架与过渡态绝不误触发 */
+    .app.phase-content .hero-book-anchor {
+      pointer-events: auto;
+    }
+
+    .book-3d-wrapper {
+      position: relative;
+      width: var(--book-w);
+      height: var(--book-h);
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+
+    .book-3d-wrapper.is-dragging { cursor: grabbing; }
+
+    .book-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(8deg) rotateZ(0deg);
+      will-change: transform;
+      transition: transform 1020ms var(--ease-editorial);
+    }
+
+    .book-3d.is-dragging { transition: none !important; }
+
+    .face { position: absolute; backface-visibility: hidden; background-position: center; background-repeat: no-repeat; }
+
+    .face-front {
+      width: var(--book-w);
+      height: var(--book-h);
+      transform: translateZ(calc(var(--book-d-detail) / 2));
+      background-color: #ffffff;
+      background-size: cover;
+      border-radius: 1px 3px 3px 1px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .face-front::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.24) 2.2%, rgba(0,0,0,0.09) 3.8%, rgba(255,255,255,0.06) 5.5%, rgba(0,0,0,0) 14%, rgba(0,0,0,0.03) 100%);
+      pointer-events: none;
+    }
+
+    .face-back {
+      width: var(--book-w);
+      height: var(--book-h);
+      transform: rotateY(180deg) translateZ(calc(var(--book-d-detail) / 2));
+      background-color: #ece8e1;
+      background-size: cover;
+      border-radius: 3px 1px 1px 3px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .face-back::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(270deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.18) 2.5%, rgba(0,0,0,0.08) 4.2%, rgba(0,0,0,0) 14%);
+      pointer-events: none;
+    }
+
+    .face-spine {
+      width: var(--book-d-detail);
+      height: var(--book-h);
+      left: 0; top: 0;
+      transform: rotateY(-90deg) translateZ(calc(var(--book-d-detail) / 2));
+      background-color: #e9e7e3;
+      background-size: 100% 100%;
+      box-shadow:
+        inset 3px 0 6px rgba(255, 255, 255, 0.22),
+        inset -3px 0 8px rgba(0, 0, 0, 0.24);
+    }
+
+    .face-pages-right {
+      width: calc(var(--book-d-detail) - 4px);
+      height: calc(var(--book-h) - 6px);
+      top: 3px;
+      left: calc(var(--book-w) - (var(--book-d-detail) - 4px) / 2 - 2px);
+      transform: rotateY(90deg);
+      background: repeating-linear-gradient(90deg, #f6f4ef 0px, #f6f4ef 1.5px, #e3dfd7 1.5px, #e3dfd7 2.5px);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .face-pages-top {
+      width: calc(var(--book-w) - 4px);
+      height: calc(var(--book-d-detail) - 4px);
+      left: 2px;
+      top: calc((var(--book-d-detail) - 4px) / -2 + 3px);
+      transform: rotateX(90deg);
+      background: repeating-linear-gradient(0deg, #f3f1ec 0px, #f3f1ec 1.5px, #e0dcd4 1.5px, #e0dcd4 2.5px);
+    }
+
+    .face-pages-bottom {
+      width: calc(var(--book-w) - 4px);
+      height: calc(var(--book-d-detail) - 4px);
+      left: 2px;
+      top: calc(var(--book-h) - (var(--book-d-detail) - 4px) / 2 - 3px);
+      transform: rotateX(-90deg);
+      background: repeating-linear-gradient(0deg, #ece9e2 0px, #ece9e2 1.5px, #d8d3ca 1.5px, #d8d3ca 2.5px);
+    }
+
+    /* ==================== 顶部统一导航栏（双端共有：左上角品牌锚点 + 桌面右上角书单眉标，对齐 Corner Anchoring） ==================== */
+    .mobile-top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      padding: 0 36px;
+      z-index: 32;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--book-ink);
+      transition: color 420ms ease;
+    }
+
+    .mobile-brand-btn {
+      background: none;
+      border: none;
+      color: var(--book-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 8px 0;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 180ms ease, color 420ms ease;
+    }
+
+    .mobile-brand-btn:hover { opacity: 0.65; }
+    .mobile-brand-btn:active { opacity: 0.5; }
+
+    .desktop-top-eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: rgba(var(--book-ink-rgb), 0.62);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: color 420ms ease;
+    }
+
+    /* ==================== 书架底部极简条（与移动端统一 Corner Anchoring 视觉语言：[ ▶ ] 书名 + [ ← ] 03 / 52 [ → ]） ==================== */
+    .shelf-footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 24px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      font-family: ui-monospace, "SF Mono", Menlo, var(--font-sans);
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: rgba(var(--book-ink-rgb), 0.78);
+      will-change: opacity, transform;
+      transition: opacity 280ms ease, transform 280ms ease, color 420ms ease;
+    }
+
+    .app.phase-drop .shelf-footer,
+    .app.phase-stage .shelf-footer,
+    .app.phase-closing .shelf-footer {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      pointer-events: none;
+    }
+
+    .footer-anchor-btn {
+      background: none;
+      border: none;
+      color: rgba(var(--book-ink-rgb), 0.84);
+      font-family: inherit;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: opacity 200ms ease, color 420ms ease;
+    }
+    .footer-anchor-btn:hover { opacity: 0.65; }
+
+    .footer-nav { display: flex; align-items: center; gap: 22px; }
+    .footer-count {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: rgba(var(--book-ink-rgb), 0.72);
+      min-width: 64px;
+      text-align: center;
+    }
+    .footer-action {
+      background: none; border: none; color: var(--book-ink);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+      cursor: pointer; padding: 6px 4px; transition: opacity 200ms ease, color 420ms ease;
+    }
+    .footer-action:hover { opacity: 0.6; }
+    .footer-action:disabled { opacity: 0.24; pointer-events: none; }
+
+    /* ==================== 移动端（≤ 768px）：横向 3D 排列书架 + 四边画框视觉锚点 + Stripe 大画幅上下详情 ==================== */
+    .mobile-sub-eyebrow,
+    .mobile-shelf-controls,
+    .mobile-shelf-anchor {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        /* 严格对齐 Stripe Press 手机书架黄金比例：居中封面宽 ≈ 58.5vw，左右两侧各紧贴露出 2 根完整书脊 */
+        --book-w: clamp(210px, 58.5vw, 250px);
+        --book-h: calc(var(--book-w) * 1.47);
+        --book-d: calc(var(--book-w) * 0.163);
+        --book-d-detail: calc(var(--book-w) * 0.163);
+      }
+
+      html, body, .app {
+        height: 100dvh;
+        min-height: 100dvh;
+      }
+
+      .top-chrome-rule {
+        top: 44px;
+        left: 16px;
+        right: 16px;
+        z-index: 30;
+      }
+
+      /* 移动端顶部栏：左右边距收窄为 16px，右上角眉标下移到顶线下方左对齐 */
+      .mobile-top-bar {
+        padding: 0 16px;
+      }
+
+      .desktop-top-eyebrow {
+        display: none;
+      }
+
+      /* 顶线下方轻眉标（对齐 Stripe Press `[ FULL CATALOGUE ]`，自然压低主视觉重心并建立顶部节奏） */
+      .mobile-sub-eyebrow {
+        position: fixed;
+        top: 56px;
+        left: 16px;
+        z-index: 26;
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        color: rgba(var(--book-ink-rgb), 0.68);
+        pointer-events: none;
+        transition: opacity 240ms ease, transform 280ms var(--ease-editorial), color 420ms ease;
+      }
+
+      .app.phase-drop .mobile-sub-eyebrow,
+      .app.phase-stage .mobile-sub-eyebrow,
+      .app.phase-content .mobile-sub-eyebrow {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+      }
+
+      /* 书架下方居中翻页：紧贴书底 52px 落于柔光投影区内，对齐 Stripe Press `[ ← ]   15 / 21   [ → ]` */
+      .mobile-shelf-controls {
+        position: fixed;
+        left: 50%;
+        top: calc(172px + var(--book-h) + 52px);
+        transform: translate3d(-50%, 0, 0);
+        z-index: 26;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        color: var(--book-ink);
+        transition: opacity 280ms var(--ease-editorial), transform 320ms var(--ease-editorial), color 420ms ease;
+      }
+
+      /* 底角视觉收口锚点（对齐 Stripe Press `[ ▶ ] THE SCALING ERA`：封住底部画框，把剩余空白转化为高级呼吸留白） */
+      .mobile-shelf-anchor {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        z-index: 26;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: none;
+        padding: 6px 0;
+        color: rgba(var(--book-ink-rgb), 0.82);
+        font-family: ui-monospace, "SF Mono", Menlo, var(--font-sans);
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 260ms var(--ease-editorial), transform 300ms var(--ease-editorial), color 420ms ease;
+      }
+
+      .mobile-shelf-anchor:active { opacity: 0.55; }
+
+      .mobile-anchor-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .app.phase-drop .mobile-shelf-anchor,
+      .app.phase-stage .mobile-shelf-anchor,
+      .app.phase-content .mobile-shelf-anchor,
+      .app.phase-closing .mobile-shelf-anchor {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        pointer-events: none;
+      }
+
+      .app.phase-drop .mobile-shelf-controls,
+      .app.phase-stage .mobile-shelf-controls,
+      .app.phase-content .mobile-shelf-controls,
+      .app.phase-closing .mobile-shelf-controls {
+        opacity: 0;
+        transform: translate3d(-50%, 14px, 0);
+        pointer-events: none;
+      }
+
+      .mobile-nav-btn {
+        background: none;
+        border: none;
+        color: var(--book-ink);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 13.5px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        min-width: 48px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 180ms ease, color 420ms ease;
+      }
+
+      .mobile-nav-btn:active { opacity: 0.55; }
+      .mobile-nav-btn:disabled { opacity: 0.24; pointer-events: none; }
+
+      .mobile-index-badge {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: rgba(var(--book-ink-rgb), 0.78);
+        min-width: 66px;
+        text-align: center;
+        white-space: nowrap;
+        transition: color 420ms ease;
+      }
+
+      /* 移动端书名标题带（严格对齐 Stripe Press：眉标下方 24px，大号居中，与书顶仅留 28px 紧凑张力） */
+      .title-ribbon-viewport {
+        top: 0;
+        height: 170px;
+        z-index: 22;
+        clip-path: inset(45px 0px 0px 0px);
+        -webkit-clip-path: inset(45px 0px 0px 0px);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+        transition: opacity 280ms var(--ease-editorial), transform 340ms var(--ease-editorial);
+      }
+
+      .app.phase-drop .title-ribbon-viewport,
+      .app.phase-stage .title-ribbon-viewport,
+      .app.phase-content .title-ribbon-viewport {
+        opacity: 0;
+        transform: translate3d(0, -18px, 0);
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+      }
+
+      .title-ribbon {
+        top: 100px !important;
+        gap: 28px;
+      }
+
+      .app.is-shelf-dragging .title-ribbon {
+        transition: none !important;
+      }
+
+      .ribbon-item {
+        font-size: clamp(26px, 7.6vw, 33px);
+        gap: 0;
+        letter-spacing: -0.025em;
+        transform-origin: center center;
+        transform: scale(0.92);
+        opacity: 0.36;
+        transition: opacity 320ms var(--ease-editorial), transform 380ms var(--ease-editorial), color 420ms ease;
+      }
+
+      .ribbon-item.is-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .ribbon-idx {
+        display: none;
+      }
+
+      /* 移动端书架态：紧凑密排书脊（2px 细缝，左右各紧贴露出 2 本立书，居中封面微微前凸） */
+      .shelf-viewport {
+        touch-action: none;
+      }
+
+      .shelf-track {
+        gap: 2px;
+      }
+
+      .shelf-slot.is-active {
+        margin: 0 2px;
+      }
+
+      .shelf-slot::after {
+        height: 92px;
+      }
+
+      .shelf-slot.is-active::after {
+        height: 112px;
+      }
+
+      .shelf-footer {
+        display: none !important;
+      }
+
+      /* 移动端详情页（Stripe Press 同款比例：首屏 60dvh 大画幅油画+3D书，下方仅露标题，下滑后油画上收释放全屏阅读） */
+      .detail-layout {
+        display: block;
+        padding: 0;
+      }
+
+      .detail-title-slot,
+      .detail-top-bar {
+        display: none;
+      }
+
+      .stage-slot {
+        position: fixed;
+        top: 56px;
+        left: 16px;
+        right: 16px;
+        height: clamp(465px, 65dvh, 560px);
+        pointer-events: none;
+      }
+
+      .floating-stage-card,
+      .stage-plate,
+      .rising-sheet-plate {
+        border-radius: 8px;
+      }
+
+      /* 移动端 3D 书本层严格裁切在 56px 展台顶边之下，且直接摸书可 360° 惯性转书 */
+      .hero-book-layer,
+      .hero-peer-layer {
+        clip-path: inset(56px 0px 0px 0px);
+        -webkit-clip-path: inset(56px 0px 0px 0px);
+      }
+
+      .book-3d-wrapper {
+        touch-action: none;
+      }
+
+      /* 移动端 52 本连续纵向阅读流：铺满顶线下方全屏，每本书顶部预留大画幅油画视窗，点进首屏只露大油画+书+标题！ */
+      .detail-right {
+        position: fixed;
+        top: 45px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: auto;
+        max-width: none;
+        padding: 0 16px;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+        transform: translate3d(0, 34px, 0);
+      }
+
+      .app:not(.phase-content) .detail-right {
+        opacity: 0;
+        transform: translate3d(0, 44px, 0);
+      }
+
+      .detail-book-entry {
+        min-height: 100%;
+        padding-top: calc(clamp(465px, 65dvh, 560px) + 32px);
+        padding-bottom: clamp(230px, 30dvh, 290px);
+        gap: 24px;
+      }
+
+      .detail-book-entry:last-child {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .detail-book-entry.is-entry-stagger .editorial-section {
+        transform: translate3d(0, 24px, 0);
+      }
+
+      .app:not(.phase-content) .detail-book-entry.is-entry-stagger .editorial-section {
+        transform: translate3d(0, 30px, 0);
+      }
+
+      .editorial-section:first-child {
+        padding-top: 14px;
+      }
+
+      .editorial-section + .editorial-section {
+        padding-top: 20px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        margin-bottom: 8px;
+      }
+
+      .detail-book-title {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      .detail-book-title.is-long {
+        font-size: clamp(23px, 6.8vw, 30px);
+        line-height: 1.2;
+      }
+
+      .detail-author { font-size: 16px; line-height: 1.48; }
+      .detail-isbn { margin-top: 6px; font-size: 12px; }
+      .editorial-body { font-size: 16px; line-height: 1.74; }
+      .editorial-points { margin-top: 14px; gap: 12px; font-size: 14.5px; line-height: 1.72; }
+      .painting-credit { margin-top: 18px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="detail-ground"></div>
+
+    <!-- 顶部贯穿分割细线（从排列展示页无缝带入详情页） -->
+    <div class="top-chrome-rule" aria-hidden="true"></div>
+
+    <!-- 双端统一顶部栏：左上角「Jason 推荐书架」，桌面右上角「[ 完整书单 · 52 ]」 -->
+    <header class="mobile-top-bar" id="mobileTopBar">
+      <button class="mobile-brand-btn" id="mobileBrandBtn" type="button">Jason 推荐书架</button>
+      <span class="desktop-top-eyebrow" id="desktopTopEyebrow">[ 完整书单 · 52 ]</span>
+    </header>
+
+    <!-- 移动端眉标（对齐 Stripe Press `[ FULL CATALOGUE ]`） -->
+    <div class="mobile-sub-eyebrow" aria-hidden="true">[ 完整书单 ]</div>
+
+    <!-- 移动端书架下方居中翻页控制：[ ← ]   01 / 52   [ → ] -->
+    <nav class="mobile-shelf-controls" id="mobileShelfControls" aria-label="书架翻页">
+      <button class="mobile-nav-btn" id="mobilePrevBtn" type="button" aria-label="上一本">[ ← ]</button>
+      <span class="mobile-index-badge" id="mobileIndexBadge">01 / 52</span>
+      <button class="mobile-nav-btn" id="mobileNextBtn" type="button" aria-label="下一本">[ → ]</button>
+    </nav>
+
+    <!-- 移动端底角视觉收口锚点（对齐 Stripe Press `[ ▶ ] THE SCALING ERA`，点击同样进入详情） -->
+    <button class="mobile-shelf-anchor" id="mobileShelfAnchor" type="button">
+      <span>[ ▶ ]</span>
+      <span class="mobile-anchor-text" id="mobileAnchorText">黑天鹅</span>
+    </button>
+
+    <!-- 整页色块推幕层（Stripe Press 同款：下一本书的 100vw 专色页 + 油画自下而上推起，中间态清透无重叠） -->
+    <div class="rising-sheet" id="risingSheet" aria-hidden="true">
+      <div class="rising-sheet-plate" id="stagePlateB">
+        <div class="stage-painting" id="stagePaintingB"></div>
+      </div>
+    </div>
+
+    <!-- 动态展台卡片：当前书的油画展台 -->
+    <div class="floating-stage-card" id="floatingStageCard">
+      <div class="stage-plate" id="stagePlateA">
+        <div class="stage-painting" id="stagePaintingA"></div>
+      </div>
+    </div>
+
+    <!-- 详情页 2×2 对齐网格版面 -->
+    <div class="detail-layout">
+      <div class="detail-title-slot" id="detailTitleSlot"></div>
+
+      <div class="detail-top-bar">
+        <button class="back-link" id="backBtn" type="button">← 返回书架</button>
+      </div>
+
+      <div class="stage-slot" id="stageSlot"></div>
+
+      <!-- 52 本书连续纵向阅读流（Scroll-Driven Continuous Stream） -->
+      <aside class="detail-right" id="detailRight" aria-label="书籍详情"></aside>
+    </div>
+
+    <!-- 连续书名轨道（全量 52 本贯通左右屏幕边界） -->
+    <div class="title-ribbon-viewport">
+      <div class="title-ribbon-y" id="titleRibbonY">
+        <div class="title-ribbon" id="titleRibbon"></div>
+      </div>
+    </div>
+
+    <!-- 真 3D 连续书架（52 本真实三面贴图 3D 书，点书脊 90° 丝滑展开） -->
+    <div class="shelf-viewport" id="shelfViewport">
+      <div class="shelf-track" id="shelfTrack"></div>
+    </div>
+
+    <!-- 详情页专属 3D 主角书层（主书层 + 独立裁切的推幕副书层，双方严格隔离于推幕分界线两侧） -->
+    <div class="hero-book-layer" id="heroBookLayer">
+      <div class="hero-book-anchor" id="bookAnchor">
+        <div class="book-3d-wrapper" id="bookWrapper" title="按住书本可 360° 拖动旋转，双击回正">
+          <div class="book-3d" id="book3d">
+            <div class="face face-front" id="faceFront"></div>
+            <div class="face face-back" id="faceBack"></div>
+            <div class="face face-spine" id="faceSpine"></div>
+            <div class="face face-pages-right"></div>
+            <div class="face face-pages-top"></div>
+            <div class="face face-pages-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-peer-layer" id="heroPeerLayer" aria-hidden="true">
+      <div class="hero-book-peer" id="bookAnchorPeer">
+        <div class="book-3d-wrapper" id="peerWrapper" title="按住书本可 360° 拖动旋转，双击回正">
+          <div class="book-3d" id="peerBook3d">
+            <div class="face face-front" id="peerFront"></div>
+            <div class="face face-back" id="peerBack"></div>
+            <div class="face face-spine" id="peerSpine"></div>
+            <div class="face face-pages-right"></div>
+            <div class="face face-pages-top"></div>
+            <div class="face face-pages-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="shelf-footer">
+      <button class="footer-anchor-btn" id="openDetailBtn" type="button">
+        <span>[ ▶ ]</span>
+        <span id="footerStatus">黑天鹅</span>
+      </button>
+      <div class="footer-nav">
+        <button class="footer-action" id="prevBookBtn" type="button" aria-label="上一本">[ ← ]</button>
+        <span class="footer-count" id="desktopIndexBadge">01 / 52</span>
+        <button class="footer-action" id="nextBookBtn" type="button" aria-label="下一本">[ → ]</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const app = document.getElementById("app");
+    const shelfViewport = document.getElementById("shelfViewport");
+    const shelfTrack = document.getElementById("shelfTrack");
+    const heroBookLayer = document.getElementById("heroBookLayer");
+    const heroPeerLayer = document.getElementById("heroPeerLayer");
+    const bookAnchor = document.getElementById("bookAnchor");
+    const bookAnchorPeer = document.getElementById("bookAnchorPeer");
+    const book3d = document.getElementById("book3d");
+    const peerBook3d = document.getElementById("peerBook3d");
+    const bookWrapper = document.getElementById("bookWrapper");
+    const peerWrapper = document.getElementById("peerWrapper");
+    const titleRibbonY = document.getElementById("titleRibbonY");
+    const titleRibbon = document.getElementById("titleRibbon");
+    const stageSlot = document.getElementById("stageSlot");
+    const risingSheet = document.getElementById("risingSheet");
+    const floatingStageCard = document.getElementById("floatingStageCard");
+    const stagePlateA = document.getElementById("stagePlateA");
+    const stagePlateB = document.getElementById("stagePlateB");
+    const stagePaintingA = document.getElementById("stagePaintingA");
+    const stagePaintingB = document.getElementById("stagePaintingB");
+    const detailTitleSlot = document.getElementById("detailTitleSlot");
+    const detailRight = document.getElementById("detailRight");
+
+    const faceFront = document.getElementById("faceFront");
+    const faceBack = document.getElementById("faceBack");
+    const faceSpine = document.getElementById("faceSpine");
+    const peerFront = document.getElementById("peerFront");
+    const peerBack = document.getElementById("peerBack");
+    const peerSpine = document.getElementById("peerSpine");
+
+    const footerStatus = document.getElementById("footerStatus");
+    const desktopIndexBadge = document.getElementById("desktopIndexBadge");
+    const openDetailBtn = document.getElementById("openDetailBtn");
+    const backBtn = document.getElementById("backBtn");
+    const prevBookBtn = document.getElementById("prevBookBtn");
+    const nextBookBtn = document.getElementById("nextBookBtn");
+    const mobileBrandBtn = document.getElementById("mobileBrandBtn");
+    const mobilePrevBtn = document.getElementById("mobilePrevBtn");
+    const mobileNextBtn = document.getElementById("mobileNextBtn");
+    const mobileIndexBadge = document.getElementById("mobileIndexBadge");
+    const mobileShelfAnchor = document.getElementById("mobileShelfAnchor");
+    const mobileAnchorText = document.getElementById("mobileAnchorText");
+    const isMobileViewport = () => window.matchMedia("(max-width: 768px)").matches;
+
+    const PRESETS = {
+      shelf: { rx: 0, ry: 8, rz: 0 },
+      lift:  { rx: 5, ry: 15, rz: -2.1 },
+      hero:  { rx: 10, ry: 23, rz: -4.2 }
+    };
+
+    let BOOKS = [];
+    let slotEls = [];
+    let ribbonEls = [];
+    let entryEls = [];
+    let activeIdx = 0;
+    let state = "shelf"; // "shelf" | "drop" | "stage" | "settled" | "closing-content" | "closing-stage"
+    let phaseTimer = null;
+    let rot = { ...PRESETS.shelf };
+    let isDragging = false;
+    let draggingTarget = "hero"; // "hero" | "peer"
+    let dragPointerId = null;
+    let dragOffset = { rx: 0, ry: 0 };
+    let peerDragOffset = { rx: 0, ry: 0 };
+    let dragVel = { rx: 0, ry: 0 };
+    let peerDragVel = { rx: 0, ry: 0 };
+    let startX = 0, startY = 0;
+    let lastDragX = 0, lastDragY = 0, lastDragTime = 0;
+    let startRot = { rx: 0, ry: 0 };
+
+    /* 双画板与双 3D 书贴图缓存 + 解耦弹簧阻尼物理引擎状态（Stripe Press 同款：原生极速滚动 + 3D 书二阶弹簧阻尼跟随） */
+    let plateAIdx = -1;
+    let plateBIdx = -1;
+    let heroAIdx = -1;
+    let heroBIdx = -1;
+    let isMidBoundary = false;
+    let lastPairIdx = 0;
+    let physicsRaf = null;
+    let physicsLastTime = 0;
+    let lastScrollY = 0;
+    let lastScrollTime = 0;
+    let smoothScrollVel = 0;
+
+    function createBookSpring(pose = PRESETS.hero) {
+      return {
+        dy: 0, tz: 0, rx: pose.rx, ry: pose.ry, rz: pose.rz, scale: 1,
+        vDy: 0, vTz: 0, vRx: 0, vRy: 0, vRz: 0, vScale: 0,
+        tDy: 0, tTz: 0, tRx: pose.rx, tRy: pose.ry, tRz: pose.rz, tScale: 1
+      };
+    }
+    const heroSpring = createBookSpring(PRESETS.hero);
+    const peerSpring = createBookSpring({ rx: 84, ry: 50, rz: -24 });
+    let peerSpringSeededIdx = -1;
+
+    /* 书架鼠标直接拖拽（Direct Manipulation）与滚轮横向翻书状态 */
+    let suppressClickUntil = 0;
+    const shelfDrag = {
+      active: false,
+      moved: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      startIdx: 0,
+      lastRawIdx: 0,
+      samples: []
+    };
+    let wheelAccum = 0;
+    let wheelLastTime = 0;
+    let wheelLastStepTime = 0;
+    let wheelResetTimer = null;
+
+    function hexToRgbTriplet(hex) {
+      const clean = (hex || "#FAF5EB").replace("#", "");
+      const num = parseInt(clean, 16);
+      return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+    }
+
+    function clampIdx(i) {
+      return Math.max(0, Math.min(BOOKS.length - 1, i));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const ASSET_VER = "v30";
+    function assetUrl(u) {
+      if (!u) return "";
+      return u + (u.includes("?") ? "&" : "?") + ASSET_VER;
+    }
+
+    /* ==================== 0. 构建 52 本全量贯通书名轨道（上标序号隔开，无斜杠、左右贯通） ==================== */
+    function buildTitleRibbon() {
+      titleRibbon.innerHTML = "";
+      ribbonEls = [];
+      BOOKS.forEach((book, idx) => {
+        const item = document.createElement("span");
+        item.className = "ribbon-item";
+        item.dataset.idx = idx;
+        item.innerHTML = `<span class="ribbon-idx">${String(book.id).padStart(2, "0")}</span><span class="ribbon-name">${escapeHtml(book.title)}</span>`;
+        item.addEventListener("click", () => {
+          if (state !== "shelf" || performance.now() < suppressClickUntil) return;
+          if (idx === activeIdx) {
+            openDetail();
+          } else {
+            selectBook(idx, false);
+          }
+        });
+        titleRibbon.appendChild(item);
+        ribbonEls[idx] = item;
+      });
+    }
+
+    /* ==================== 1. 构建 52 本有头有尾真 3D 书架（严格按书单顺序 #01 → #52，不循环） ==================== */
+    function buildShelf() {
+      shelfTrack.innerHTML = "";
+      slotEls = [];
+      const total = BOOKS.length;
+
+      for (let idx = 0; idx < total; idx++) {
+        const book = BOOKS[idx];
+        const slot = document.createElement("div");
+        slot.className = "shelf-slot";
+        slot.dataset.idx = idx;
+        slot.title = `${String(book.id).padStart(2, "0")} · ${book.title}`;
+
+        slot.innerHTML = `
+          <div class="shelf-book-3d">
+            <div class="s-face s-front" style="background-image:url('${assetUrl(book.front)}')"></div>
+            <div class="s-face s-spine" style="background-image:url('${assetUrl(book.spine)}')"></div>
+            <div class="s-face s-pages"></div>
+          </div>
+        `;
+
+        slot.addEventListener("click", () => {
+          if (state !== "shelf" || performance.now() < suppressClickUntil) return;
+          if (idx === activeIdx) {
+            openDetail();
+          } else {
+            selectBook(idx, false);
+          }
+        });
+
+        shelfTrack.appendChild(slot);
+        slotEls[idx] = slot;
+      }
+    }
+
+    /* ==================== 2. 构建右侧/移动端下方 52 本连续纵向阅读流（Scroll-Driven Continuous Stream） ==================== */
+    function buildDetailStream() {
+      detailRight.innerHTML = "";
+      entryEls = [];
+      const frag = document.createDocumentFragment();
+
+      BOOKS.forEach((book, idx) => {
+        const article = document.createElement("article");
+        article.className = "detail-book-entry";
+        article.dataset.idx = idx;
+        const entryInk = book.theme?.ink || "#FAF5EB";
+        article.style.setProperty("--entry-ink", entryInk);
+        article.style.setProperty("--entry-ink-rgb", hexToRgbTriplet(entryInk));
+
+        const isLong = (book.title || "").length >= 7 ? " is-long" : "";
+        const isbnText = book.isbn ? `ISBN ${book.isbn}` : (book.originalTitle || "");
+        const pointsHtml = (book.geminiPoints || [])
+          .map(([k, v]) => `<p><strong>${escapeHtml(k)}</strong>：${escapeHtml(v)}</p>`)
+          .join("");
+        const creditText = book.paintingCredit ? `展台油画 · ${book.paintingCredit}` : "";
+
+        article.innerHTML = `
+          <section class="editorial-section">
+            <div class="section-label">书目与作者</div>
+            <h2 class="detail-book-title${isLong}">${escapeHtml(book.title)}</h2>
+            <div class="detail-author">${escapeHtml(book.author)}</div>
+            <div class="detail-isbn">${escapeHtml(isbnText)}</div>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-label">Jason 推荐</div>
+            <p class="editorial-body">${escapeHtml(book.jasonNote)}</p>
+          </section>
+
+          <section class="editorial-section">
+            <div class="section-label">Gemini 总结与解读</div>
+            <p class="editorial-body">${escapeHtml(book.geminiSummary)}</p>
+            <div class="editorial-points">${pointsHtml}</div>
+            <div class="painting-credit">${escapeHtml(creditText)}</div>
+          </section>
+        `;
+
+        frag.appendChild(article);
+        entryEls[idx] = article;
+      });
+
+      detailRight.appendChild(frag);
+    }
+
+    function setStagePlate(which, idx) {
+      const book = BOOKS[idx];
+      if (!book) return;
+      const ground = book.theme?.ground || "#9F3117";
+      const rgb = hexToRgbTriplet(ground);
+      if (which === "A") {
+        if (plateAIdx === idx) return;
+        plateAIdx = idx;
+        stagePlateA.style.setProperty("--plate-ground", ground);
+        stagePlateA.style.setProperty("--plate-ground-rgb", rgb);
+        stagePaintingA.style.backgroundImage = `url("${assetUrl(book.backdrop)}")`;
+      } else {
+        if (plateBIdx === idx) return;
+        plateBIdx = idx;
+        risingSheet.style.setProperty("--sheet-ground", ground);
+        stagePlateB.style.setProperty("--plate-ground", ground);
+        stagePlateB.style.setProperty("--plate-ground-rgb", rgb);
+        stagePaintingB.style.backgroundImage = `url("${assetUrl(book.backdrop)}")`;
+      }
+    }
+
+    function setHeroBookTextures(which, idx) {
+      const book = BOOKS[idx];
+      if (!book) return;
+      if (which === "A") {
+        if (heroAIdx === idx) return;
+        heroAIdx = idx;
+        faceFront.style.backgroundImage = `url("${assetUrl(book.front)}")`;
+        faceSpine.style.backgroundImage = `url("${assetUrl(book.spine)}")`;
+        faceBack.style.backgroundImage  = `url("${assetUrl(book.back)}")`;
+      } else {
+        if (heroBIdx === idx) return;
+        heroBIdx = idx;
+        peerFront.style.backgroundImage = `url("${assetUrl(book.front)}")`;
+        peerSpine.style.backgroundImage = `url("${assetUrl(book.spine)}")`;
+        peerBack.style.backgroundImage  = `url("${assetUrl(book.back)}")`;
+      }
+    }
+
+    function setEntryStaggerTarget(idx) {
+      entryEls.forEach((el, i) => el.classList.toggle("is-entry-stagger", i === idx));
+    }
+
+    function getShelfMetrics() {
+      const mobile = isMobileViewport();
+      const measuredH = slotEls[0]?.offsetHeight || 0;
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bookH = measuredH || parseFloat(rootStyle.getPropertyValue("--book-h")) ||
+        (mobile ? Math.min(304, Math.max(248, window.innerHeight * 0.39)) : Math.min(window.innerHeight * 0.58, window.innerWidth * 0.33, 468));
+      const bookW = bookWrapper.offsetWidth || (bookH / 1.47);
+      const spineW = bookW * 0.163;
+      const gap = mobile ? 2 : 8;
+      const activeMargin = mobile ? 2 : 22;
+      return { bookH, bookW, spineW, gap, activeMargin, step: spineW + gap };
+    }
+
+    /* 精确计算 .shelf-track 水平偏移，让 activeIdx 书本始终稳落屏幕正中（50vw）；支持拖拽实时偏移量 */
+    function centerShelfOn(idx, instant = false, extraOffsetPx = 0) {
+      if (!slotEls[idx]) return;
+      const { bookW, step, activeMargin } = getShelfMetrics();
+      const targetCenterInTrack = idx * step + activeMargin + bookW * 0.5;
+      const tx = window.innerWidth * 0.5 - targetCenterInTrack + extraOffsetPx;
+
+      if (instant) shelfTrack.style.transition = "none";
+      shelfTrack.style.transform = `translate3d(${tx.toFixed(1)}px, -50%, 0)`;
+      if (instant) {
+        void shelfTrack.offsetHeight;
+        shelfTrack.style.transition = "";
+      }
+    }
+
+    /* 跨视图主题色连续性：无论书架页还是详情页，全局背景与文字色实时锁定当前焦点书的双色系统 */
+    function applyThemeForBook(idx) {
+      const book = BOOKS[idx];
+      if (!book) return;
+      const prevBook = idx > 0 ? BOOKS[idx - 1] : null;
+      const nextBook = idx < BOOKS.length - 1 ? BOOKS[idx + 1] : null;
+
+      const ground = book.theme?.ground || "#9F3117";
+      const ink = book.theme?.ink || "#FAF5EB";
+      document.documentElement.style.setProperty("--book-ground", ground);
+      document.documentElement.style.setProperty("--book-ground-rgb", hexToRgbTriplet(ground));
+      document.documentElement.style.setProperty("--book-ink", ink);
+      document.documentElement.style.setProperty("--book-ink-rgb", hexToRgbTriplet(ink));
+
+      ribbonEls.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+      prevBookBtn.disabled = !prevBook;
+      nextBookBtn.disabled = !nextBook;
+      mobilePrevBtn.disabled = !prevBook;
+      mobileNextBtn.disabled = !nextBook;
+      const idxLabel = `${String(book.id).padStart(2, "0")} / ${BOOKS.length}`;
+      mobileIndexBadge.textContent = idxLabel;
+      desktopIndexBadge.textContent = idxLabel;
+      mobileAnchorText.textContent = book.title;
+      footerStatus.textContent = book.title;
+    }
+
+    function syncShelfActiveSlot(idx, instant = false, skipCenter = false) {
+      slotEls.forEach((el, i) => {
+        el.classList.toggle("is-active", i === idx);
+        const dist = Math.min(8, Math.abs(i - idx));
+        el.style.setProperty("--drop-delay", `${dist * 16}ms`);
+        el.style.setProperty("--rise-delay", `${Math.max(0, dist - 1) * 22}ms`);
+      });
+      if (!skipCenter) {
+        centerShelfOn(idx, instant);
+      }
+    }
+
+    function selectBook(idx, instant = false, opts = {}) {
+      resetDragLock();
+      activeIdx = clampIdx(idx);
+
+      syncShelfActiveSlot(activeIdx, opts.silentShelfInstant ? true : instant, !!opts.skipCenter);
+      applyThemeForBook(activeIdx);
+
+      // 同步静息态主油画板 + 3D 主角书贴图 + 右侧阅读流锚点
+      stopBookPhysics();
+      if (state === "shelf") {
+        isMidBoundary = false;
+        peerSpringSeededIdx = -1;
+        risingSheet.classList.remove("is-active");
+        risingSheet.style.transform = "translate3d(0, 100vh, 0)";
+        stagePlateA.style.transform = "translate3d(0, 0px, 0)";
+        setStagePlate("A", activeIdx);
+        setHeroBookTextures("A", activeIdx);
+        snapSpringTo(heroSpring, 0, 0, PRESETS.hero.rx, PRESETS.hero.ry, PRESETS.hero.rz, 1);
+        bookAnchorPeer.classList.remove("is-visible");
+        heroBookLayer.style.clipPath = "";
+        heroPeerLayer.style.clipPath = "";
+        titleRibbonY.classList.remove("is-hidden");
+      } else {
+        clearRisingSheetState(activeIdx, false);
+      }
+      setEntryStaggerTarget(activeIdx);
+
+      if (state === "shelf" && entryEls[activeIdx]) {
+        const startY = entryEls[activeIdx].offsetTop;
+        detailRight.scrollTop = startY;
+        lastScrollY = startY;
+        lastPairIdx = activeIdx;
+      }
+
+      requestAnimationFrame(() => positionTitleRibbon(state, instant));
+    }
+
+    function hasDragInertia() {
+      return Math.abs(dragVel.ry) > 0.8 || Math.abs(dragVel.rx) > 0.8 ||
+             Math.abs(peerDragVel.ry) > 0.8 || Math.abs(peerDragVel.rx) > 0.8;
+    }
+
+    function resetDragLock(preserveInertia = false) {
+      isDragging = false;
+      if (dragPointerId !== null) {
+        if (bookWrapper.hasPointerCapture?.(dragPointerId)) {
+          try { bookWrapper.releasePointerCapture(dragPointerId); } catch {}
+        }
+        if (peerWrapper.hasPointerCapture?.(dragPointerId)) {
+          try { peerWrapper.releasePointerCapture(dragPointerId); } catch {}
+        }
+        dragPointerId = null;
+      }
+      if (!preserveInertia) {
+        dragVel.rx = 0; dragVel.ry = 0;
+        peerDragVel.rx = 0; peerDragVel.ry = 0;
+      }
+      if (!isMidBoundary && !hasDragInertia() && !physicsRaf) {
+        book3d.classList.remove("is-dragging");
+      }
+      bookWrapper.classList.remove("is-dragging");
+      peerWrapper.classList.remove("is-dragging");
+    }
+
+    function applyBookRotation() {
+      book3d.style.transform = `rotateX(${rot.rx}deg) rotateY(${rot.ry}deg) rotateZ(${rot.rz}deg)`;
+    }
+
+    let cachedStageMetrics = {
+      stageRect: { left: 36, top: 139, width: 667, height: 438, bottom: 577 },
+      dx: -300,
+      baseDy: 0,
+      fitScale: 1
+    };
+
+    function refreshStageMetrics() {
+      const mobile = isMobileViewport();
+      const stageRect = stageSlot.getBoundingClientRect();
+      const stageCenterX = stageRect.left + stageRect.width * 0.5;
+      const dx = stageCenterX - window.innerWidth * 0.5;
+      const bookH = bookWrapper.offsetHeight || slotEls[0]?.offsetHeight || (mobile ? 336 : 400);
+      const shelfMidY = mobile
+        ? Math.round(172 + bookH * 0.5)
+        : Math.round(stageRect.top + stageRect.height * 0.48);
+      const stageCenterY = mobile
+        ? Math.round(stageRect.top + stageRect.height * 0.50)
+        : shelfMidY;
+      const baseDy = stageCenterY - shelfMidY;
+      const fitScale = mobile
+        ? Math.min(1.18, (stageRect.height * 0.72) / bookH)
+        : Math.min(1.15, (stageRect.height * 1.02) / bookH);
+      cachedStageMetrics = {
+        stageRect: {
+          left: stageRect.left,
+          top: stageRect.top,
+          width: stageRect.width,
+          height: stageRect.height,
+          bottom: stageRect.bottom
+        },
+        dx,
+        baseDy,
+        fitScale
+      };
+      return cachedStageMetrics;
+    }
+
+    function getStageBookMetrics() {
+      return cachedStageMetrics;
+    }
+
+    function syncSharedVerticalRails() {
+      const mobile = isMobileViewport();
+      const { stageRect } = refreshStageMetrics();
+      if (mobile) {
+        // 移动端严格对齐 Stripe Press 四边画框比例：44px顶线 → 56px眉标 → 100px大标题 → 172px书顶 → 底部锚点收口
+        const bookH = bookWrapper.offsetHeight || slotEls[0]?.offsetHeight || Math.min(368, Math.max(308, window.innerWidth * 0.585 * 1.47));
+        const mobileShelfY = Math.round(172 + bookH * 0.5);
+        shelfTrack.style.top = `${mobileShelfY}px`;
+        bookAnchor.style.top = `${mobileShelfY}px`;
+        bookAnchorPeer.style.top = `${mobileShelfY}px`;
+      } else {
+        const slotRect = detailTitleSlot.getBoundingClientRect();
+        // 1. 桌面标题轨道在书架页与详情页永远锁死在完全同一条水平 Y 线上（0px 纵向跳动！）
+        const ribbonH = titleRibbon.offsetHeight || 66;
+        titleRibbon.style.top = `${Math.round(slotRect.bottom - ribbonH)}px`;
+
+        // 2. 桌面书架与双 3D 主角书的垂直中轴线对齐到展台黄金视觉中心，入场/出场纯水平滑行无颠簸
+        const bookMidY = Math.round(stageRect.top + stageRect.height * 0.48);
+        shelfTrack.style.top = `${bookMidY}px`;
+        bookAnchor.style.top = `${bookMidY}px`;
+        bookAnchorPeer.style.top = `${bookMidY}px`;
+      }
+
+      // 3. 双端统一：油画展台（主书 + 推幕内下书）同步锁定 stageSlot 展台位尺寸
+      floatingStageCard.style.left = `${stageRect.left}px`;
+      floatingStageCard.style.top = `${stageRect.top}px`;
+      floatingStageCard.style.width = `${stageRect.width}px`;
+      floatingStageCard.style.height = `${stageRect.height}px`;
+
+      stagePlateB.style.left = `${stageRect.left}px`;
+      stagePlateB.style.width = `${stageRect.width}px`;
+      stagePlateB.style.height = `${stageRect.height}px`;
+    }
+
+    function positionTitleRibbon(mode, instant = false, extraOffsetPx = 0) {
+      const activeEl = ribbonEls[activeIdx];
+      if (!activeEl) return;
+
+      const nameEl = activeEl.querySelector(".ribbon-name") || activeEl;
+      const activeCenterInRibbon = activeEl.offsetLeft + nameEl.offsetLeft + nameEl.offsetWidth * 0.5;
+      const baseLeft = window.innerWidth * 0.5;
+
+      let targetX = -activeCenterInRibbon + extraOffsetPx;
+      if (!isMobileViewport() && (mode === "stage" || mode === "settled")) {
+        const stageRect = stageSlot.getBoundingClientRect();
+        const stageCenterX = stageRect.left + stageRect.width * 0.5;
+        targetX = (stageCenterX - baseLeft) - activeCenterInRibbon;
+      }
+
+      if (instant) titleRibbon.style.transition = "none";
+      titleRibbon.style.transform = `translate3d(${targetX.toFixed(1)}px, 0px, 0)`;
+      if (instant) {
+        void titleRibbon.offsetHeight;
+        titleRibbon.style.transition = "";
+      }
+    }
+
+    function positionHeroBook(mode, instant = false, dyPx = 0, extraScale = 1) {
+      if (instant) bookAnchor.style.transition = "none";
+      if (mode === "shelf") {
+        bookAnchor.style.transform = "translate3d(-50%, -50%, 0) scale(1)";
+      } else {
+        const { dx, baseDy, fitScale } = getStageBookMetrics();
+        const totalDy = baseDy + dyPx;
+        const yExpr = Math.abs(totalDy) < 0.05 ? "-50%" : `calc(-50% + ${totalDy.toFixed(1)}px)`;
+        const finalScale = fitScale * extraScale;
+        bookAnchor.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), ${yExpr}, 0) scale(${finalScale.toFixed(3)})`;
+      }
+      if (instant) {
+        void bookAnchor.offsetHeight;
+        bookAnchor.style.transition = "";
+      }
+    }
+
+    function positionPeerBook(dyPx, extraScale = 1) {
+      const { dx, baseDy, fitScale } = getStageBookMetrics();
+      const totalDy = baseDy + dyPx;
+      const finalScale = fitScale * extraScale;
+      bookAnchorPeer.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${totalDy.toFixed(1)}px), 0) scale(${finalScale.toFixed(3)})`;
+    }
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function smoothRange(u, a, b) {
+      const x = clamp01((u - a) / Math.max(0.0001, b - a));
+      return x * x * (3 - 2 * x);
+    }
+
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - clamp01(x), 3);
+    }
+
+    function stopBookPhysics() {
+      if (physicsRaf) {
+        cancelAnimationFrame(physicsRaf);
+        physicsRaf = null;
+      }
+      smoothScrollVel = 0;
+      dragVel.rx = 0; dragVel.ry = 0;
+      peerDragVel.rx = 0; peerDragVel.ry = 0;
+    }
+
+    function snapSpringTo(sp, dy, tz, rx, ry, rz, scale) {
+      sp.dy = sp.tDy = dy; sp.vDy = 0;
+      sp.tz = sp.tTz = tz; sp.vTz = 0;
+      sp.rx = sp.tRx = rx; sp.vRx = 0;
+      sp.ry = sp.tRy = ry; sp.vRy = 0;
+      sp.rz = sp.tRz = rz; sp.vRz = 0;
+      sp.scale = sp.tScale = scale; sp.vScale = 0;
+    }
+
+    function copySpringState(from, to) {
+      to.dy = from.dy; to.vDy = from.vDy;
+      to.tz = from.tz; to.vTz = from.vTz;
+      to.rx = from.rx; to.vRx = from.vRx;
+      to.ry = from.ry; to.vRy = from.vRy;
+      to.rz = from.rz; to.vRz = from.vRz;
+      to.scale = from.scale; to.vScale = from.vScale;
+    }
+
+    /* Stripe Press 原版指数衰减二阶弹簧阻尼积分器（Spring-Damper Integrator） */
+    function integrateSpringAxis(cur, vel, target, stiffness, damping, dt) {
+      vel += stiffness * (target - cur) * dt;
+      vel *= Math.exp(-damping * dt);
+      cur += vel * dt;
+      return [cur, vel];
+    }
+
+    function stepBookSpring(sp, stiffness, damping, dt) {
+      [sp.dy, sp.vDy] = integrateSpringAxis(sp.dy, sp.vDy, sp.tDy, stiffness, damping, dt);
+      [sp.tz, sp.vTz] = integrateSpringAxis(sp.tz, sp.vTz, sp.tTz, stiffness, damping, dt);
+      [sp.rx, sp.vRx] = integrateSpringAxis(sp.rx, sp.vRx, sp.tRx, stiffness, damping, dt);
+      [sp.ry, sp.vRy] = integrateSpringAxis(sp.ry, sp.vRy, sp.tRy, stiffness, damping, dt);
+      [sp.rz, sp.vRz] = integrateSpringAxis(sp.rz, sp.vRz, sp.tRz, stiffness, damping, dt);
+      [sp.scale, sp.vScale] = integrateSpringAxis(sp.scale, sp.vScale, sp.tScale, stiffness, damping, dt);
+      return (
+        Math.abs(sp.tDy - sp.dy) > 0.15 || Math.abs(sp.vDy) > 0.5 ||
+        Math.abs(sp.tTz - sp.tz) > 0.15 || Math.abs(sp.vTz) > 0.5 ||
+        Math.abs(sp.tRx - sp.rx) > 0.05 || Math.abs(sp.vRx) > 0.2 ||
+        Math.abs(sp.tRy - sp.ry) > 0.05 || Math.abs(sp.vRy) > 0.2 ||
+        Math.abs(sp.tRz - sp.rz) > 0.05 || Math.abs(sp.vRz) > 0.2 ||
+        Math.abs(sp.tScale - sp.scale) > 0.001
+      );
+    }
+
+    /* GPU 合成层直写（零 offsetHeight 同步回流，并叠加用户的自由 360° 手动旋转偏置，移动过程中也能随时转书！） */
+    function applySpringToBookEl(anchorEl, book3dEl, sp, isPeer) {
+      const { dx, baseDy, fitScale } = cachedStageMetrics;
+      const finalScale = fitScale * sp.scale;
+      const totalDy = baseDy + sp.dy;
+      const yExpr = Math.abs(totalDy) < 0.05 ? "-50%" : `calc(-50% + ${totalDy.toFixed(1)}px)`;
+      const extra = isPeer ? peerDragOffset : dragOffset;
+      const rx = Math.max(-85, Math.min(85, sp.rx + extra.rx));
+      const ry = sp.ry + extra.ry;
+      anchorEl.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), ${yExpr}, 0) scale(${finalScale.toFixed(3)})`;
+      book3dEl.style.transform =
+        `translate3d(0, 0, ${sp.tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${sp.rz.toFixed(2)}deg)`;
+    }
+
+    function startBookPhysicsLoop() {
+      if (physicsRaf) return;
+      physicsLastTime = performance.now();
+      physicsRaf = requestAnimationFrame(tickBookPhysics);
+    }
+
+    /* 真实世界角动量阻尼积分（松手后按甩动速度惯性继续旋转，再随空气/手掌阻力自然减速停稳） */
+    function stepDragInertia(off, vel, dt) {
+      if (Math.abs(vel.ry) < 0.8 && Math.abs(vel.rx) < 0.8) {
+        vel.ry = 0;
+        vel.rx = 0;
+        return false;
+      }
+      off.ry += vel.ry * dt;
+      off.rx += vel.rx * dt;
+      if (off.rx > 45) {
+        off.rx = 45;
+        vel.rx = 0;
+      } else if (off.rx < -45) {
+        off.rx = -45;
+        vel.rx = 0;
+      }
+      // 指数粘滞摩擦：水平 360° 轴顺滑延展 ~1.2-1.8s，俯仰轴稍快收敛
+      vel.ry *= Math.exp(-2.85 * dt);
+      vel.rx *= Math.exp(-5.0 * dt);
+      if (Math.abs(vel.ry) < 0.8) vel.ry = 0;
+      if (Math.abs(vel.rx) < 0.8) vel.rx = 0;
+      return vel.ry !== 0 || vel.rx !== 0;
+    }
+
+    function tickBookPhysics(now) {
+      physicsRaf = null;
+      if (state !== "settled") return;
+
+      const dt = Math.min(0.032, Math.max(0.004, (now - physicsLastTime) / 1000));
+      physicsLastTime = now;
+
+      if (!isMidBoundary) {
+        if (isMobileViewport() && entryEls[activeIdx]) {
+          // 移动端大画幅展台随正文向下阅读自然上移收起，释放全屏阅读空间；滚回顶部则完整回归英雄位
+          const localScroll = Math.max(0, detailRight.scrollTop - entryEls[activeIdx].offsetTop);
+          const stageH = cachedStageMetrics.stageRect.height || 500;
+          const scrollTilt = clamp01(localScroll / (stageH * 0.85));
+          heroSpring.tDy = -localScroll;
+          heroSpring.tTz = -scrollTilt * 120;
+          heroSpring.tRx = PRESETS.hero.rx - scrollTilt * 52;
+          heroSpring.tRy = PRESETS.hero.ry;
+          heroSpring.tRz = PRESETS.hero.rz;
+          heroSpring.tScale = 1 - scrollTilt * 0.08;
+        } else {
+          // 桌面端阅读单书期间目标死锁在英雄位（绝不随滚轮抖动），临界阻尼平滑落稳后自动休眠
+          heroSpring.tDy = 0;
+          heroSpring.tTz = 0;
+          heroSpring.tRx = PRESETS.hero.rx;
+          heroSpring.tRy = PRESETS.hero.ry;
+          heroSpring.tRz = PRESETS.hero.rz;
+          heroSpring.tScale = 1;
+        }
+      }
+
+      const heroInertiaActive = (!isDragging || draggingTarget !== "hero") && stepDragInertia(dragOffset, dragVel, dt);
+      if (heroInertiaActive) book3d.classList.add("is-dragging");
+
+      // 严格临界阻尼（Critical Damping: c = 2*sqrt(k) ≈ 29.7，取 30.5 彻底杜绝任何欠阻尼回弹抖动！）
+      const heroActive = stepBookSpring(heroSpring, 220, 30.5, dt);
+      applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+
+      let peerActive = false;
+      let peerInertiaActive = false;
+      if (isMidBoundary && bookAnchorPeer.classList.contains("is-visible")) {
+        peerInertiaActive = (!isDragging || draggingTarget !== "peer") && stepDragInertia(peerDragOffset, peerDragVel, dt);
+        peerActive = stepBookSpring(peerSpring, 220, 30.5, dt);
+        applySpringToBookEl(bookAnchorPeer, peerBook3d, peerSpring, true);
+      }
+
+      if (heroActive || peerActive || heroInertiaActive || peerInertiaActive) {
+        physicsRaf = requestAnimationFrame(tickBookPhysics);
+      } else if (!isMidBoundary) {
+        const mobileLocalScroll = (isMobileViewport() && entryEls[activeIdx])
+          ? Math.max(0, detailRight.scrollTop - entryEls[activeIdx].offsetTop)
+          : 0;
+        if (mobileLocalScroll < 1) {
+          // 彻底停稳后精准对齐零误差并归还 360° 自由拖动
+          snapSpringTo(heroSpring, 0, 0, PRESETS.hero.rx, PRESETS.hero.ry, PRESETS.hero.rz, 1);
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+          rot = { rx: PRESETS.hero.rx + dragOffset.rx, ry: PRESETS.hero.ry + dragOffset.ry, rz: heroSpring.rz };
+          bookAnchor.classList.remove("is-scrubbing");
+          if (!isDragging) book3d.classList.remove("is-dragging");
+        }
+      }
+    }
+
+    /* ==================== 详情页 6 拍滚动耦合引擎（原生极速滚动 + 大幅度 84° 近平行起书 + C¹ 弹簧无缝交接） ==================== */
+    function clearRisingSheetState(targetIdx = activeIdx, carryPeerMomentum = false) {
+      bookAnchor.classList.add("is-scrubbing");
+      book3d.classList.add("is-dragging");
+      setStagePlate("A", targetIdx);
+      setHeroBookTextures("A", targetIdx);
+
+      if (carryPeerMomentum) {
+        // C¹ 连续速度/位置无缝交接：主书直接继承副书此刻的空中角度、速度、用户手转角度及旋转惯性，0 抖动继续滑入英雄位！
+        copySpringState(peerSpring, heroSpring);
+        dragOffset = { ...peerDragOffset };
+        peerDragOffset = { rx: 0, ry: 0 };
+        dragVel = { ...peerDragVel };
+        peerDragVel = { rx: 0, ry: 0 };
+        heroSpring.tDy = 0; heroSpring.tTz = 0;
+        heroSpring.tRx = PRESETS.hero.rx; heroSpring.tRy = PRESETS.hero.ry; heroSpring.tRz = PRESETS.hero.rz;
+        heroSpring.tScale = 1;
+        applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+        stagePlateA.style.transform = "translate3d(0, 0px, 0)";
+        stagePlateA.style.visibility = "";
+        heroBookLayer.style.visibility = "";
+        bookAnchor.style.pointerEvents = "";
+      } else {
+        dragOffset = { rx: 0, ry: 0 };
+        peerDragOffset = { rx: 0, ry: 0 };
+        dragVel = { rx: 0, ry: 0 };
+        peerDragVel = { rx: 0, ry: 0 };
+        const mobile = isMobileViewport();
+        const curLocalScroll = (mobile && state === "settled" && entryEls[targetIdx])
+          ? Math.max(0, detailRight.scrollTop - entryEls[targetIdx].offsetTop)
+          : 0;
+        const stageH = cachedStageMetrics.stageRect.height || 500;
+        if (mobile && curLocalScroll > 1) {
+          // 移动端在正文区回滚脱离推幕边界时，严禁把书瞬移回 y=0 跳出盖住正文，保持当前滚出位移！
+          const scrollTilt = clamp01(curLocalScroll / (stageH * 0.85));
+          const offScreen = curLocalScroll > stageH + 40;
+          snapSpringTo(
+            heroSpring,
+            -curLocalScroll,
+            -scrollTilt * 120,
+            PRESETS.hero.rx - scrollTilt * 52,
+            PRESETS.hero.ry,
+            PRESETS.hero.rz,
+            1 - scrollTilt * 0.08
+          );
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+          stagePlateA.style.transform = `translate3d(0, ${(-curLocalScroll).toFixed(1)}px, 0)`;
+          stagePlateA.style.visibility = offScreen ? "hidden" : "";
+          heroBookLayer.style.visibility = offScreen ? "hidden" : "";
+          bookAnchor.style.pointerEvents = curLocalScroll > stageH * 0.72 ? "none" : "";
+        } else {
+          snapSpringTo(heroSpring, 0, 0, PRESETS.hero.rx, PRESETS.hero.ry, PRESETS.hero.rz, 1);
+          rot = { ...PRESETS.hero };
+          applyBookRotation();
+          positionHeroBook("stage", true, 0, 1);
+          stagePlateA.style.transform = "translate3d(0, 0px, 0)";
+          stagePlateA.style.visibility = "";
+          heroBookLayer.style.visibility = "";
+          bookAnchor.style.pointerEvents = "";
+        }
+      }
+      void bookAnchor.offsetHeight;
+
+      isMidBoundary = false;
+      peerSpringSeededIdx = -1;
+      risingSheet.classList.remove("is-active");
+      risingSheet.style.transform = "translate3d(0, 100vh, 0)";
+      stagePlateB.style.clipPath = "";
+      stagePlateB.style.webkitClipPath = "";
+      stagePaintingB.style.transform = "scale(1.04)";
+      bookAnchorPeer.classList.remove("is-visible");
+      bookAnchorPeer.style.opacity = "";
+      heroBookLayer.style.clipPath = "";
+      heroPeerLayer.style.clipPath = "";
+      titleRibbonY.classList.remove("is-hidden");
+
+      if (carryPeerMomentum) {
+        startBookPhysicsLoop();
+      } else {
+        requestAnimationFrame(() => {
+          if (!isMidBoundary && !physicsRaf) {
+            bookAnchor.classList.remove("is-scrubbing");
+            if (!isDragging) book3d.classList.remove("is-dragging");
+          }
+        });
+      }
+    }
+
+    function syncDetailScroll() {
+      if (state !== "settled" || !entryEls.length) return;
+
+      const now = performance.now();
+      const scrollTop = detailRight.scrollTop;
+      const dtScroll = Math.max(0.008, (now - lastScrollTime) / 1000);
+      const instVel = (scrollTop - lastScrollY) / dtScroll;
+      smoothScrollVel = smoothScrollVel * 0.55 + Math.max(-2800, Math.min(2800, instVel)) * 0.45;
+      lastScrollY = scrollTop;
+      lastScrollTime = now;
+
+      const viewH = detailRight.clientHeight || 500;
+
+      // 找到当前视口顶部所对应的上方书（pairIdx）
+      let pairIdx = 0;
+      for (let i = 0; i < entryEls.length; i++) {
+        if (entryEls[i].offsetTop <= scrollTop + 2) {
+          pairIdx = i;
+        } else {
+          break;
+        }
+      }
+
+      const mobile = isMobileViewport();
+      const { stageRect } = getStageBookMetrics();
+      const stageTop = stageRect.top;
+      const stageH = stageRect.height;
+      const vh = window.innerHeight;
+
+      const hasNext = pairIdx + 1 < BOOKS.length;
+      const curEntry = entryEls[pairIdx];
+      const curEntryH = curEntry ? curEntry.offsetHeight : viewH * 2;
+      // 严格根据当前书「最后一段正文之后」的真实留白计算过渡区，确保阅读正文时 u 永远为 0，绝不提前锁死！
+      const lastSec = curEntry?.lastElementChild;
+      const contentEndInEntry = lastSec ? (lastSec.offsetTop + lastSec.offsetHeight) : (curEntryH * 0.5);
+      const runwayPx = Math.max(200, curEntryH - contentEndInEntry);
+      const totalSpan = mobile
+        ? Math.min(curEntryH - 40, viewH)
+        : Math.min(curEntryH - 40, viewH + Math.round(runwayPx * 0.55));
+      let nextTop = totalSpan;
+      let u = 0;
+      if (hasNext) {
+        nextTop = entryEls[pairIdx + 1].offsetTop - scrollTop;
+        if (nextTop < totalSpan) {
+          u = clamp01(1 - nextTop / totalSpan);
+        }
+      }
+
+      if (u > 0.002 && hasNext) {
+        if (!isMidBoundary) {
+          isMidBoundary = true;
+          bookAnchor.classList.add("is-scrubbing");
+          book3d.classList.add("is-dragging");
+        }
+
+        setStagePlate("A", pairIdx);
+        setStagePlate("B", pairIdx + 1);
+        setHeroBookTextures("A", pairIdx);
+        setHeroBookTextures("B", pairIdx + 1);
+
+        if (mobile) {
+          // 移动端：阅读旧书正文时旧油画与旧书已自然滑出顶边，此时直接保持清场并隐藏，彻底杜绝上下回滚时书本跳出！
+          const localScroll = Math.max(0, scrollTop - (curEntry ? curEntry.offsetTop : 0));
+          const offScreen = localScroll > stageH + 40;
+          const scrollTilt = clamp01(localScroll / (stageH * 0.85));
+          stagePlateA.style.transform = `translate3d(0, ${(-localScroll).toFixed(1)}px, 0)`;
+          stagePlateA.style.visibility = offScreen ? "hidden" : "";
+          heroBookLayer.style.visibility = offScreen ? "hidden" : "";
+          if (offScreen) {
+            snapSpringTo(heroSpring, -localScroll, -120, PRESETS.hero.rx - 52, PRESETS.hero.ry, PRESETS.hero.rz, 0.92);
+            applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+          } else {
+            heroSpring.tDy = -localScroll;
+            heroSpring.tTz = -scrollTilt * 120;
+            heroSpring.tRx = PRESETS.hero.rx - scrollTilt * 52;
+            heroSpring.tRy = PRESETS.hero.ry;
+            heroSpring.tRz = PRESETS.hero.rz;
+            heroSpring.tScale = 1 - scrollTilt * 0.08;
+          }
+          bookAnchor.style.pointerEvents = "none";
+        } else {
+          /* ---------- 第 1 拍（u: 0.00 → 0.28）：先就地大幅仰倾平躺（Rotate-Before-Exit），再顺势冲向远景上收！ ---------- */
+          const exitLin = clamp01(u / 0.28);
+          const exitRot = Math.pow(exitLin, 0.72);  // 倾角先动：还在画框正中就能看清书本大幅仰躺！
+          const exitMove = Math.pow(exitLin, 1.45); // 位移后发：躺平后再利落上飞离场
+          heroSpring.tDy = -exitMove * (stageH + 210);
+          heroSpring.tTz = -exitRot * 200;
+          heroSpring.tRx = PRESETS.hero.rx - exitRot * 86; // 10° → -76° 清晰可见的大幅平倾
+          heroSpring.tRy = PRESETS.hero.ry + exitRot * 28;
+          heroSpring.tRz = PRESETS.hero.rz + exitRot * 22;
+          heroSpring.tScale = 1 - exitRot * 0.14;
+
+          /* ---------- 第 2 拍（u: 0.16 → 0.38）：背后油画向上收起（此时顶部标题行纹丝不动！） ---------- */
+          const beatPaintOut = smoothRange(u, 0.16, 0.38);
+          const paintOutY = -beatPaintOut * (stageH + 28);
+          stagePlateA.style.transform = `translate3d(0, ${paintOutY.toFixed(1)}px, 0)`;
+        }
+
+        /* ---------- 第 4 拍（u > sheetStartU）：下一本 100vw 整页色块推起，新油画先出现并大幅展开 ---------- */
+        const bookBStageTop = stageTop + nextTop;
+        const sheetStartU = mobile ? 0 : clamp01((totalSpan - viewH) / Math.max(1, totalSpan));
+
+        // 第 6 拍：推幕抵基线（nextTop <= 88px）后，直接加速曲线快速全部展开！
+        const snapZonePx = 88;
+        const rawSnap = nextTop <= snapZonePx ? clamp01((snapZonePx - nextTop) / snapZonePx) : 0;
+        const fastExpand = easeOutCubic(rawSnap);
+
+        let seamY = vh;
+        if (u > sheetStartU) {
+          if (mobile) {
+            seamY = Math.max(0, Math.min(vh, nextTop * (1 - fastExpand)));
+          } else {
+            const baseSeamY = bookBStageTop - 36;
+            seamY = Math.max(0, Math.min(vh, baseSeamY * (1 - fastExpand)));
+          }
+        }
+
+        const topClipA = Math.max(mobile ? 56 : 0, Math.round(stageTop));
+        const bottomClipA = Math.max(0, Math.round(vh - seamY));
+        heroBookLayer.style.clipPath = `inset(${topClipA}px 0px ${bottomClipA}px 0px)`;
+
+        if (seamY < vh - 1) {
+          risingSheet.classList.add("is-active");
+          risingSheet.style.transform = `translate3d(0, ${seamY.toFixed(1)}px, 0)`;
+
+          const paintUnfoldRaw = smoothRange(u, mobile ? 0.04 : (sheetStartU + 0.01), 0.86);
+          const paintUnfold = Math.min(1, paintUnfoldRaw + fastExpand * (1 - paintUnfoldRaw));
+          const clipBottomPct = ((1 - paintUnfold) * 72).toFixed(2);
+          const plateRadius = mobile ? "8px" : "10px";
+          stagePlateB.style.top = mobile
+            ? `${stageTop.toFixed(1)}px`
+            : `${(bookBStageTop - seamY).toFixed(1)}px`;
+          stagePlateB.style.clipPath = `inset(0% 0% ${clipBottomPct}% 0% round ${plateRadius})`;
+          stagePlateB.style.webkitClipPath = `inset(0% 0% ${clipBottomPct}% 0% round ${plateRadius})`;
+          stagePaintingB.style.transform = `scale(${(1.16 - paintUnfold * 0.12).toFixed(3)})`;
+
+          /* ---------- 第 5 拍：先带着近水平平躺姿态（rx 82°）升进画框中央（Rise-Before-Straighten），再大幅立起回正！ ---------- */
+          const bookInStart = mobile ? 0.14 : 0.48;
+          const bookInSpan = mobile ? 0.78 : 0.46;
+          const bookInLin = clamp01((u - bookInStart) / bookInSpan);
+          const posP = Math.min(1, easeOutCubic(bookInLin) + fastExpand * (1 - easeOutCubic(bookInLin)));
+          // 旋转刻意延后用高次曲线，确保书本升到画框中央时仍保持肉眼清晰可见的「近平行大仰角」，随后潇洒立起！
+          const rotRaw = smoothRange(u, mobile ? 0.34 : 0.58, 0.94);
+          const rotP = Math.min(1, rotRaw * rotRaw + fastExpand * (1 - rotRaw * rotRaw));
+
+          if (bookInLin > 0.01) {
+            const targetDy = (mobile ? seamY : nextTop) + (1 - posP) * (mobile ? 150 : 230);
+            const targetTz = -(1 - rotP) * (mobile ? 180 : 210);
+            const targetRx = 82 + (PRESETS.hero.rx - 82) * rotP;   // 82° 近水平平躺进框 → 10° 立起！
+            const targetRy = 48 + (PRESETS.hero.ry - 48) * rotP;
+            const targetRz = -22 + (PRESETS.hero.rz + 22) * rotP;
+            const targetScale = 0.84 + 0.16 * rotP;
+
+            if (peerSpringSeededIdx !== pairIdx + 1) {
+              peerSpringSeededIdx = pairIdx + 1;
+              snapSpringTo(peerSpring, targetDy + 30, targetTz - 20, Math.min(84, targetRx + 2), targetRy, targetRz, targetScale);
+            }
+            peerSpring.tDy = targetDy;
+            peerSpring.tTz = targetTz;
+            peerSpring.tRx = targetRx;
+            peerSpring.tRy = targetRy;
+            peerSpring.tRz = targetRz;
+            peerSpring.tScale = targetScale;
+
+            bookAnchorPeer.classList.add("is-visible");
+            bookAnchorPeer.style.opacity = Math.min(1, bookInLin * 3.2).toFixed(3);
+            const peerTopClip = Math.max(mobile ? 56 : 0, Math.round(seamY));
+            heroPeerLayer.style.clipPath = `inset(${peerTopClip}px 0px 0px 0px)`;
+          } else {
+            bookAnchorPeer.classList.remove("is-visible");
+            peerSpringSeededIdx = -1;
+          }
+        } else {
+          risingSheet.classList.remove("is-active");
+          risingSheet.style.transform = "translate3d(0, 100vh, 0)";
+          bookAnchorPeer.classList.remove("is-visible");
+          peerSpringSeededIdx = -1;
+        }
+
+        /* ---------- 第 6 拍：推幕抵基线后提交新书；桌面端标题做二值完整切换，移动端详情无顶部横标题故跳过 ---------- */
+        const committedIdx = rawSnap > 0.12 ? pairIdx + 1 : pairIdx;
+        if (committedIdx !== activeIdx) {
+          activeIdx = committedIdx;
+          syncShelfActiveSlot(activeIdx, true, false);
+          applyThemeForBook(activeIdx);
+          setEntryStaggerTarget(activeIdx);
+          if (!mobile) positionTitleRibbon("settled", true);
+        }
+
+        if (!mobile) {
+          const shouldHideTitle = u >= 0.38 && rawSnap <= 0.12;
+          titleRibbonY.classList.toggle("is-hidden", shouldHideTitle);
+        }
+
+        lastPairIdx = pairIdx;
+        startBookPhysicsLoop();
+      } else {
+        // 静息单书态：桌面端 3D 书纹丝不动；移动端大画幅展台随向下阅读平滑上收，回顶部自然归位
+        if (isMidBoundary) {
+          const carryMomentum = pairIdx > lastPairIdx && peerSpringSeededIdx === pairIdx;
+          clearRisingSheetState(pairIdx, carryMomentum);
+        } else {
+          setStagePlate("A", pairIdx);
+          setHeroBookTextures("A", pairIdx);
+        }
+        lastPairIdx = pairIdx;
+
+        if (pairIdx !== activeIdx) {
+          activeIdx = pairIdx;
+          syncShelfActiveSlot(activeIdx, true, false);
+          applyThemeForBook(activeIdx);
+          setEntryStaggerTarget(activeIdx);
+          if (!mobile) positionTitleRibbon("settled", false);
+        }
+
+        if (mobile && curEntry) {
+          const localScroll = Math.max(0, scrollTop - curEntry.offsetTop);
+          const offScreen = localScroll > stageH + 40;
+          stagePlateA.style.transform = `translate3d(0, ${(-localScroll).toFixed(1)}px, 0)`;
+          stagePlateA.style.visibility = offScreen ? "hidden" : "";
+          heroBookLayer.style.visibility = offScreen ? "hidden" : "";
+          heroBookLayer.style.clipPath = `inset(${Math.max(56, Math.round(stageTop))}px 0px 0px 0px)`;
+          bookAnchor.style.pointerEvents = localScroll > stageH * 0.72 ? "none" : "";
+          if (offScreen) {
+            snapSpringTo(heroSpring, -localScroll, -120, PRESETS.hero.rx - 52, PRESETS.hero.ry, PRESETS.hero.rz, 0.92);
+            applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+          } else if (localScroll > 0.5 || Math.abs(heroSpring.dy) > 0.5) {
+            bookAnchor.classList.add("is-scrubbing");
+            book3d.classList.add("is-dragging");
+            startBookPhysicsLoop();
+          }
+        }
+      }
+    }
+
+    detailRight.addEventListener("scroll", () => {
+      if (state !== "settled") return;
+      syncDetailScroll();
+    }, { passive: true });
+
+    function openDetail() {
+      if (state !== "shelf") return;
+      clearTimeout(phaseTimer);
+      cancelShelfDrag();
+      resetDragLock();
+      syncSharedVerticalRails();
+      if (isMobileViewport()) mobileBrandBtn.textContent = "← 返回书架";
+
+      // 定位右侧连续阅读流到当前焦点书的精确顶边（0.0px 对齐左侧油画顶边）
+      stopBookPhysics();
+      clearRisingSheetState(activeIdx, false);
+      setEntryStaggerTarget(activeIdx);
+      if (entryEls[activeIdx]) {
+        const startY = entryEls[activeIdx].offsetTop;
+        detailRight.scrollTop = startY;
+        lastScrollY = startY;
+        lastScrollTime = performance.now();
+        lastPairIdx = activeIdx;
+      }
+
+      // 无缝交接：让 hero-book-anchor 在屏幕正中以与书架当前书完全一致的位置和角度(ry 8°)就位
+      book3d.style.transition = "none";
+      positionHeroBook("shelf", true);
+      rot = { ...PRESETS.shelf };
+      applyBookRotation();
+      void bookAnchor.offsetHeight;
+      book3d.style.transition = "";
+
+      // 入场第 1 拍（0ms）：其他 51 本书向下平滑沉落收起，当前书稳留中轴
+      state = "drop";
+      app.classList.remove("phase-closing", "phase-retract", "phase-content", "phase-stage");
+      app.classList.add("phase-drop");
+
+      // 入场第 2 拍（340ms，待旁书基本落出底部）：标题沿同一直线左移 + 3D 书本左移并转角 + 油画自下而上缓慢拉幕
+      phaseTimer = setTimeout(() => {
+        state = "stage";
+        app.classList.remove("phase-drop");
+        app.classList.add("phase-stage");
+        rot = { ...PRESETS.hero };
+        applyBookRotation();
+        positionHeroBook("stage", false);
+        positionTitleRibbon("stage", false);
+
+        // 入场第 3 拍（左侧落稳后 940ms）：右侧详情三段与返回键从容渐现，并解锁 360° 拖动与连续滚动
+        phaseTimer = setTimeout(() => {
+          state = "settled";
+          app.classList.add("phase-content");
+        }, 940);
+      }, 340);
+    }
+
+    function closeDetail() {
+      if (state === "shelf" || state === "closing-content" || state === "closing-stage") return;
+      clearTimeout(phaseTimer);
+      stopBookPhysics();
+      resetDragLock();
+      mobileBrandBtn.textContent = "Jason 推荐书架";
+
+      // 若用户在两本书边界中间态点击返回，先零抖动锁定在当前已提交的主书上，避免退场残影
+      if (isMidBoundary) {
+        clearRisingSheetState(activeIdx, false);
+      } else {
+        bookAnchor.classList.remove("is-scrubbing");
+        book3d.classList.remove("is-dragging");
+        bookAnchor.style.pointerEvents = "";
+        heroBookLayer.style.clipPath = "";
+        heroBookLayer.style.visibility = "";
+        stagePlateA.style.visibility = "";
+        if (isMobileViewport() && Math.abs(heroSpring.dy) > 20) {
+          stagePlateA.style.transform = "translate3d(0, 0px, 0)";
+          snapSpringTo(heroSpring, 0, 0, PRESETS.hero.rx, PRESETS.hero.ry, PRESETS.hero.rz, 1);
+          positionHeroBook("stage", true, 0, 1);
+          rot = { ...PRESETS.hero };
+          applyBookRotation();
+        }
+      }
+
+      // 退场严格三拍（全程保留当前书籍的主题背景色与文字色，跨视图 100% 色彩连续！）：
+      // 第 1 拍（0 → 480ms）：右侧详情（先慢后快）与左侧油画自上而下关闭「完全同步」收净，书本与标题原地稳住
+      const wasStageOpen = app.classList.contains("phase-stage");
+      state = "closing-content";
+      app.classList.remove("phase-content");
+      app.classList.add("phase-retract");
+
+      const returnDelay = wasStageOpen ? 480 : 0;
+      phaseTimer = setTimeout(() => {
+        // 第 2 拍（油画与右侧同步收净后）：书本回正滑回中轴 + 标题沿同一直线滑回正中
+        state = "closing-stage";
+        app.classList.remove("phase-drop", "phase-stage", "phase-retract");
+        app.classList.add("phase-closing");
+        rot = { ...PRESETS.shelf };
+        applyBookRotation();
+        positionHeroBook("shelf", false);
+        positionTitleRibbon("shelf", false);
+
+        // 第 3 拍（书本归位正中后 760ms）：其余 51 本书自下而上按波浪依次升起归位
+        phaseTimer = setTimeout(() => {
+          state = "shelf";
+          app.classList.remove("phase-closing");
+        }, 760);
+      }, returnDelay);
+    }
+
+    openDetailBtn.addEventListener("click", openDetail);
+    backBtn.addEventListener("click", closeDetail);
+    prevBookBtn.addEventListener("click", () => { if (state === "shelf") selectBook(activeIdx - 1, false); });
+    nextBookBtn.addEventListener("click", () => { if (state === "shelf") selectBook(activeIdx + 1, false); });
+
+    mobilePrevBtn.addEventListener("click", () => {
+      if (state === "shelf") selectBook(activeIdx - 1, false);
+    });
+    mobileNextBtn.addEventListener("click", () => {
+      if (state === "shelf") selectBook(activeIdx + 1, false);
+    });
+    mobileShelfAnchor.addEventListener("click", () => {
+      if (state === "shelf") openDetail();
+    });
+    mobileBrandBtn.addEventListener("click", () => {
+      if (state !== "shelf") {
+        closeDetail();
+      } else {
+        selectBook(0, false);
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state !== "shelf") closeDetail();
+      if (e.key === "Enter" && state === "shelf") openDetail();
+      if (state === "shelf" && e.key === "ArrowLeft") selectBook(activeIdx - 1, false);
+      if (state === "shelf" && e.key === "ArrowRight") selectBook(activeIdx + 1, false);
+    });
+
+    function cancelShelfDrag() {
+      if (!shelfDrag.active) return;
+      if (shelfDrag.pointerId !== null && app.hasPointerCapture?.(shelfDrag.pointerId)) {
+        try { app.releasePointerCapture(shelfDrag.pointerId); } catch {}
+      }
+      shelfDrag.active = false;
+      shelfDrag.moved = false;
+      shelfDrag.pointerId = null;
+      shelfDrag.samples = [];
+      app.classList.remove("is-shelf-dragging");
+    }
+
+    /* 书架态鼠标/触控直接左右拖拽（桌面端与移动端横向 3D 排列书架全支持 + 边界橡皮筋 + 惯性档位吸附） */
+    app.addEventListener("pointerdown", (e) => {
+      if (state !== "shelf" || !BOOKS.length) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target.closest("button, a")) return;
+
+      shelfDrag.active = true;
+      shelfDrag.moved = false;
+      shelfDrag.pointerId = e.pointerId;
+      shelfDrag.startX = e.clientX;
+      shelfDrag.startY = e.clientY;
+      shelfDrag.startIdx = activeIdx;
+      shelfDrag.lastRawIdx = activeIdx;
+      shelfDrag.samples = [{ x: e.clientX, t: performance.now() }];
+    });
+
+    app.addEventListener("pointermove", (e) => {
+      if (!shelfDrag.active || state !== "shelf") return;
+      if (e.pointerType === "mouse" && (e.buttons & 1) === 0) {
+        finishShelfDrag(e);
+        return;
+      }
+      const dx = e.clientX - shelfDrag.startX;
+      const dy = e.clientY - shelfDrag.startY;
+
+      if (!shelfDrag.moved) {
+        if (Math.hypot(dx, dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(dx) < 10) {
+          cancelShelfDrag();
+          return;
+        }
+        shelfDrag.moved = true;
+        app.classList.add("is-shelf-dragging");
+        try { app.setPointerCapture(e.pointerId); } catch {}
+      }
+
+      const now = performance.now();
+      shelfDrag.samples.push({ x: e.clientX, t: now });
+      while (shelfDrag.samples.length > 2 && now - shelfDrag.samples[0].t > 95) {
+        shelfDrag.samples.shift();
+      }
+
+      const { step } = getShelfMetrics();
+      const scrubPitch = Math.max(54, step * 1.15);
+      const rawFloatIdx = shelfDrag.startIdx - dx / scrubPitch;
+      shelfDrag.lastRawIdx = rawFloatIdx;
+
+      const maxIdx = BOOKS.length - 1;
+      let targetIdx;
+      let residualPx;
+      if (rawFloatIdx < 0) {
+        targetIdx = 0;
+        residualPx = -rawFloatIdx * step * 0.28;
+      } else if (rawFloatIdx > maxIdx) {
+        targetIdx = maxIdx;
+        residualPx = -(rawFloatIdx - maxIdx) * step * 0.28;
+      } else {
+        targetIdx = Math.round(rawFloatIdx);
+        residualPx = -(rawFloatIdx - targetIdx) * step;
+      }
+
+      if (targetIdx !== activeIdx) {
+        selectBook(targetIdx, false, { skipCenter: true });
+      }
+      centerShelfOn(activeIdx, true, residualPx);
+      positionTitleRibbon("shelf", true, residualPx * (isMobileViewport() ? 2.4 : 1.4));
+    });
+
+    function finishShelfDrag(e) {
+      if (!shelfDrag.active) return;
+      const wasMoved = shelfDrag.moved;
+      const rawFloatIdx = shelfDrag.lastRawIdx;
+      const samples = shelfDrag.samples.slice();
+      cancelShelfDrag();
+
+      if (!wasMoved || state !== "shelf") return;
+      suppressClickUntil = performance.now() + 140;
+
+      const { step } = getShelfMetrics();
+      const scrubPitch = Math.max(54, step * 1.15);
+      const maxIdx = BOOKS.length - 1;
+      let inertiaBooks = 0;
+
+      if (rawFloatIdx >= 0 && rawFloatIdx <= maxIdx && samples.length >= 2) {
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        const dt = Math.max(12, last.t - first.t);
+        const vx = (last.x - first.x) / dt;
+        if (Math.abs(vx) > 0.22) {
+          inertiaBooks = Math.max(-6, Math.min(6, Math.round((-vx * 220) / scrubPitch)));
+        }
+      }
+
+      const finalIdx = clampIdx(activeIdx + inertiaBooks);
+      requestAnimationFrame(() => {
+        if (state === "shelf") selectBook(finalIdx, false);
+      });
+    }
+
+    app.addEventListener("pointerup", finishShelfDrag);
+    app.addEventListener("pointercancel", finishShelfDrag);
+    app.addEventListener("lostpointercapture", finishShelfDrag);
+    window.addEventListener("pointerup", finishShelfDrag);
+    window.addEventListener("pointercancel", finishShelfDrag);
+    window.addEventListener("blur", finishShelfDrag);
+
+    /* 滚轮与触控板：详情页还原 100% 原生极速滚动（Stripe Press 同款：绝不劫持降速，由 3D 弹簧引擎独立追随！）；书架页映射为横向翻书 */
+    window.addEventListener("wheel", (e) => {
+      if (!BOOKS.length) return;
+
+      if (state === "settled") {
+        // 光标在右侧阅读栏时：100% 交还浏览器原生滚轮与触控板惯性，极速无延迟！
+        if (detailRight.contains(e.target)) return;
+        // 光标在左侧展台区时：1:1 原速直通转发给右侧阅读栏
+        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && Math.abs(e.deltaY) > 0.3) {
+          e.preventDefault();
+          const delta = e.deltaMode === 1 ? e.deltaY * 42 : e.deltaY;
+          detailRight.scrollTop += delta;
+        }
+        return;
+      }
+
+      if (state !== "shelf") return;
+      e.preventDefault();
+
+      const now = performance.now();
+      const primaryDelta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(primaryDelta) < 0.5) return;
+
+      if ((wheelAccum !== 0 && Math.sign(primaryDelta) !== Math.sign(wheelAccum)) || now - wheelLastTime > 180) {
+        wheelAccum = 0;
+      }
+      wheelLastTime = now;
+      wheelAccum += primaryDelta;
+
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 180);
+
+      const WHEEL_STEP = 64;
+      const COOLDOWN_MS = 65;
+      if (Math.abs(wheelAccum) >= WHEEL_STEP && now - wheelLastStepTime >= COOLDOWN_MS) {
+        const dir = Math.sign(wheelAccum);
+        wheelAccum -= dir * WHEEL_STEP;
+        if (Math.abs(wheelAccum) > WHEEL_STEP * 1.5) wheelAccum = dir * WHEEL_STEP * 0.5;
+        wheelLastStepTime = now;
+        const nextIdx = clampIdx(activeIdx + dir);
+        if (nextIdx !== activeIdx) {
+          selectBook(nextIdx, false);
+        }
+      }
+    }, { passive: false });
+
+    /* 详情页专属 360° 自由旋转 + 物理惯性滑行（松手后顺势旋转再自然停下，随时可伸手接住，双击回正，拖出窗口不锁死） */
+    function bindBook3dDrag(wrapperEl, which) {
+      wrapperEl.addEventListener("pointerdown", (e) => {
+        if (state !== "settled") return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        isDragging = true;
+        draggingTarget = which;
+        dragPointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+        lastDragTime = performance.now();
+        // 伸手抓住正在转动的书时，立刻刹停当前角速度
+        if (which === "peer") {
+          peerDragVel.rx = 0; peerDragVel.ry = 0;
+        } else {
+          dragVel.rx = 0; dragVel.ry = 0;
+        }
+        const curOff = which === "peer" ? peerDragOffset : dragOffset;
+        startRot = { rx: curOff.rx, ry: curOff.ry };
+        if (which === "hero") book3d.classList.add("is-dragging");
+        wrapperEl.classList.add("is-dragging");
+        try { wrapperEl.setPointerCapture(e.pointerId); } catch {}
+      });
+
+      function onBookMove(e) {
+        if (!isDragging || draggingTarget !== which || state !== "settled") return;
+        if (dragPointerId !== null && e.pointerId !== dragPointerId) return;
+        // 兜底防锁死：若鼠标在窗口外已松开但浏览器未补发 pointerup，移回瞬间立刻释放
+        if (e.pointerType === "mouse" && (e.buttons & 1) === 0) {
+          onBookRelease(e);
+          return;
+        }
+        const now = performance.now();
+        const dt = Math.max(0.004, (now - lastDragTime) / 1000);
+        const stepDx = e.clientX - lastDragX;
+        const stepDy = e.clientY - lastDragY;
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+        lastDragTime = now;
+
+        const instVry = Math.max(-1150, Math.min(1150, (stepDx * 0.54) / dt));
+        const instVrx = Math.max(-480, Math.min(480, (-stepDy * 0.34) / dt));
+        const vel = which === "peer" ? peerDragVel : dragVel;
+        vel.ry = vel.ry * 0.35 + instVry * 0.65;
+        vel.rx = vel.rx * 0.35 + instVrx * 0.65;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const nextOff = {
+          rx: Math.max(-45, Math.min(45, startRot.rx - dy * 0.34)),
+          ry: startRot.ry + dx * 0.54
+        };
+        if (which === "peer") {
+          peerDragOffset = nextOff;
+          applySpringToBookEl(bookAnchorPeer, peerBook3d, peerSpring, true);
+        } else {
+          dragOffset = nextOff;
+          rot = { rx: heroSpring.rx + dragOffset.rx, ry: heroSpring.ry + dragOffset.ry, rz: heroSpring.rz };
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+        }
+      }
+
+      function onBookRelease(e) {
+        if (!isDragging || draggingTarget !== which) return;
+        if (e && e.pointerId !== undefined && dragPointerId !== null && e.pointerId !== dragPointerId) return;
+        const staleMs = performance.now() - lastDragTime;
+        const vel = which === "peer" ? peerDragVel : dragVel;
+        // 如果松手前手已经停稳超过 85ms，则不带惯性；否则按松手瞬时角速度自然滑行
+        if (staleMs > 85) {
+          vel.rx = 0;
+          vel.ry = 0;
+        } else {
+          const decay = Math.exp(-staleMs / 45);
+          vel.rx *= decay;
+          vel.ry *= decay;
+        }
+        const shouldCoast = Math.hypot(vel.rx, vel.ry) > 12;
+        if (!shouldCoast) {
+          vel.rx = 0;
+          vel.ry = 0;
+        }
+        resetDragLock(shouldCoast);
+        if (shouldCoast) {
+          if (which === "hero") book3d.classList.add("is-dragging");
+          startBookPhysicsLoop();
+        }
+      }
+
+      window.addEventListener("pointermove", onBookMove);
+      window.addEventListener("pointerup", onBookRelease);
+      window.addEventListener("pointercancel", onBookRelease);
+      wrapperEl.addEventListener("lostpointercapture", onBookRelease);
+      window.addEventListener("blur", () => {
+        if (isDragging && draggingTarget === which) onBookRelease();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && isDragging && draggingTarget === which) onBookRelease();
+      });
+
+      wrapperEl.addEventListener("dblclick", () => {
+        if (state !== "settled") return;
+        if (which === "peer") {
+          peerDragVel = { rx: 0, ry: 0 };
+          peerDragOffset = { rx: 0, ry: 0 };
+          applySpringToBookEl(bookAnchorPeer, peerBook3d, peerSpring, true);
+        } else {
+          dragVel = { rx: 0, ry: 0 };
+          dragOffset = { rx: 0, ry: 0 };
+          rot = { ...PRESETS.hero };
+          if (!isMidBoundary) book3d.classList.remove("is-dragging");
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
+        }
+      });
+    }
+
+    bindBook3dDrag(bookWrapper, "hero");
+    bindBook3dDrag(peerWrapper, "peer");
+
+    window.addEventListener("resize", () => {
+      syncSharedVerticalRails();
+      centerShelfOn(activeIdx, true);
+      if (state === "settled" || state === "stage") {
+        positionTitleRibbon("stage", true);
+        if (state === "settled") {
+          syncDetailScroll();
+        } else {
+          positionHeroBook("stage", true);
+        }
+      } else {
+        positionHeroBook("shelf", true);
+        positionTitleRibbon("shelf", true);
+      }
+    });
+
+    /* 加载 52 本完整三面贴图书目库 */
+    fetch("../data/books.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        BOOKS = data;
+        buildTitleRibbon();
+        buildShelf();
+        buildDetailStream();
+        const params = new URLSearchParams(location.search);
+        const targetId = parseInt(params.get("book") || "1", 10);
+        const foundIdx = BOOKS.findIndex(b => b.id === targetId);
+        syncSharedVerticalRails();
+        selectBook(foundIdx >= 0 ? foundIdx : 0, true);
+        positionHeroBook("shelf", true);
+        document.fonts?.ready?.then(() => {
+          syncSharedVerticalRails();
+          centerShelfOn(activeIdx, true);
+          positionTitleRibbon(state, true);
+        });
+      });
+  </script>
+</body>
+</html>
