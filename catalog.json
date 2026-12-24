@@ -6,9 +6,9 @@
     "description": "杰森 Jason 推荐的 52 本精选书单双端 3D 交互展示站（原视频 50 条，《黑天鹅三部曲》已拆分为 3 本独立书目）。",
     "curator": "@杰森Jason（抖音号：71087320370）",
     "sourceVideo": "https://www.douyin.com/user/MS4wLjABAAAATJX5oEerUYmVJZ7peIurePrk35tfTHZvb8FyNdWo9wnZLtmPi5tUV4DZja_IPVs2?from_tab_name=main&modal_id=7640158652757740851",
-    "entryUrl": "/prototype/",
-    "llmGuide": "/llms.txt",
-    "llmFullText": "/llms-full.txt"
+    "entryUrl": "https://jimmybynex.github.io/bookshelf/",
+    "llmGuide": "https://jimmybynex.github.io/bookshelf/llms.txt",
+    "llmFullText": "https://jimmybynex.github.io/bookshelf/llms-full.txt"
   },
   "totalBooks": 52,
   "categories": [
@@ -185,7 +185,7 @@
     {
       "id": 1,
       "slug": "01_black_swan",
-      "url": "/prototype/?book=1",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=1",
       "title": "黑天鹅",
       "originalTitle": "The Black Swan: The Impact of the Highly Improbable",
       "author": "纳西姆·尼古拉斯·塔勒布 著 · 万丹 / 刘宁 译",
@@ -209,10 +209,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/01_black_swan/front.jpg",
-        "spine": "/assets/covers/01_black_swan/spine.jpg",
-        "back": "/assets/covers/01_black_swan/back.jpg",
-        "backdrop": "/assets/backdrops/01_black_swan.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/01_black_swan/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/01_black_swan/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/01_black_swan/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/01_black_swan.jpg",
         "paintingCredit": "Carl Rottmann · Landscape (ca. 1835–45)"
       },
       "theme": {
@@ -225,7 +225,7 @@
     {
       "id": 2,
       "slug": "01b_fooled_by_randomness",
-      "url": "/prototype/?book=2",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=2",
       "title": "随机漫步的傻瓜",
       "originalTitle": "Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets",
       "author": "纳西姆·尼古拉斯·塔勒布 著 · 盛逢时 译",
@@ -249,10 +249,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/01b_fooled_by_randomness/front.jpg",
-        "spine": "/assets/covers/01b_fooled_by_randomness/spine.jpg",
-        "back": "/assets/covers/01b_fooled_by_randomness/back.jpg",
-        "backdrop": "/assets/backdrops/01b_fooled_by_randomness.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/01b_fooled_by_randomness/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/01b_fooled_by_randomness/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/01b_fooled_by_randomness/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/01b_fooled_by_randomness.jpg",
         "paintingCredit": "Joseph Mallord William Turner · Venice, from the Porch of Madonna della Salute (ca. 1835)"
       },
       "theme": {
@@ -265,7 +265,7 @@
     {
       "id": 3,
       "slug": "01c_antifragile",
-      "url": "/prototype/?book=3",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=3",
       "title": "反脆弱",
       "originalTitle": "Antifragile: Things That Gain from Disorder",
       "author": "纳西姆·尼古拉斯·塔勒布 著 · 雨珂 译",
@@ -289,10 +289,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/01c_antifragile/front.jpg",
-        "spine": "/assets/covers/01c_antifragile/spine.jpg",
-        "back": "/assets/covers/01c_antifragile/back.jpg",
-        "backdrop": "/assets/backdrops/01c_antifragile.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/01c_antifragile/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/01c_antifragile/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/01c_antifragile/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/01c_antifragile.jpg",
         "paintingCredit": "Thomas Cole · The Oxbow (1836)"
       },
       "theme": {
@@ -305,7 +305,7 @@
     {
       "id": 4,
       "slug": "02_skin_in_the_game",
-      "url": "/prototype/?book=4",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=4",
       "title": "非对称风险",
       "originalTitle": "Skin in the Game: Hidden Asymmetries in Daily Life",
       "author": "纳西姆·尼古拉斯·塔勒布 著 · 周洛华 译",
@@ -329,10 +329,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/feiduicheng_zh/front.jpg",
-        "spine": "/assets/covers/feiduicheng_zh/spine.jpg",
-        "back": "/assets/covers/feiduicheng_zh/back.jpg",
-        "backdrop": "/assets/backdrops/feiduicheng_oil_d.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/feiduicheng_zh/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/feiduicheng_zh/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/feiduicheng_zh/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/feiduicheng_oil_d.jpg",
         "paintingCredit": "古典大气油画定制展台"
       },
       "theme": {
@@ -345,7 +345,7 @@
     {
       "id": 5,
       "slug": "03_against_the_grain",
-      "url": "/prototype/?book=5",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=5",
       "title": "反谷",
       "originalTitle": "Against the Grain: A Deep History of the Earliest States",
       "author": "詹姆斯·C·斯科特 著 · 翁海贞 译",
@@ -369,10 +369,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/03_against_the_grain/front.jpg",
-        "spine": "/assets/covers/03_against_the_grain/spine.jpg",
-        "back": "/assets/covers/03_against_the_grain/back.jpg",
-        "backdrop": "/assets/backdrops/03_against_the_grain.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/03_against_the_grain/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/03_against_the_grain/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/03_against_the_grain/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/03_against_the_grain.jpg",
         "paintingCredit": "Vincent van Gogh · Irises (1890)"
       },
       "theme": {
@@ -385,7 +385,7 @@
     {
       "id": 6,
       "slug": "04_weapons_of_the_weak",
-      "url": "/prototype/?book=6",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=6",
       "title": "弱者的武器",
       "originalTitle": "Weapons of the Weak: Everyday Forms of Peasant Resistance",
       "author": "詹姆斯·C·斯科特 著 · 郑广怀 等译",
@@ -409,10 +409,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/04_weapons_of_the_weak/front.jpg",
-        "spine": "/assets/covers/04_weapons_of_the_weak/spine.jpg",
-        "back": "/assets/covers/04_weapons_of_the_weak/back.jpg",
-        "backdrop": "/assets/backdrops/04_weapons_of_the_weak.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/04_weapons_of_the_weak/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/04_weapons_of_the_weak/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/04_weapons_of_the_weak/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/04_weapons_of_the_weak.jpg",
         "paintingCredit": "Jacques Louis David · The Death of Socrates (1787)"
       },
       "theme": {
@@ -425,7 +425,7 @@
     {
       "id": 7,
       "slug": "05_why_greatness_cannot_be_planned",
-      "url": "/prototype/?book=7",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=7",
       "title": "为什么伟大不能被计划",
       "originalTitle": "Why Greatness Cannot Be Planned: The Myth of the Objective",
       "author": "肯尼斯·O·斯坦利 / 乔尔·雷曼 著",
@@ -449,10 +449,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/05_why_greatness_cannot_be_planned/front.jpg",
-        "spine": "/assets/covers/05_why_greatness_cannot_be_planned/spine.jpg",
-        "back": "/assets/covers/05_why_greatness_cannot_be_planned/back.jpg",
-        "backdrop": "/assets/backdrops/05_why_greatness_cannot_be_planned.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/05_why_greatness_cannot_be_planned/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/05_why_greatness_cannot_be_planned/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/05_why_greatness_cannot_be_planned/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/05_why_greatness_cannot_be_planned.jpg",
         "paintingCredit": "Edouard Manet · The Monet Family in Their Garden at Argenteuil (1874)"
       },
       "theme": {
@@ -465,7 +465,7 @@
     {
       "id": 8,
       "slug": "06_sternstunden",
-      "url": "/prototype/?book=8",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=8",
       "title": "人类群星闪耀时",
       "originalTitle": "Sternstunden der Menschheit",
       "author": "斯蒂芬·茨威格 著",
@@ -489,10 +489,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/06_sternstunden/front.jpg",
-        "spine": "/assets/covers/06_sternstunden/spine.jpg",
-        "back": "/assets/covers/06_sternstunden/back.jpg",
-        "backdrop": "/assets/backdrops/06_sternstunden.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/06_sternstunden/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/06_sternstunden/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/06_sternstunden/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/06_sternstunden.jpg",
         "paintingCredit": "Nicolas Poussin · The Abduction of the Sabine Women (probably 1633–34)"
       },
       "theme": {
@@ -505,7 +505,7 @@
     {
       "id": 9,
       "slug": "07_meaning_revolution",
-      "url": "/prototype/?book=9",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=9",
       "title": "意义革命",
       "originalTitle": "The Meaning Revolution: The Power of Transcendent Leadership",
       "author": "弗雷德·考夫曼 著",
@@ -529,10 +529,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/07_meaning_revolution/front.jpg",
-        "spine": "/assets/covers/07_meaning_revolution/spine.jpg",
-        "back": "/assets/covers/07_meaning_revolution/back.jpg",
-        "backdrop": "/assets/backdrops/07_meaning_revolution.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/07_meaning_revolution/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/07_meaning_revolution/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/07_meaning_revolution/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/07_meaning_revolution.jpg",
         "paintingCredit": "Gaspard Dughet · Imaginary Landscape"
       },
       "theme": {
@@ -545,7 +545,7 @@
     {
       "id": 10,
       "slug": "08_human_network",
-      "url": "/prototype/?book=10",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=10",
       "title": "人类网络",
       "originalTitle": "The Human Network: How Your Social Position Determines Your Power, Beliefs, and Behaviors",
       "author": "马修·O·杰克逊 著",
@@ -569,10 +569,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/08_human_network/front.jpg",
-        "spine": "/assets/covers/08_human_network/spine.jpg",
-        "back": "/assets/covers/08_human_network/back.jpg",
-        "backdrop": "/assets/backdrops/08_human_network.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/08_human_network/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/08_human_network/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/08_human_network/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/08_human_network.jpg",
         "paintingCredit": "Paul Gauguin · Tahitian Landscape (1892)"
       },
       "theme": {
@@ -585,7 +585,7 @@
     {
       "id": 11,
       "slug": "09_monoculture",
-      "url": "/prototype/?book=11",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=11",
       "title": "难逃单调",
       "originalTitle": "Monoculture: How One Story Is Changing Everything",
       "author": "F·S·迈克尔斯 著",
@@ -609,10 +609,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/09_monoculture/front.jpg",
-        "spine": "/assets/covers/09_monoculture/spine.jpg",
-        "back": "/assets/covers/09_monoculture/back.jpg",
-        "backdrop": "/assets/backdrops/09_monoculture.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/09_monoculture/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/09_monoculture/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/09_monoculture/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/09_monoculture.jpg",
         "paintingCredit": "Thomas Gainsborough · Wooded Upland Landscape (probably 1783)"
       },
       "theme": {
@@ -625,7 +625,7 @@
     {
       "id": 12,
       "slug": "10_road_to_serfdom",
-      "url": "/prototype/?book=12",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=12",
       "title": "通往奴役之路",
       "originalTitle": "The Road to Serfdom",
       "author": "弗里德里希·哈耶克 著",
@@ -649,10 +649,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/10_road_to_serfdom/front.jpg",
-        "spine": "/assets/covers/10_road_to_serfdom/spine.jpg",
-        "back": "/assets/covers/10_road_to_serfdom/back.jpg",
-        "backdrop": "/assets/backdrops/10_road_to_serfdom.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/10_road_to_serfdom/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/10_road_to_serfdom/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/10_road_to_serfdom/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/10_road_to_serfdom.jpg",
         "paintingCredit": "Arnold Böcklin · Roman Landscape (ca. 1850–52)"
       },
       "theme": {
@@ -665,7 +665,7 @@
     {
       "id": 13,
       "slug": "11_human_action",
-      "url": "/prototype/?book=13",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=13",
       "title": "人的行为",
       "originalTitle": "Human Action: A Treatise on Economics",
       "author": "路德维希·冯·米塞斯 著",
@@ -689,10 +689,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/11_human_action/front.jpg",
-        "spine": "/assets/covers/11_human_action/spine.jpg",
-        "back": "/assets/covers/11_human_action/back.jpg",
-        "backdrop": "/assets/backdrops/11_human_action.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/11_human_action/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/11_human_action/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/11_human_action/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/11_human_action.jpg",
         "paintingCredit": "Philips Koninck · Wide River Landscape (ca. 1648–49)"
       },
       "theme": {
@@ -705,7 +705,7 @@
     {
       "id": 14,
       "slug": "12_denationalisation_of_money",
-      "url": "/prototype/?book=14",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=14",
       "title": "货币的非国家化",
       "originalTitle": "Denationalisation of Money",
       "author": "弗里德里希·哈耶克 著",
@@ -729,10 +729,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/12_denationalisation_of_money/front.jpg",
-        "spine": "/assets/covers/12_denationalisation_of_money/spine.jpg",
-        "back": "/assets/covers/12_denationalisation_of_money/back.jpg",
-        "backdrop": "/assets/backdrops/12_denationalisation_of_money.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/12_denationalisation_of_money/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/12_denationalisation_of_money/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/12_denationalisation_of_money/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/12_denationalisation_of_money.jpg",
         "paintingCredit": "Théodore Rousseau · A River Landscape (ca. 1845–50)"
       },
       "theme": {
@@ -745,7 +745,7 @@
     {
       "id": 15,
       "slug": "13_complexity",
-      "url": "/prototype/?book=15",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=15",
       "title": "复杂",
       "originalTitle": "Complexity: A Guided Tour",
       "author": "梅拉妮·米歇尔 著",
@@ -769,10 +769,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/13_complexity/front.jpg",
-        "spine": "/assets/covers/13_complexity/spine.jpg",
-        "back": "/assets/covers/13_complexity/back.jpg",
-        "backdrop": "/assets/backdrops/13_complexity.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/13_complexity/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/13_complexity/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/13_complexity/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/13_complexity.jpg",
         "paintingCredit": "Aert van der Neer · Landscape at Sunset (1650s)"
       },
       "theme": {
@@ -785,7 +785,7 @@
     {
       "id": 16,
       "slug": "14_chaos",
-      "url": "/prototype/?book=16",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=16",
       "title": "混沌",
       "originalTitle": "Chaos: Making a New Science",
       "author": "詹姆斯·格雷克 著",
@@ -809,10 +809,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/14_chaos/front.jpg",
-        "spine": "/assets/covers/14_chaos/spine.jpg",
-        "back": "/assets/covers/14_chaos/back.jpg",
-        "backdrop": "/assets/backdrops/14_chaos.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/14_chaos/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/14_chaos/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/14_chaos/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/14_chaos.jpg",
         "paintingCredit": "Sébastien Bourdon · A Classical Landscape (probably 1660s)"
       },
       "theme": {
@@ -825,7 +825,7 @@
     {
       "id": 17,
       "slug": "15_true_believer",
-      "url": "/prototype/?book=17",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=17",
       "title": "狂热分子",
       "originalTitle": "The True Believer: Thoughts on the Nature of Mass Movements",
       "author": "埃里克·霍弗 著 · 梁永安 译",
@@ -849,10 +849,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/15_true_believer/front.jpg",
-        "spine": "/assets/covers/15_true_believer/spine.jpg",
-        "back": "/assets/covers/15_true_believer/back.jpg",
-        "backdrop": "/assets/backdrops/15_true_believer.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/15_true_believer/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/15_true_believer/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/15_true_believer/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/15_true_believer.jpg",
         "paintingCredit": "Frans Post · A Brazilian Landscape (1650)"
       },
       "theme": {
@@ -865,7 +865,7 @@
     {
       "id": 18,
       "slug": "16_what_is_man",
-      "url": "/prototype/?book=18",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=18",
       "title": "人为何物",
       "originalTitle": "What Is Man: The Logic of Evolution",
       "author": "王一江 著",
@@ -889,10 +889,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/16_what_is_man/front.jpg",
-        "spine": "/assets/covers/16_what_is_man/spine.jpg",
-        "back": "/assets/covers/16_what_is_man/back.jpg",
-        "backdrop": "/assets/backdrops/16_what_is_man.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/16_what_is_man/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/16_what_is_man/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/16_what_is_man/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/16_what_is_man.jpg",
         "paintingCredit": "Pieter de Molijn · Landscape with a Cottage (1629)"
       },
       "theme": {
@@ -905,7 +905,7 @@
     {
       "id": 19,
       "slug": "17_justice",
-      "url": "/prototype/?book=19",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=19",
       "title": "公正",
       "originalTitle": "Justice: What's the Right Thing to Do?",
       "author": "迈克尔·桑德尔 著 · 朱慧玲 译",
@@ -929,10 +929,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/17_justice/front.jpg",
-        "spine": "/assets/covers/17_justice/spine.jpg",
-        "back": "/assets/covers/17_justice/back.jpg",
-        "backdrop": "/assets/backdrops/17_justice.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/17_justice/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/17_justice/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/17_justice/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/17_justice.jpg",
         "paintingCredit": "Joseph Anton Koch · Heroic Landscape with Rainbow (1824)"
       },
       "theme": {
@@ -945,7 +945,7 @@
     {
       "id": 20,
       "slug": "18_order",
-      "url": "/prototype/?book=20",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=20",
       "title": "秩序",
       "originalTitle": "The Origins of Political Order",
       "author": "弗朗西斯·福山 著",
@@ -969,10 +969,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/18_order/front.jpg",
-        "spine": "/assets/covers/18_order/spine.jpg",
-        "back": "/assets/covers/18_order/back.jpg",
-        "backdrop": "/assets/backdrops/18_order.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/18_order/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/18_order/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/18_order/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/18_order.jpg",
         "paintingCredit": "Georges Seurat · Landscape at Saint-Ouen (1878 or 1879)"
       },
       "theme": {
@@ -985,7 +985,7 @@
     {
       "id": 21,
       "slug": "19_paypal_wars",
-      "url": "/prototype/?book=21",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=21",
       "title": "支付战争",
       "originalTitle": "The PayPal Wars",
       "author": "埃里克·M·杰克逊 著",
@@ -1009,10 +1009,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/19_paypal_wars/front.jpg",
-        "spine": "/assets/covers/19_paypal_wars/spine.jpg",
-        "back": "/assets/covers/19_paypal_wars/back.jpg",
-        "backdrop": "/assets/backdrops/19_paypal_wars.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/19_paypal_wars/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/19_paypal_wars/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/19_paypal_wars/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/19_paypal_wars.jpg",
         "paintingCredit": "Barend Cornelis Koekkoek · Winter Landscape, Holland (1833)"
       },
       "theme": {
@@ -1025,7 +1025,7 @@
     {
       "id": 22,
       "slug": "20_innovation_and_its_enemies",
-      "url": "/prototype/?book=22",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=22",
       "title": "创新及其敌人",
       "originalTitle": "Innovation and Its Enemies: Why People Resist New Technologies",
       "author": "卡莱斯图斯·朱马 著",
@@ -1049,10 +1049,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/20_innovation_and_its_enemies/front.jpg",
-        "spine": "/assets/covers/20_innovation_and_its_enemies/spine.jpg",
-        "back": "/assets/covers/20_innovation_and_its_enemies/back.jpg",
-        "backdrop": "/assets/backdrops/20_innovation_and_its_enemies.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/20_innovation_and_its_enemies/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/20_innovation_and_its_enemies/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/20_innovation_and_its_enemies/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/20_innovation_and_its_enemies.jpg",
         "paintingCredit": "Jacob van Strij · Landscape with Cattle (probably ca. 1800)"
       },
       "theme": {
@@ -1065,7 +1065,7 @@
     {
       "id": 23,
       "slug": "21_innovators_dilemma_tw",
-      "url": "/prototype/?book=23",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=23",
       "title": "创新的两难",
       "originalTitle": "The Innovator's Dilemma (繁中译本)",
       "author": "克莱顿·克里斯坦森 著",
@@ -1089,10 +1089,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/21_innovators_dilemma_tw/front.jpg",
-        "spine": "/assets/covers/21_innovators_dilemma_tw/spine.jpg",
-        "back": "/assets/covers/21_innovators_dilemma_tw/back.jpg",
-        "backdrop": "/assets/backdrops/21_innovators_dilemma_tw.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/21_innovators_dilemma_tw/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/21_innovators_dilemma_tw/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/21_innovators_dilemma_tw/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/21_innovators_dilemma_tw.jpg",
         "paintingCredit": "Philips Koninck · An Extensive Wooded Landscape (1670s)"
       },
       "theme": {
@@ -1105,7 +1105,7 @@
     {
       "id": 24,
       "slug": "22_innovators_dilemma_cn",
-      "url": "/prototype/?book=24",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=24",
       "title": "创新者的窘境",
       "originalTitle": "The Innovator's Dilemma",
       "author": "克莱顿·克里斯坦森 著 · 胡建桥 译",
@@ -1129,10 +1129,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/22_innovators_dilemma_cn/front.jpg",
-        "spine": "/assets/covers/22_innovators_dilemma_cn/spine.jpg",
-        "back": "/assets/covers/22_innovators_dilemma_cn/back.jpg",
-        "backdrop": "/assets/backdrops/22_innovators_dilemma_cn.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/22_innovators_dilemma_cn/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/22_innovators_dilemma_cn/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/22_innovators_dilemma_cn/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/22_innovators_dilemma_cn.jpg",
         "paintingCredit": "Simon Denis · Mountainous Landscape at Vicovaro (ca. 1786–97)"
       },
       "theme": {
@@ -1145,7 +1145,7 @@
     {
       "id": 25,
       "slug": "23_innovation_illusion",
-      "url": "/prototype/?book=25",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=25",
       "title": "创新的错觉",
       "originalTitle": "The Innovation Illusion",
       "author": "弗雷德里克·埃里克森 / 比约恩·韦格尔 著",
@@ -1169,10 +1169,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/23_innovation_illusion/front.jpg",
-        "spine": "/assets/covers/23_innovation_illusion/spine.jpg",
-        "back": "/assets/covers/23_innovation_illusion/back.jpg",
-        "backdrop": "/assets/backdrops/23_innovation_illusion.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/23_innovation_illusion/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/23_innovation_illusion/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/23_innovation_illusion/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/23_innovation_illusion.jpg",
         "paintingCredit": "Simon Denis · Mountainous Landscape at Tivoli (ca. 1786–97)"
       },
       "theme": {
@@ -1185,7 +1185,7 @@
     {
       "id": 26,
       "slug": "24_myths_of_innovation",
-      "url": "/prototype/?book=26",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=26",
       "title": "创新的神话",
       "originalTitle": "The Myths of Innovation",
       "author": "斯科特·别尔昆 著",
@@ -1209,10 +1209,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/24_myths_of_innovation/front.jpg",
-        "spine": "/assets/covers/24_myths_of_innovation/spine.jpg",
-        "back": "/assets/covers/24_myths_of_innovation/back.jpg",
-        "backdrop": "/assets/backdrops/24_myths_of_innovation.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/24_myths_of_innovation/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/24_myths_of_innovation/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/24_myths_of_innovation/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/24_myths_of_innovation.jpg",
         "paintingCredit": "Henri Mauperché · Classical Landscape with Figures"
       },
       "theme": {
@@ -1225,7 +1225,7 @@
     {
       "id": 27,
       "slug": "25_just_hierarchy",
-      "url": "/prototype/?book=27",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=27",
       "title": "正序论",
       "originalTitle": "Just Hierarchy: Why Social Hierarchies Matter in China and the Rest of the World",
       "author": "贝淡宁 / 汪沛 著",
@@ -1249,10 +1249,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/25_just_hierarchy/front.jpg",
-        "spine": "/assets/covers/25_just_hierarchy/spine.jpg",
-        "back": "/assets/covers/25_just_hierarchy/back.jpg",
-        "backdrop": "/assets/backdrops/25_just_hierarchy.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/25_just_hierarchy/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/25_just_hierarchy/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/25_just_hierarchy/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/25_just_hierarchy.jpg",
         "paintingCredit": "Théodore Caruelle d'Aligny · Landscape with a Cave"
       },
       "theme": {
@@ -1265,7 +1265,7 @@
     {
       "id": 28,
       "slug": "26_liu_yejin",
-      "url": "/prototype/?book=28",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=28",
       "title": "经济演化：探索一般演化范式",
       "originalTitle": "Evolution of Spontaneous Order",
       "author": "刘业进 著（书单推荐学者：刘业进教授）",
@@ -1289,10 +1289,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/26_liu_yejin/front.jpg",
-        "spine": "/assets/covers/26_liu_yejin/spine.jpg",
-        "back": "/assets/covers/26_liu_yejin/back.jpg",
-        "backdrop": "/assets/backdrops/26_liu_yejin.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/26_liu_yejin/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/26_liu_yejin/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/26_liu_yejin/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/26_liu_yejin.jpg",
         "paintingCredit": "Charles-François Daubigny · A River Landscape with Storks (1864)"
       },
       "theme": {
@@ -1305,7 +1305,7 @@
     {
       "id": 29,
       "slug": "27_stakeholder",
-      "url": "/prototype/?book=29",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=29",
       "title": "利益相关者",
       "originalTitle": "Stakeholder Capitalism",
       "author": "克劳斯·施瓦布 等著",
@@ -1329,10 +1329,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/27_stakeholder/front.jpg",
-        "spine": "/assets/covers/27_stakeholder/spine.jpg",
-        "back": "/assets/covers/27_stakeholder/back.jpg",
-        "backdrop": "/assets/backdrops/27_stakeholder.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/27_stakeholder/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/27_stakeholder/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/27_stakeholder/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/27_stakeholder.jpg",
         "paintingCredit": "Emile Loubon · Landscape Study with Clouds (ca. 1829–31)"
       },
       "theme": {
@@ -1345,7 +1345,7 @@
     {
       "id": 30,
       "slug": "28_consumer_society",
-      "url": "/prototype/?book=30",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=30",
       "title": "消费社会",
       "originalTitle": "La Société de consommation",
       "author": "让·鲍德里亚 著 · 刘成富 / 全志钢 译",
@@ -1369,10 +1369,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/28_consumer_society/front.jpg",
-        "spine": "/assets/covers/28_consumer_society/spine.jpg",
-        "back": "/assets/covers/28_consumer_society/back.jpg",
-        "backdrop": "/assets/backdrops/28_consumer_society.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/28_consumer_society/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/28_consumer_society/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/28_consumer_society/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/28_consumer_society.jpg",
         "paintingCredit": "Perugino (Pietro di Cristoforo Vannucci) · Landscape (recto); Landscape (verso) (1489–90)"
       },
       "theme": {
@@ -1385,7 +1385,7 @@
     {
       "id": 31,
       "slug": "29_dog_called_money",
-      "url": "/prototype/?book=31",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=31",
       "title": "小狗钱钱",
       "originalTitle": "Ein Hund namens Money",
       "author": "博多·舍费尔 著 · 王景男 译",
@@ -1409,10 +1409,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/29_dog_called_money/front.jpg",
-        "spine": "/assets/covers/29_dog_called_money/spine.jpg",
-        "back": "/assets/covers/29_dog_called_money/back.jpg",
-        "backdrop": "/assets/backdrops/29_dog_called_money.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/29_dog_called_money/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/29_dog_called_money/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/29_dog_called_money/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/29_dog_called_money.jpg",
         "paintingCredit": "Albert Bierstadt · The Rocky Mountains, Lander's Peak (1863)"
       },
       "theme": {
@@ -1425,7 +1425,7 @@
     {
       "id": 32,
       "slug": "30_how_an_economy_grows",
-      "url": "/prototype/?book=32",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=32",
       "title": "小岛经济学",
       "originalTitle": "How an Economy Grows and Why It Crashes",
       "author": "彼得·希夫 / 安德鲁·希夫 著",
@@ -1449,10 +1449,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/30_how_an_economy_grows/front.jpg",
-        "spine": "/assets/covers/30_how_an_economy_grows/spine.jpg",
-        "back": "/assets/covers/30_how_an_economy_grows/back.jpg",
-        "backdrop": "/assets/backdrops/30_how_an_economy_grows.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/30_how_an_economy_grows/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/30_how_an_economy_grows/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/30_how_an_economy_grows/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/30_how_an_economy_grows.jpg",
         "paintingCredit": "Charles-François Daubigny · Landscape on a River (1863)"
       },
       "theme": {
@@ -1465,7 +1465,7 @@
     {
       "id": 33,
       "slug": "31_economic_naturalist",
-      "url": "/prototype/?book=33",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=33",
       "title": "牛奶可乐经济学",
       "originalTitle": "The Economic Naturalist",
       "author": "罗伯特·弗兰克 著",
@@ -1489,10 +1489,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/31_economic_naturalist/front.jpg",
-        "spine": "/assets/covers/31_economic_naturalist/spine.jpg",
-        "back": "/assets/covers/31_economic_naturalist/back.jpg",
-        "backdrop": "/assets/backdrops/31_economic_naturalist.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/31_economic_naturalist/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/31_economic_naturalist/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/31_economic_naturalist/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/31_economic_naturalist.jpg",
         "paintingCredit": "Gustave Courbet · River and Rocks (1873–77)"
       },
       "theme": {
@@ -1505,7 +1505,7 @@
     {
       "id": 34,
       "slug": "32_logic_intro",
-      "url": "/prototype/?book=34",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=34",
       "title": "逻辑新引",
       "originalTitle": "A New Introduction to Logic",
       "author": "殷海光 著",
@@ -1529,10 +1529,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/32_logic_intro/front.jpg",
-        "spine": "/assets/covers/32_logic_intro/spine.jpg",
-        "back": "/assets/covers/32_logic_intro/back.jpg",
-        "backdrop": "/assets/backdrops/32_logic_intro.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/32_logic_intro/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/32_logic_intro/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/32_logic_intro/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/32_logic_intro.jpg",
         "paintingCredit": "Salomon van Ruysdael · Fishing Boats on a River (early 1660s)"
       },
       "theme": {
@@ -1545,7 +1545,7 @@
     {
       "id": 35,
       "slug": "33_breaking_out",
-      "url": "/prototype/?book=35",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=35",
       "title": "破圈",
       "originalTitle": "Breaking Through Cognitive Boundaries",
       "author": "顾及 著",
@@ -1569,10 +1569,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/33_breaking_out/front.jpg",
-        "spine": "/assets/covers/33_breaking_out/spine.jpg",
-        "back": "/assets/covers/33_breaking_out/back.jpg",
-        "backdrop": "/assets/backdrops/33_breaking_out.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/33_breaking_out/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/33_breaking_out/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/33_breaking_out/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/33_breaking_out.jpg",
         "paintingCredit": "Théodore Rousseau · A River in a Meadow (ca. 1840)"
       },
       "theme": {
@@ -1585,7 +1585,7 @@
     {
       "id": 36,
       "slug": "34_phishing_for_phools",
-      "url": "/prototype/?book=36",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=36",
       "title": "钓愚",
       "originalTitle": "Phishing for Phools: The Economics of Manipulation and Deception",
       "author": "乔治·阿克洛夫 / 罗伯特·席勒 著",
@@ -1609,10 +1609,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/34_phishing_for_phools/front.jpg",
-        "spine": "/assets/covers/34_phishing_for_phools/spine.jpg",
-        "back": "/assets/covers/34_phishing_for_phools/back.jpg",
-        "backdrop": "/assets/backdrops/34_phishing_for_phools.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/34_phishing_for_phools/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/34_phishing_for_phools/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/34_phishing_for_phools/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/34_phishing_for_phools.jpg",
         "paintingCredit": "Jan van Goyen · Castle by a River (1647)"
       },
       "theme": {
@@ -1625,7 +1625,7 @@
     {
       "id": 37,
       "slug": "35_the_inevitable",
-      "url": "/prototype/?book=37",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=37",
       "title": "必然",
       "originalTitle": "The Inevitable: Understanding the 12 Technological Forces That Will Shape Our Future",
       "author": "凯文·凯利 著 · 周峰 等译",
@@ -1649,10 +1649,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/35_the_inevitable/front.jpg",
-        "spine": "/assets/covers/35_the_inevitable/spine.jpg",
-        "back": "/assets/covers/35_the_inevitable/back.jpg",
-        "backdrop": "/assets/backdrops/35_the_inevitable.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/35_the_inevitable/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/35_the_inevitable/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/35_the_inevitable/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/35_the_inevitable.jpg",
         "paintingCredit": "Eugène Boudin · Village by a River (probably 1867)"
       },
       "theme": {
@@ -1665,7 +1665,7 @@
     {
       "id": 38,
       "slug": "36_out_of_control",
-      "url": "/prototype/?book=38",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=38",
       "title": "失控",
       "originalTitle": "Out of Control: The New Biology of Machines, Social Systems, and the Economic World",
       "author": "凯文·凯利 著 · 东西文库 译",
@@ -1689,10 +1689,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/36_out_of_control/front.jpg",
-        "spine": "/assets/covers/36_out_of_control/spine.jpg",
-        "back": "/assets/covers/36_out_of_control/back.jpg",
-        "backdrop": "/assets/backdrops/36_out_of_control.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/36_out_of_control/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/36_out_of_control/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/36_out_of_control/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/36_out_of_control.jpg",
         "paintingCredit": "Jules Dupré · Valley of the River Loire"
       },
       "theme": {
@@ -1705,7 +1705,7 @@
     {
       "id": 39,
       "slug": "37_what_technology_wants",
-      "url": "/prototype/?book=39",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=39",
       "title": "科技想要什么",
       "originalTitle": "What Technology Wants",
       "author": "凯文·凯利 著 · 熊祥 译",
@@ -1729,10 +1729,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/37_what_technology_wants/front.jpg",
-        "spine": "/assets/covers/37_what_technology_wants/spine.jpg",
-        "back": "/assets/covers/37_what_technology_wants/back.jpg",
-        "backdrop": "/assets/backdrops/37_what_technology_wants.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/37_what_technology_wants/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/37_what_technology_wants/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/37_what_technology_wants/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/37_what_technology_wants.jpg",
         "paintingCredit": "Aert van der Neer · Sports on a Frozen River (ca. 1660)"
       },
       "theme": {
@@ -1745,7 +1745,7 @@
     {
       "id": 40,
       "slug": "38_homo_deus",
-      "url": "/prototype/?book=40",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=40",
       "title": "未来简史",
       "originalTitle": "Homo Deus: A Brief History of Tomorrow",
       "author": "尤瓦尔·赫拉利 著 · 林俊宏 译",
@@ -1769,10 +1769,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/38_homo_deus/front.jpg",
-        "spine": "/assets/covers/38_homo_deus/spine.jpg",
-        "back": "/assets/covers/38_homo_deus/back.jpg",
-        "backdrop": "/assets/backdrops/38_homo_deus.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/38_homo_deus/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/38_homo_deus/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/38_homo_deus/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/38_homo_deus.jpg",
         "paintingCredit": "Jan van Goyen · River View with a Village Church"
       },
       "theme": {
@@ -1785,7 +1785,7 @@
     {
       "id": 41,
       "slug": "39_amusing_ourselves_to_death",
-      "url": "/prototype/?book=41",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=41",
       "title": "娱乐至死",
       "originalTitle": "Amusing Ourselves to Death",
       "author": "尼尔·波兹曼 著 · 章艳 译",
@@ -1809,10 +1809,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/39_amusing_ourselves_to_death/front.jpg",
-        "spine": "/assets/covers/39_amusing_ourselves_to_death/spine.jpg",
-        "back": "/assets/covers/39_amusing_ourselves_to_death/back.jpg",
-        "backdrop": "/assets/backdrops/39_amusing_ourselves_to_death.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/39_amusing_ourselves_to_death/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/39_amusing_ourselves_to_death/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/39_amusing_ourselves_to_death/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/39_amusing_ourselves_to_death.jpg",
         "paintingCredit": "Pietro Testa · Alexander the Great Rescued from the River Cydnus (ca. 1650)"
       },
       "theme": {
@@ -1825,7 +1825,7 @@
     {
       "id": 42,
       "slug": "40_disappearance_of_childhood",
-      "url": "/prototype/?book=42",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=42",
       "title": "童年的消逝",
       "originalTitle": "The Disappearance of Childhood",
       "author": "尼尔·波兹曼 著 · 吴燕莛 译",
@@ -1849,10 +1849,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/40_disappearance_of_childhood/front.jpg",
-        "spine": "/assets/covers/40_disappearance_of_childhood/spine.jpg",
-        "back": "/assets/covers/40_disappearance_of_childhood/back.jpg",
-        "backdrop": "/assets/backdrops/40_disappearance_of_childhood.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/40_disappearance_of_childhood/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/40_disappearance_of_childhood/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/40_disappearance_of_childhood/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/40_disappearance_of_childhood.jpg",
         "paintingCredit": "Paul Cézanne · Mont Sainte-Victoire and the Viaduct of the Arc River Valley (1882–85)"
       },
       "theme": {
@@ -1865,7 +1865,7 @@
     {
       "id": 43,
       "slug": "41_thinking_fast_and_slow",
-      "url": "/prototype/?book=43",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=43",
       "title": "思考，快与慢",
       "originalTitle": "Thinking, Fast and Slow",
       "author": "丹尼尔·卡尼曼 著 · 胡晓娇 等译",
@@ -1889,10 +1889,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/41_thinking_fast_and_slow/front.jpg",
-        "spine": "/assets/covers/41_thinking_fast_and_slow/spine.jpg",
-        "back": "/assets/covers/41_thinking_fast_and_slow/back.jpg",
-        "backdrop": "/assets/backdrops/41_thinking_fast_and_slow.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/41_thinking_fast_and_slow/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/41_thinking_fast_and_slow/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/41_thinking_fast_and_slow/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/41_thinking_fast_and_slow.jpg",
         "paintingCredit": "Wilhelm von Kobell · A Huntsman and a Peasant Woman by the Isar River with a View of Munich (1823)"
       },
       "theme": {
@@ -1905,7 +1905,7 @@
     {
       "id": 44,
       "slug": "42_sovereign_individual",
-      "url": "/prototype/?book=44",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=44",
       "title": "主权个人",
       "originalTitle": "The Sovereign Individual",
       "author": "詹姆斯·戴尔·戴维森 / 威廉·里斯-莫格 著",
@@ -1929,10 +1929,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/42_sovereign_individual/front.jpg",
-        "spine": "/assets/covers/42_sovereign_individual/spine.jpg",
-        "back": "/assets/covers/42_sovereign_individual/back.jpg",
-        "backdrop": "/assets/backdrops/42_sovereign_individual.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/42_sovereign_individual/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/42_sovereign_individual/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/42_sovereign_individual/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/42_sovereign_individual.jpg",
         "paintingCredit": "Frederic Edwin Church · Heart of the Andes (1859)"
       },
       "theme": {
@@ -1945,7 +1945,7 @@
     {
       "id": 45,
       "slug": "43_two_cheers_for_anarchism",
-      "url": "/prototype/?book=45",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=45",
       "title": "六论自发性",
       "originalTitle": "Two Cheers for Anarchism",
       "author": "詹姆斯·C·斯科特 著 · 袁子奇 译",
@@ -1969,10 +1969,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/43_two_cheers_for_anarchism/front.jpg",
-        "spine": "/assets/covers/43_two_cheers_for_anarchism/spine.jpg",
-        "back": "/assets/covers/43_two_cheers_for_anarchism/back.jpg",
-        "backdrop": "/assets/backdrops/43_two_cheers_for_anarchism.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/43_two_cheers_for_anarchism/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/43_two_cheers_for_anarchism/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/43_two_cheers_for_anarchism/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/43_two_cheers_for_anarchism.jpg",
         "paintingCredit": "Charles-François Daubigny · The Banks of the Oise (1863)"
       },
       "theme": {
@@ -1985,7 +1985,7 @@
     {
       "id": 46,
       "slug": "44_topology_of_violence",
-      "url": "/prototype/?book=46",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=46",
       "title": "暴力拓扑学",
       "originalTitle": "Topologie der Gewalt",
       "author": "韩炳哲 著 · 安尼 译",
@@ -2009,10 +2009,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/44_topology_of_violence/front.jpg",
-        "spine": "/assets/covers/44_topology_of_violence/spine.jpg",
-        "back": "/assets/covers/44_topology_of_violence/back.jpg",
-        "backdrop": "/assets/backdrops/44_topology_of_violence.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/44_topology_of_violence/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/44_topology_of_violence/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/44_topology_of_violence/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/44_topology_of_violence.jpg",
         "paintingCredit": "Canaletto (Giovanni Antonio Canal) · Piazza San Marco (late 1720s)"
       },
       "theme": {
@@ -2025,7 +2025,7 @@
     {
       "id": 47,
       "slug": "45_twilight_of_the_elites",
-      "url": "/prototype/?book=47",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=47",
       "title": "精英的黄昏",
       "originalTitle": "Twilight of the Elites: America After Meritocracy",
       "author": "克里斯托弗·海耶斯 著",
@@ -2049,10 +2049,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/45_twilight_of_the_elites/front.jpg",
-        "spine": "/assets/covers/45_twilight_of_the_elites/spine.jpg",
-        "back": "/assets/covers/45_twilight_of_the_elites/back.jpg",
-        "backdrop": "/assets/backdrops/45_twilight_of_the_elites.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/45_twilight_of_the_elites/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/45_twilight_of_the_elites/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/45_twilight_of_the_elites/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/45_twilight_of_the_elites.jpg",
         "paintingCredit": "Georges Seurat · View of the Seine (1882–83)"
       },
       "theme": {
@@ -2065,7 +2065,7 @@
     {
       "id": 48,
       "slug": "46_age_of_utopia",
-      "url": "/prototype/?book=48",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=48",
       "title": "乌托邦年代",
       "originalTitle": "The Age of Utopia",
       "author": "让-克劳德·卡里耶尔 等著",
@@ -2089,10 +2089,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/46_age_of_utopia/front.jpg",
-        "spine": "/assets/covers/46_age_of_utopia/spine.jpg",
-        "back": "/assets/covers/46_age_of_utopia/back.jpg",
-        "backdrop": "/assets/backdrops/46_age_of_utopia.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/46_age_of_utopia/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/46_age_of_utopia/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/46_age_of_utopia/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/46_age_of_utopia.jpg",
         "paintingCredit": "Martín Rico y Ortega · On the Seine (1869)"
       },
       "theme": {
@@ -2105,7 +2105,7 @@
     {
       "id": 49,
       "slug": "47_why_data_lies",
-      "url": "/prototype/?book=49",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=49",
       "title": "为什么数据会说谎",
       "originalTitle": "How to Lie with Statistics / Bad Data",
       "author": "达莱尔·哈夫 / 彼得·施莱弗斯 著",
@@ -2129,10 +2129,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/47_why_data_lies/front.jpg",
-        "spine": "/assets/covers/47_why_data_lies/spine.jpg",
-        "back": "/assets/covers/47_why_data_lies/back.jpg",
-        "backdrop": "/assets/backdrops/47_why_data_lies.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/47_why_data_lies/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/47_why_data_lies/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/47_why_data_lies/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/47_why_data_lies.jpg",
         "paintingCredit": "Frits Thaulow · Picquigny (1899)"
       },
       "theme": {
@@ -2145,7 +2145,7 @@
     {
       "id": 50,
       "slug": "48_wired_to_care",
-      "url": "/prototype/?book=50",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=50",
       "title": "谁说商业直觉是天生的",
       "originalTitle": "Wired to Care: How Companies Prosper When They Create Widespread Empathy",
       "author": "戴夫·帕特奈克 / 彼得·莫滕森 著",
@@ -2169,10 +2169,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/48_wired_to_care/front.jpg",
-        "spine": "/assets/covers/48_wired_to_care/spine.jpg",
-        "back": "/assets/covers/48_wired_to_care/back.jpg",
-        "backdrop": "/assets/backdrops/48_wired_to_care.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/48_wired_to_care/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/48_wired_to_care/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/48_wired_to_care/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/48_wired_to_care.jpg",
         "paintingCredit": "Ralph Albert Blakelock · Landscape (1885–95)"
       },
       "theme": {
@@ -2185,7 +2185,7 @@
     {
       "id": 51,
       "slug": "49_cognitive_awakening",
-      "url": "/prototype/?book=51",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=51",
       "title": "认知觉醒",
       "originalTitle": "Cognitive Awakening",
       "author": "周岭 著",
@@ -2209,10 +2209,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/49_cognitive_awakening/front.jpg",
-        "spine": "/assets/covers/49_cognitive_awakening/spine.jpg",
-        "back": "/assets/covers/49_cognitive_awakening/back.jpg",
-        "backdrop": "/assets/backdrops/49_cognitive_awakening.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/49_cognitive_awakening/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/49_cognitive_awakening/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/49_cognitive_awakening/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/49_cognitive_awakening.jpg",
         "paintingCredit": "Edgar Degas · Landscape (1892)"
       },
       "theme": {
@@ -2225,7 +2225,7 @@
     {
       "id": 52,
       "slug": "50_eurotrash",
-      "url": "/prototype/?book=52",
+      "url": "https://jimmybynex.github.io/bookshelf/prototype/?book=52",
       "title": "欧洲你个垃圾",
       "originalTitle": "Eurotrash: Why America Must Reject the Failed Ideas of a Dying Continent",
       "author": "戴维·哈萨尼 著",
@@ -2249,10 +2249,10 @@
         }
       ],
       "assets": {
-        "front": "/assets/covers/50_eurotrash/front.jpg",
-        "spine": "/assets/covers/50_eurotrash/spine.jpg",
-        "back": "/assets/covers/50_eurotrash/back.jpg",
-        "backdrop": "/assets/backdrops/50_eurotrash.jpg",
+        "front": "https://jimmybynex.github.io/bookshelf/assets/covers/50_eurotrash/front.jpg",
+        "spine": "https://jimmybynex.github.io/bookshelf/assets/covers/50_eurotrash/spine.jpg",
+        "back": "https://jimmybynex.github.io/bookshelf/assets/covers/50_eurotrash/back.jpg",
+        "backdrop": "https://jimmybynex.github.io/bookshelf/assets/backdrops/50_eurotrash.jpg",
         "paintingCredit": "Samuel Scott · The Building of Westminster Bridge"
       },
       "theme": {

@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOKS_JSON = ROOT / "data" / "books.json"
+SITE_BASE = "https://jimmybynex.github.io/bookshelf"
 
 SOURCE_VIDEO = (
     "https://www.douyin.com/user/"
@@ -24,7 +25,7 @@ SOURCE_VIDEO = (
 def norm_asset_path(p: str | None) -> str | None:
     if not p:
         return None
-    return "/" + p.lstrip("./")
+    return f"{SITE_BASE}/" + p.lstrip("./")
 
 
 def main() -> None:
@@ -47,7 +48,7 @@ def main() -> None:
         clean_books.append({
             "id": b["id"],
             "slug": b["slug"],
-            "url": f"/prototype/?book={b['id']}",
+            "url": f"{SITE_BASE}/prototype/?book={b['id']}",
             "title": b["title"],
             "originalTitle": b.get("originalTitle", ""),
             "author": b.get("author", ""),
@@ -86,9 +87,9 @@ def main() -> None:
             "description": "杰森 Jason 推荐的 52 本精选书单双端 3D 交互展示站（原视频 50 条，《黑天鹅三部曲》已拆分为 3 本独立书目）。",
             "curator": "@杰森Jason（抖音号：71087320370）",
             "sourceVideo": SOURCE_VIDEO,
-            "entryUrl": "/prototype/",
-            "llmGuide": "/llms.txt",
-            "llmFullText": "/llms-full.txt",
+            "entryUrl": f"{SITE_BASE}/",
+            "llmGuide": f"{SITE_BASE}/llms.txt",
+            "llmFullText": f"{SITE_BASE}/llms-full.txt",
         },
         "totalBooks": len(clean_books),
         "categories": categories_summary,
@@ -109,18 +110,18 @@ def main() -> None:
 
 > 杰森 Jason（@杰森Jason）推荐的 {len(clean_books)} 本精选书单双端 3D 交互书架。本文件用于帮助大模型与 AI Agent 无需渲染前端交互页面，直接高效读取全部书目、ISBN、作者原声推荐与结构化解读。
 
-本站点采用客户端 3D CSS 书架与动态数据渲染（前端由 JavaScript 加载 `/data/books.json`）。直接抓取 `/prototype/` 的静态 HTML 无法读取书目正文，请优先读取下方的结构化接口或全量纯文本文件。
+本站点采用客户端 3D CSS 书架与动态数据渲染（前端由 JavaScript 加载 `{SITE_BASE}/data/books.json`）。直接抓取前端静态 HTML 无法读取书目正文，请优先读取下方的结构化接口或全量纯文本文件。
 
 ## Catalog
 
-- [catalog.json](/catalog.json): 全部 {len(clean_books)} 本书的标准 JSON 清单——包含规范书名、英文原名、作者译者、ISBN-13、主题分类、Jason 推荐语、核心摘要、3 条关键看点、封面/书脊/油画素材路径与双色主题。推荐程序化查询从这里开始。
-- [llms-full.txt](/llms-full.txt): 本指南与全部 {len(clean_books)} 本书的完整纯文本 Markdown（零 HTML 标签噪声），适合一次性载入大模型上下文。
-- [原始口播整理源稿](/jason_booklist/书单推荐.md): 原视频 50 条手机屏幕原名、口播原意与勘误对照表。
+- [catalog.json]({SITE_BASE}/catalog.json): 全部 {len(clean_books)} 本书的标准 JSON 清单——包含规范书名、英文原名、作者译者、ISBN-13、主题分类、Jason 推荐语、核心摘要、3 条关键看点、封面/书脊/油画素材路径与双色主题。推荐程序化查询从这里开始。
+- [llms-full.txt]({SITE_BASE}/llms-full.txt): 本指南与全部 {len(clean_books)} 本书的完整纯文本 Markdown（零 HTML 标签噪声），适合一次性载入大模型上下文。
+- [原始口播整理源稿]({SITE_BASE}/jason_booklist/书单推荐.md): 原视频 50 条手机屏幕原名、口播原意与勘误对照表。
 
 ## URL Shapes
 
-- `/prototype/` — 交互式 3D 书架首页（支持桌面端 1440px 与移动端 390px）。
-- `/prototype/?book=<id>` — 直接定位到第 `<id>` 本书（`1` 到 `{len(clean_books)}`）。
+- `{SITE_BASE}/` — 交互式 3D 书架首页（支持桌面端 1440px 与移动端 390px）。
+- `{SITE_BASE}/prototype/?book=<id>` — 直接定位到第 `<id>` 本书（`1` 到 `{len(clean_books)}`）。
 
 ## Categories（按主题分类速查）
 

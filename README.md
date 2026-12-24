@@ -1,5 +1,8 @@
 # Jason 推荐书架 · 52 本书单双端 3D 交互站
 
+- **在线访问**：https://jimmybynex.github.io/bookshelf/
+- **AI / LLM 接口**：[`llms.txt`](https://jimmybynex.github.io/bookshelf/llms.txt) · [`llms-full.txt`](https://jimmybynex.github.io/bookshelf/llms-full.txt) · [`catalog.json`](https://jimmybynex.github.io/bookshelf/catalog.json)
+
 参考 `https://stripe.press/` 设计并实现的个人双端（桌面端 `1440px` + 移动端 `390px`）3D 交互读书网站，收录 52 本精选书目（源自 @杰森Jason 50 条书单，将《黑天鹅三部曲》拆分为 3 本独立书目）。
 
 ## 核心特性

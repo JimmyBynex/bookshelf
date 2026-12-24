@@ -2,18 +2,18 @@
 
 > 杰森 Jason（@杰森Jason）推荐的 52 本精选书单双端 3D 交互书架。本文件用于帮助大模型与 AI Agent 无需渲染前端交互页面，直接高效读取全部书目、ISBN、作者原声推荐与结构化解读。
 
-本站点采用客户端 3D CSS 书架与动态数据渲染（前端由 JavaScript 加载 `/data/books.json`）。直接抓取 `/prototype/` 的静态 HTML 无法读取书目正文，请优先读取下方的结构化接口或全量纯文本文件。
+本站点采用客户端 3D CSS 书架与动态数据渲染（前端由 JavaScript 加载 `https://jimmybynex.github.io/bookshelf/data/books.json`）。直接抓取前端静态 HTML 无法读取书目正文，请优先读取下方的结构化接口或全量纯文本文件。
 
 ## Catalog
 
-- [catalog.json](/catalog.json): 全部 52 本书的标准 JSON 清单——包含规范书名、英文原名、作者译者、ISBN-13、主题分类、Jason 推荐语、核心摘要、3 条关键看点、封面/书脊/油画素材路径与双色主题。推荐程序化查询从这里开始。
-- [llms-full.txt](/llms-full.txt): 本指南与全部 52 本书的完整纯文本 Markdown（零 HTML 标签噪声），适合一次性载入大模型上下文。
-- [原始口播整理源稿](/jason_booklist/书单推荐.md): 原视频 50 条手机屏幕原名、口播原意与勘误对照表。
+- [catalog.json](https://jimmybynex.github.io/bookshelf/catalog.json): 全部 52 本书的标准 JSON 清单——包含规范书名、英文原名、作者译者、ISBN-13、主题分类、Jason 推荐语、核心摘要、3 条关键看点、封面/书脊/油画素材路径与双色主题。推荐程序化查询从这里开始。
+- [llms-full.txt](https://jimmybynex.github.io/bookshelf/llms-full.txt): 本指南与全部 52 本书的完整纯文本 Markdown（零 HTML 标签噪声），适合一次性载入大模型上下文。
+- [原始口播整理源稿](https://jimmybynex.github.io/bookshelf/jason_booklist/书单推荐.md): 原视频 50 条手机屏幕原名、口播原意与勘误对照表。
 
 ## URL Shapes
 
-- `/prototype/` — 交互式 3D 书架首页（支持桌面端 1440px 与移动端 390px）。
-- `/prototype/?book=<id>` — 直接定位到第 `<id>` 本书（`1` 到 `52`）。
+- `https://jimmybynex.github.io/bookshelf/` — 交互式 3D 书架首页（支持桌面端 1440px 与移动端 390px）。
+- `https://jimmybynex.github.io/bookshelf/prototype/?book=<id>` — 直接定位到第 `<id>` 本书（`1` 到 `52`）。
 
 ## Categories（按主题分类速查）
 
@@ -42,7 +42,7 @@
 - **原名**：*The Black Swan: The Impact of the Highly Improbable*
 - **作者**：纳西姆·尼古拉斯·塔勒布 著 · 万丹 / 刘宁 译
 - **ISBN-13**：`978-7-5086-3030-4`
-- **直达链接**：`/prototype/?book=1`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=1`
 
 **Jason 推荐**：讲烂了、讲了 100 次了，塔勒布「黑天鹅三部曲」之一（与《随机漫步的傻瓜》《反脆弱》同系列），基本上都很值得看。
 
@@ -62,7 +62,7 @@
 - **原名**：*Fooled by Randomness: The Hidden Role of Chance in Life and in the Markets*
 - **作者**：纳西姆·尼古拉斯·塔勒布 著 · 盛逢时 译
 - **ISBN-13**：`978-7-5086-3467-8`
-- **直达链接**：`/prototype/?book=2`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=2`
 
 **Jason 推荐**：塔勒布「黑天鹅三部曲」开篇之作，Jason 强烈推荐的塔勒布必读系列之一。
 
@@ -82,7 +82,7 @@
 - **原名**：*Antifragile: Things That Gain from Disorder*
 - **作者**：纳西姆·尼古拉斯·塔勒布 著 · 雨珂 译
 - **ISBN-13**：`978-7-5086-4161-4`
-- **直达链接**：`/prototype/?book=3`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=3`
 
 **Jason 推荐**：塔勒布「黑天鹅三部曲」核心收束作，从识破不确定性走向真正从混乱与波动中获益。
 
@@ -102,7 +102,7 @@
 - **原名**：*Skin in the Game: Hidden Asymmetries in Daily Life*
 - **作者**：纳西姆·尼古拉斯·塔勒布 著 · 周洛华 译
 - **ISBN-13**：`978-7-5086-9847-2`
-- **直达链接**：`/prototype/?book=4`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=4`
 
 **Jason 推荐**：这是塔勒布写的哲学性最好的一本，从根本上讲清楚了人为什么要合作、什么是代理人危机、为什么存在非对称性，还提到《汉谟拉比法典》等内容。
 
@@ -122,7 +122,7 @@
 - **原名**：*Against the Grain: A Deep History of the Earliest States*
 - **作者**：詹姆斯·C·斯科特 著 · 翁海贞 译
 - **ISBN-13**：`978-7-5228-0214-5`
-- **直达链接**：`/prototype/?book=5`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=5`
 
 **Jason 推荐**：之前讲过，关于人是如何被农业束缚、如何被谷物束缚、如何被可计算和可看见的东西束缚的。
 
@@ -142,7 +142,7 @@
 - **原名**：*Weapons of the Weak: Everyday Forms of Peasant Resistance*
 - **作者**：詹姆斯·C·斯科特 著 · 郑广怀 等译
 - **ISBN-13**：`978-7-5447-2055-7`
-- **直达链接**：`/prototype/?book=6`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=6`
 
 **Jason 推荐**：教大家如何摸鱼、如何磨洋工来换取自己的自由。
 
@@ -162,7 +162,7 @@
 - **原名**：*Why Greatness Cannot Be Planned: The Myth of the Objective*
 - **作者**：肯尼斯·O·斯坦利 / 乔尔·雷曼 著
 - **ISBN-13**：`978-7-111-72364-6`
-- **直达链接**：`/prototype/?book=7`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=7`
 
 **Jason 推荐**：可以理解为对复杂科学启蒙的一本书，讲明白了为什么线性规划、分治法和第一性原理不可能带来涌现和复杂的结构。
 
@@ -182,7 +182,7 @@
 - **原名**：*Sternstunden der Menschheit*
 - **作者**：斯蒂芬·茨威格 著
 - **ISBN-13**：`978-7-5442-9388-4`
-- **直达链接**：`/prototype/?book=8`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=8`
 
 **Jason 推荐**：一本情节文学的书，讲述了二十多个（原著14篇）人类历史巨大转变瞬间的选择故事，特别有意思，特别适合人在低潮的时候看。
 
@@ -202,7 +202,7 @@
 - **原名**：*The Meaning Revolution: The Power of Transcendent Leadership*
 - **作者**：弗雷德·考夫曼 著
 - **ISBN-13**：`978-7-5217-1208-7`
-- **直达链接**：`/prototype/?book=9`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=9`
 
 **Jason 推荐**：讲清楚叙事型的企业，以及如何讲好一个故事来让大家有参与感。
 
@@ -222,7 +222,7 @@
 - **原名**：*The Human Network: How Your Social Position Determines Your Power, Beliefs, and Behaviors*
 - **作者**：马修·O·杰克逊 著
 - **ISBN-13**：`978-7-5217-0829-5`
-- **直达链接**：`/prototype/?book=10`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=10`
 
 **Jason 推荐**：对网络科学、人脉关系、六度分隔理论以及人类记忆/社交网络图谱的基本入门。
 
@@ -242,7 +242,7 @@
 - **原名**：*Monoculture: How One Story Is Changing Everything*
 - **作者**：F·S·迈克尔斯 著
 - **ISBN-13**：`978-7-5086-4552-0`
-- **直达链接**：`/prototype/?book=11`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=11`
 
 **Jason 推荐**：讲单指标优化带来的问题——当对单一指标（如 KPI、GDP）过度优化时，会导致「古德哈特定律」（Goodhart's Law），这本书主要就讲这个。
 
@@ -262,7 +262,7 @@
 - **原名**：*The Road to Serfdom*
 - **作者**：弗里德里希·哈耶克 著
 - **ISBN-13**：`978-7-5004-2128-3`
-- **直达链接**：`/prototype/?book=12`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=12`
 
 **Jason 推荐**：哈耶克的成名作，讲计划规划与大政府是如何导致所谓「善意铺就通往地狱之路」的。
 
@@ -282,7 +282,7 @@
 - **原名**：*Human Action: A Treatise on Economics*
 - **作者**：路德维希·冯·米塞斯 著
 - **ISBN-13**：`978-7-5426-4165-6`
-- **直达链接**：`/prototype/?book=13`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=13`
 
 **Jason 推荐**：米塞斯（奥地利学派经济学鼻祖之一）所著，讲如何从个体行为博弈的分析视角去看自发秩序、自由经济与保守主义为何比建构秩序更高效。
 
@@ -302,7 +302,7 @@
 - **原名**：*Denationalisation of Money*
 - **作者**：弗里德里希·哈耶克 著
 - **ISBN-13**：`978-7-5004-6440-2`
-- **直达链接**：`/prototype/?book=14`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=14`
 
 **Jason 推荐**：哈耶克的著作，探讨如果我们把货币和信用挂钩、视为一种个人主权发行（例如「今天我借你钱其实也算发行货币」）会是什么样子。
 
@@ -322,7 +322,7 @@
 - **原名**：*Complexity: A Guided Tour*
 - **作者**：梅拉妮·米歇尔 著
 - **ISBN-13**：`978-7-5428-7022-3`
-- **直达链接**：`/prototype/?book=15`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=15`
 
 **Jason 推荐**：与下一本《混沌》一并介绍：都是讲复杂科学的书。
 
@@ -342,7 +342,7 @@
 - **原名**：*Chaos: Making a New Science*
 - **作者**：詹姆斯·格雷克 著
 - **ISBN-13**：`978-7-5357-3328-3`
-- **直达链接**：`/prototype/?book=16`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=16`
 
 **Jason 推荐**：与上一本《复杂》一并介绍：都是讲复杂科学的书。
 
@@ -362,7 +362,7 @@
 - **原名**：*The True Believer: Thoughts on the Nature of Mass Movements*
 - **作者**：埃里克·霍弗 著 · 梁永安 译
 - **ISBN-13**：`978-7-5633-7534-9`
-- **直达链接**：`/prototype/?book=17`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=17`
 
 **Jason 推荐**：讲群众运动的，也可以理解为讲爆火营销、病毒营销背后机制的那类东西。
 
@@ -382,7 +382,7 @@
 - **原名**：*What Is Man: The Logic of Evolution*
 - **作者**：王一江 著
 - **ISBN-13**：`978-7-5086-9122-0`
-- **直达链接**：`/prototype/?book=18`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=18`
 
 **Jason 推荐**：与《公正》《秩序》一起归类：剩下后面这些基本上都是讲社会结构的。
 
@@ -402,7 +402,7 @@
 - **原名**：*Justice: What's the Right Thing to Do?*
 - **作者**：迈克尔·桑德尔 著 · 朱慧玲 译
 - **ISBN-13**：`978-7-5086-2593-5`
-- **直达链接**：`/prototype/?book=19`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=19`
 
 **Jason 推荐**：与《人为何物》《秩序》一起概括为：基本上都是讲社会结构的。
 
@@ -422,7 +422,7 @@
 - **原名**：*The Origins of Political Order*
 - **作者**：弗朗西斯·福山 著
 - **ISBN-13**：`978-7-5495-2104-3`
-- **直达链接**：`/prototype/?book=20`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=20`
 
 **Jason 推荐**：与《人为何物》《公正》一起概括为：基本上都是讲社会结构的。
 
@@ -442,7 +442,7 @@
 - **原名**：*The PayPal Wars*
 - **作者**：埃里克·M·杰克逊 著
 - **ISBN-13**：`978-7-5086-4919-1`
-- **直达链接**：`/prototype/?book=21`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=21`
 
 **Jason 推荐**：非常经典的一本书，讲当年的 PayPal 以及这些支付渠道是如何把如今的大家引导进消费陷阱里的。
 
@@ -462,7 +462,7 @@
 - **原名**：*Innovation and Its Enemies: Why People Resist New Technologies*
 - **作者**：卡莱斯图斯·朱马 著
 - **ISBN-13**：`978-7-5086-9881-6`
-- **直达链接**：`/prototype/?book=22`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=22`
 
 **Jason 推荐**：归入「创新系列」：都可以理解为反主流、反思当下创业叙事的一些东西。
 
@@ -482,7 +482,7 @@
 - **原名**：*The Innovator's Dilemma (繁中译本)*
 - **作者**：克莱顿·克里斯坦森 著
 - **ISBN-13**：`978-986-479-083-8`
-- **直达链接**：`/prototype/?book=23`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=23`
 
 **Jason 推荐**：归入「创新系列」一并介绍：反主流关于创业叙事的内容（注：与 #22 为同原著繁体/简体版）。
 
@@ -502,7 +502,7 @@
 - **原名**：*The Innovator's Dilemma*
 - **作者**：克莱顿·克里斯坦森 著 · 胡建桥 译
 - **ISBN-13**：`978-7-5086-4119-5`
-- **直达链接**：`/prototype/?book=24`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=24`
 
 **Jason 推荐**：归入「创新系列」一并介绍：反主流关于创业叙事的内容（与 #21 为同一英文原著陆版译名）。
 
@@ -522,7 +522,7 @@
 - **原名**：*The Innovation Illusion*
 - **作者**：弗雷德里克·埃里克森 / 比约恩·韦格尔 著
 - **ISBN-13**：`978-7-5086-8215-0`
-- **直达链接**：`/prototype/?book=25`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=25`
 
 **Jason 推荐**：归入「创新系列」一并介绍：反主流关于创业叙事的内容。
 
@@ -542,7 +542,7 @@
 - **原名**：*The Myths of Innovation*
 - **作者**：斯科特·别尔昆 著
 - **ISBN-13**：`978-7-121-15195-8`
-- **直达链接**：`/prototype/?book=26`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=26`
 
 **Jason 推荐**：归入「创新系列」一并介绍：反主流关于创业叙事的内容。
 
@@ -562,7 +562,7 @@
 - **原名**：*Just Hierarchy: Why Social Hierarchies Matter in China and the Rest of the World*
 - **作者**：贝淡宁 / 汪沛 著
 - **ISBN-13**：`978-7-5217-2910-8`
-- **直达链接**：`/prototype/?book=27`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=27`
 
 **Jason 推荐**：收录于杰森原书单中（视频口播略过未展开），聚焦现代社会中平等、正义与合理等级秩序的哲学探讨。
 
@@ -582,7 +582,7 @@
 - **原名**：*Evolution of Spontaneous Order*
 - **作者**：刘业进 著（书单推荐学者：刘业进教授）
 - **ISBN-13**：`978-7-5086-7512-1`
-- **直达链接**：`/prototype/?book=28`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=28`
 
 **Jason 推荐**：刘业进教授的书都很推荐看，是国内非常厉害的一位讲奥地利学派经济学的老师。
 
@@ -602,7 +602,7 @@
 - **原名**：*Stakeholder Capitalism*
 - **作者**：克劳斯·施瓦布 等著
 - **ISBN-13**：`978-7-5217-2697-8`
-- **直达链接**：`/prototype/?book=29`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=29`
 
 **Jason 推荐**：大概意思是讲如何「把朋友搞得多多的、把敌人搞得少少的」，可以理解为一个西方哲学版的策略思路。
 
@@ -622,7 +622,7 @@
 - **原名**：*La Société de consommation*
 - **作者**：让·鲍德里亚 著 · 刘成富 / 全志钢 译
 - **ISBN-13**：`978-7-305-03478-7`
-- **直达链接**：`/prototype/?book=30`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=30`
 
 **Jason 推荐**：作者承接前一条带过：《消费社会》也是类似的（剖析现代商业与社会结构）。
 
@@ -642,7 +642,7 @@
 - **原名**：*Ein Hund namens Money*
 - **作者**：博多·舍费尔 著 · 王景男 译
 - **ISBN-13**：`978-7-5442-9234-4`
-- **直达链接**：`/prototype/?book=31`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=31`
 
 **Jason 推荐**：与《小岛经济学》《牛奶可乐经济学》并称「傻子都能看的经济学启蒙三部曲」：小孩子、老人都看得懂，小学生到 70 岁都可以看。
 
@@ -662,7 +662,7 @@
 - **原名**：*How an Economy Grows and Why It Crashes*
 - **作者**：彼得·希夫 / 安德鲁·希夫 著
 - **ISBN-13**：`978-7-5086-2779-3`
-- **直达链接**：`/prototype/?book=32`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=32`
 
 **Jason 推荐**：归入「经济学启蒙三部曲」：适合各年龄层（小学生到 70 岁）的通俗经济学入门书。
 
@@ -682,7 +682,7 @@
 - **原名**：*The Economic Naturalist*
 - **作者**：罗伯特·弗兰克 著
 - **ISBN-13**：`978-7-300-08819-8`
-- **直达链接**：`/prototype/?book=33`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=33`
 
 **Jason 推荐**：归入「经济学启蒙三部曲」：适合各年龄层（小学生到 70 岁）的通俗经济学入门书。
 
@@ -702,7 +702,7 @@
 - **原名**：*A New Introduction to Logic*
 - **作者**：殷海光 著
 - **ISBN-13**：`978-7-5327-6866-0`
-- **直达链接**：`/prototype/?book=34`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=34`
 
 **Jason 推荐**：逻辑入门书，如果觉得自己没什么逻辑，可以看《逻辑新引》。
 
@@ -722,7 +722,7 @@
 - **原名**：*Breaking Through Cognitive Boundaries*
 - **作者**：顾及 著
 - **ISBN-13**：`978-7-5217-1892-8`
-- **直达链接**：`/prototype/?book=35`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=35`
 
 **Jason 推荐**：作者口播坦承：「忘了是讲什么的了，反正也在我的书单里」。
 
@@ -742,7 +742,7 @@
 - **原名**：*Phishing for Phools: The Economics of Manipulation and Deception*
 - **作者**：乔治·阿克洛夫 / 罗伯特·席勒 著
 - **ISBN-13**：`978-7-5086-5679-3`
-- **直达链接**：`/prototype/?book=36`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=36`
 
 **Jason 推荐**：讲的就是如何设计这些专门吸引「傻子」的（商业与消费）诱惑机制。
 
@@ -762,7 +762,7 @@
 - **原名**：*The Inevitable: Understanding the 12 Technological Forces That Will Shape Our Future*
 - **作者**：凯文·凯利 著 · 周峰 等译
 - **ISBN-13**：`978-7-121-27792-4`
-- **直达链接**：`/prototype/?book=37`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=37`
 
 **Jason 推荐**：与《失控》《科技想要什么》并称：凯文·凯利的三本最经典的、对科技未来进行预测的书。
 
@@ -782,7 +782,7 @@
 - **原名**：*Out of Control: The New Biology of Machines, Social Systems, and the Economic World*
 - **作者**：凯文·凯利 著 · 东西文库 译
 - **ISBN-13**：`978-7-5133-0071-1`
-- **直达链接**：`/prototype/?book=38`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=38`
 
 **Jason 推荐**：凯文·凯利三本最经典的预测科技未来的书之一。
 
@@ -802,7 +802,7 @@
 - **原名**：*What Technology Wants*
 - **作者**：凯文·凯利 著 · 熊祥 译
 - **ISBN-13**：`978-7-5086-3037-3`
-- **直达链接**：`/prototype/?book=39`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=39`
 
 **Jason 推荐**：凯文·凯利三本最经典的预测科技未来的书之一。
 
@@ -822,7 +822,7 @@
 - **原名**：*Homo Deus: A Brief History of Tomorrow*
 - **作者**：尤瓦尔·赫拉利 著 · 林俊宏 译
 - **ISBN-13**：`978-7-5086-7206-9`
-- **直达链接**：`/prototype/?book=40`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=40`
 
 **Jason 推荐**：作者口播提及并收录书单（实际作者为《人类简史》作者尤瓦尔·赫拉利）。
 
@@ -842,7 +842,7 @@
 - **原名**：*Amusing Ourselves to Death*
 - **作者**：尼尔·波兹曼 著 · 章艳 译
 - **ISBN-13**：`978-7-5086-4971-9`
-- **直达链接**：`/prototype/?book=41`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=41`
 
 **Jason 推荐**：与《童年的消逝》一并介绍：讲媒介对人的腐蚀，是对媒介建立基本理解最重要的两本书。
 
@@ -862,7 +862,7 @@
 - **原名**：*The Disappearance of Childhood*
 - **作者**：尼尔·波兹曼 著 · 吴燕莛 译
 - **ISBN-13**：`978-7-5086-5152-1`
-- **直达链接**：`/prototype/?book=42`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=42`
 
 **Jason 推荐**：与《娱乐至死》一并介绍：讲媒介对人的腐蚀，是对媒介建立基本理解最重要的两本书。
 
@@ -882,7 +882,7 @@
 - **原名**：*Thinking, Fast and Slow*
 - **作者**：丹尼尔·卡尼曼 著 · 胡晓娇 等译
 - **ISBN-13**：`978-7-5086-3355-8`
-- **直达链接**：`/prototype/?book=43`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=43`
 
 **Jason 推荐**：非常经典的告诉你如何思考的书，讲快系统与慢系统（快系统就是通过直觉、本能和感性去思考）。
 
@@ -902,7 +902,7 @@
 - **原名**：*The Sovereign Individual*
 - **作者**：詹姆斯·戴尔·戴维森 / 威廉·里斯-莫格 著
 - **ISBN-13**：`978-0-684-83272-2`
-- **直达链接**：`/prototype/?book=44`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=44`
 
 **Jason 推荐**：作者在视频中说明「之前介绍过了」，是一本极具前瞻性的个人主权与信息时代预言名作。
 
@@ -922,7 +922,7 @@
 - **原名**：*Two Cheers for Anarchism*
 - **作者**：詹姆斯·C·斯科特 著 · 袁子奇 译
 - **ISBN-13**：`978-7-5598-1818-8`
-- **直达链接**：`/prototype/?book=45`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=45`
 
 **Jason 推荐**：作者认为对小孩子启蒙特别有用的一本书，讲清楚了如何保留小孩子的自发性。
 
@@ -942,7 +942,7 @@
 - **原名**：*Topologie der Gewalt*
 - **作者**：韩炳哲 著 · 安尼 译
 - **ISBN-13**：`978-7-5217-0158-6`
-- **直达链接**：`/prototype/?book=46`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=46`
 
 **Jason 推荐**：挺有用的一本书，用「暴力」的视角去理解这个社会里面很多商业模式。
 
@@ -962,7 +962,7 @@
 - **原名**：*Twilight of the Elites: America After Meritocracy*
 - **作者**：克里斯托弗·海耶斯 著
 - **ISBN-13**：`978-7-5086-6991-5`
-- **直达链接**：`/prototype/?book=47`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=47`
 
 **Jason 推荐**：大概意思就是说明白了其实精英主义已经死掉了，大家已经不再相信精英主义的叙事了。
 
@@ -982,7 +982,7 @@
 - **原名**：*The Age of Utopia*
 - **作者**：让-克劳德·卡里耶尔 等著
 - **ISBN-13**：`978-7-5086-8812-1`
-- **直达链接**：`/prototype/?book=48`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=48`
 
 **Jason 推荐**：讲社会需要一个「乌托邦的幻想」这个概念。
 
@@ -1002,7 +1002,7 @@
 - **原名**：*How to Lie with Statistics / Bad Data*
 - **作者**：达莱尔·哈夫 / 彼得·施莱弗斯 著
 - **ISBN-13**：`978-7-5086-7910-5`
-- **直达链接**：`/prototype/?book=49`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=49`
 
 **Jason 推荐**：讲有很多人喜欢用数据来骗人，但实际上他们的数据立不住脚；书里教会你如何用数据骗人，以及如何识别别人在用数据骗你。
 
@@ -1022,7 +1022,7 @@
 - **原名**：*Wired to Care: How Companies Prosper When They Create Widespread Empathy*
 - **作者**：戴夫·帕特奈克 / 彼得·莫滕森 著
 - **ISBN-13**：`978-7-5086-1780-0`
-- **直达链接**：`/prototype/?book=50`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=50`
 
 **Jason 推荐**：大概就是作者常说的「后天论」：大多数能力/东西都是可以后天习得的，并不是先天获取的。
 
@@ -1042,7 +1042,7 @@
 - **原名**：*Cognitive Awakening*
 - **作者**：周岭 著
 - **ISBN-13**：`978-7-115-54342-4`
-- **直达链接**：`/prototype/?book=51`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=51`
 
 **Jason 推荐**：很典型的讲思考的书，可以理解为「思考如何思考」（元认知）的书。
 
@@ -1062,7 +1062,7 @@
 - **原名**：*Eurotrash: Why America Must Reject the Failed Ideas of a Dying Continent*
 - **作者**：戴维·哈萨尼 著
 - **ISBN-13**：`978-986-213-224-1`
-- **直达链接**：`/prototype/?book=52`
+- **直达链接**：`https://jimmybynex.github.io/bookshelf/prototype/?book=52`
 
 **Jason 推荐**：讲欧洲这种福利主义如何导致了社会的腐化。
 
