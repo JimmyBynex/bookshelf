@@ -7,3 +7,4 @@
 2. **先读进度与素材**：接续对话前，先参考本目录的 `README.md`（当前关卡进度）和 `jason_booklist/书单推荐.md`（50 本书单素材）。
 3. **用大白话讲设计**：引入任何设计/Figma 术语时，配合生活类比或当前读书网站的具体例子说明。
 4. **善用 Figma MCP**：用户已配置好 `figma` MCP（`get_figma_data`、`download_figma_images`），当用户发来 Figma 链接时，直接读取画板结构并给出具体的设计点评与下一步建议。
+5. **改完必跑防回归体检**：任何对 `prototype/index.html` 或书单资源的改动后，必须先运行 `bash scripts/verify.sh`（自动校验双端零报错、书背贴图、翻书零 3D 碰撞、详情页标题居中油画正上方、进退场状态完整性及 LLM 接口 UTF-8）确认全绿再向用户汇报。
