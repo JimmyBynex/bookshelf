@@ -1028,6 +1028,111 @@
       BOOK_D - BOARD_T * 2
     );
 
+    /* 程序化哑光棉纸/布面粗糙度贴图（彻底消除塑料反光，呈现微弱织物与纸纤维颗粒） */
+    function createPaperRoughnessTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      const img = ctx.createImageData(256, 256);
+      const d = img.data;
+      let seed = 7331;
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const fine = ((seed >>> 24) % 18) - 9;
+          // 极细微十字布纹/纸纤维走向
+          const weave = (((x & 1) === 0 ? 4 : -4) + ((y & 1) === 0 ? 3 : -3));
+          const v = Math.max(212, Math.min(254, 238 + fine + weave));
+          const idx = (y * 256 + x) * 4;
+          d[idx] = d[idx + 1] = d[idx + 2] = v;
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 4);
+      return tex;
+    }
+
+    /* 封面环境光遮蔽贴图（AO）：烘焙书脊压痕沟槽暗部与四周微压边，消除平面贴纸感与塑料感 */
+    function createCoverAOTexture(isBack = false) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 256, 256);
+
+      // 靠近书脊一侧柔和弧面过渡 + 装订压痕槽接触阴影（Hinge Groove AO）
+      const gx = isBack ? 245 : 11;
+      const edgeGrad = isBack
+        ? ctx.createLinearGradient(256, 0, 224, 0)
+        : ctx.createLinearGradient(0, 0, 32, 0);
+      edgeGrad.addColorStop(0, "rgba(0,0,0,0.22)");
+      edgeGrad.addColorStop(0.28, "rgba(0,0,0,0.05)");
+      edgeGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = edgeGrad;
+      ctx.fillRect(isBack ? 224 : 0, 0, 32, 256);
+
+      const groove = ctx.createLinearGradient(gx - 5, 0, gx + 6, 0);
+      groove.addColorStop(0, "rgba(0,0,0,0)");
+      groove.addColorStop(0.38, "rgba(0,0,0,0.26)");
+      groove.addColorStop(0.62, "rgba(0,0,0,0.08)");
+      groove.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = groove;
+      ctx.fillRect(gx - 5, 0, 11, 256);
+
+      // 其余三边极克制的纸板折边微暗（柔化生硬直角）
+      const topG = ctx.createLinearGradient(0, 0, 0, 10);
+      topG.addColorStop(0, "rgba(0,0,0,0.09)"); topG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topG; ctx.fillRect(0, 0, 256, 10);
+
+      const botG = ctx.createLinearGradient(0, 256, 0, 244);
+      botG.addColorStop(0, "rgba(0,0,0,0.12)"); botG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = botG; ctx.fillRect(0, 244, 256, 12);
+
+      const farG = isBack
+        ? ctx.createLinearGradient(0, 0, 10, 0)
+        : ctx.createLinearGradient(256, 0, 246, 0);
+      farG.addColorStop(0, "rgba(0,0,0,0.09)"); farG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = farG; ctx.fillRect(isBack ? 0 : 246, 0, 10, 256);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.channel = 0;
+      return tex;
+    }
+
+    /* 书脊圆柱微弧 AO 贴图：让书脊左右边缘自然收暗、中脊柔亮，呈现真精装圆脊手感 */
+    function createSpineAOTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 128, 0);
+      g.addColorStop(0, "#cccccc");
+      g.addColorStop(0.14, "#f4f4f4");
+      g.addColorStop(0.5, "#ffffff");
+      g.addColorStop(0.86, "#f2f2f2");
+      g.addColorStop(1, "#c8c8c8");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 256);
+
+      // 书脊上下封口微压暗
+      const topG = ctx.createLinearGradient(0, 0, 0, 12);
+      topG.addColorStop(0, "rgba(0,0,0,0.16)"); topG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topG; ctx.fillRect(0, 0, 128, 12);
+      const botG = ctx.createLinearGradient(0, 256, 0, 244);
+      botG.addColorStop(0, "rgba(0,0,0,0.18)"); botG.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = botG; ctx.fillRect(0, 244, 128, 12);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.channel = 0;
+      return tex;
+    }
+
     /* 程序化精装封面压痕槽（Hinge Groove）+ 细微哑光纸纹法线凹凸贴图 */
     function createCoverBumpTexture(isBack = false) {
       const c = document.createElement("canvas");
@@ -1037,23 +1142,26 @@
       ctx.fillStyle = "#808080";
       ctx.fillRect(0, 0, 256, 256);
 
-      // 细微哑光纸张纤维颗粒
+      // 细微哑光纸张纤维颗粒 + 轻织物纹
       const img = ctx.getImageData(0, 0, 256, 256);
       const d = img.data;
       let seed = isBack ? 9187 : 4219;
-      for (let i = 0; i < d.length; i += 4) {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        const v = 128 + ((seed >>> 24) % 11) - 5;
-        d[i] = d[i + 1] = d[i + 2] = v;
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const v = 128 + ((seed >>> 24) % 13) - 6 + ((x & 1) ? 2 : -2);
+          const idx = (y * 256 + x) * 4;
+          d[idx] = d[idx + 1] = d[idx + 2] = v;
+        }
       }
       ctx.putImageData(img, 0, 0);
 
-      // 靠近书脊 3.8% 处的精装硬壳装订压痕槽（Hinge Groove）
-      const gx = isBack ? 245 : 10;
+      // 靠近书脊 4% 处的精装硬壳装订压痕槽（Hinge Groove）
+      const gx = isBack ? 245 : 11;
       const groove = ctx.createLinearGradient(gx - 5, 0, gx + 5, 0);
       groove.addColorStop(0, "rgba(128,128,128,0)");
-      groove.addColorStop(0.32, "rgba(64,64,64,0.85)");
-      groove.addColorStop(0.55, "rgba(210,210,210,0.75)");
+      groove.addColorStop(0.32, "rgba(52,52,52,0.92)");
+      groove.addColorStop(0.58, "rgba(218,218,218,0.82)");
       groove.addColorStop(1, "rgba(128,128,128,0)");
       ctx.fillStyle = groove;
       ctx.fillRect(gx - 5, 0, 10, 256);
@@ -1064,30 +1172,38 @@
       return tex;
     }
 
-    const frontBumpTex = createCoverBumpTexture(false);
-    const backBumpTex  = createCoverBumpTexture(true);
-    const boardInnerMat = new THREE.MeshStandardMaterial({ color: 0xe9e5dd, roughness: 0.88, metalness: 0, envMapIntensity: 0.2 });
+    const paperRoughTex = createPaperRoughnessTexture();
+    const frontAOTex    = createCoverAOTexture(false);
+    const backAOTex     = createCoverAOTexture(true);
+    const spineAOTex    = createSpineAOTexture();
+    const frontBumpTex  = createCoverBumpTexture(false);
+    const backBumpTex   = createCoverBumpTexture(true);
+    const boardInnerMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe6e1d7, roughness: 0.96, metalness: 0,
+      specularIntensity: 0.06, envMapIntensity: 0.06
+    });
 
     function createPagesTexture(horizontal) {
       const c = document.createElement("canvas");
       c.width = horizontal ? 64 : 128;
       c.height = horizontal ? 128 : 64;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#f4f1ea";
+      ctx.fillStyle = "#f2ede3";
       ctx.fillRect(0, 0, c.width, c.height);
-      const count = 24;
+      const count = 34;
       for (let i = 0; i < count; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "#ebe7df" : "#f7f5ef";
+        ctx.fillStyle = i % 2 === 0 ? "#e6e0d4" : "#f6f2ea";
         if (horizontal) ctx.fillRect(0, (i / count) * c.height, c.width, c.height / count);
         else ctx.fillRect((i / count) * c.width, 0, c.width / count, c.height);
       }
+      // 前后硬壳飘口投在纸页边缘的真实内凹接触阴影（厚重纸页感！）
       const grad = horizontal
         ? ctx.createLinearGradient(0, 0, c.width, 0)
         : ctx.createLinearGradient(0, 0, 0, c.height);
-      grad.addColorStop(0, "rgba(0,0,0,0.12)");
-      grad.addColorStop(0.25, "rgba(0,0,0,0.02)");
-      grad.addColorStop(0.85, "rgba(0,0,0,0.02)");
-      grad.addColorStop(1, "rgba(0,0,0,0.10)");
+      grad.addColorStop(0, "rgba(25,18,12,0.34)");
+      grad.addColorStop(0.18, "rgba(25,18,12,0.06)");
+      grad.addColorStop(0.82, "rgba(25,18,12,0.06)");
+      grad.addColorStop(1, "rgba(25,18,12,0.30)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, c.width, c.height);
       const tex = new THREE.CanvasTexture(c);
@@ -1121,8 +1237,8 @@
       return tex;
     }
 
-    const pagesSideMat = new THREE.MeshStandardMaterial({ map: createPagesTexture(false), roughness: 0.9, metalness: 0, envMapIntensity: 0.18 });
-    const pagesCapMat  = new THREE.MeshStandardMaterial({ map: createPagesTexture(true),  roughness: 0.9, metalness: 0, envMapIntensity: 0.18 });
+    const pagesSideMat = new THREE.MeshPhysicalMaterial({ map: createPagesTexture(false), roughness: 0.97, metalness: 0, specularIntensity: 0.04, envMapIntensity: 0.05 });
+    const pagesCapMat  = new THREE.MeshPhysicalMaterial({ map: createPagesTexture(true),  roughness: 0.97, metalness: 0, specularIntensity: 0.04, envMapIntensity: 0.05 });
     const shadowGeo = new THREE.PlaneGeometry(1, 1);
     shadowGeo.translate(0, -0.5, 0);
     shadowGeo.applyMatrix4(new THREE.Matrix4().makeShear(0, 0, -0.42, 0, 0, 0));
@@ -1378,34 +1494,73 @@
         titleRibbon.appendChild(item);
         ribbonEls[idx] = item;
 
-        // 2. Three.js 真实精装书装配组（前后硬壳飘口 + 独立书脊板 + 内凹纸页书芯 + 装订压痕高光）
+        // 2. Three.js 哑光特种纸/精装布面 PBR 装配组（极低 specularIntensity 彻底去塑料反光 + 棉纸 sheen + 压痕/圆脊 AO）
         const spineColor = book.theme?.spineBg || "#d8d4cc";
-        const frontMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff, roughness: 0.78, metalness: 0.0,
-          bumpMap: frontBumpTex, bumpScale: 0.022, envMapIntensity: 0.18
+        const frontMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          roughness: 0.94,
+          roughnessMap: paperRoughTex,
+          metalness: 0.0,
+          specularIntensity: 0.08,
+          sheen: 0.14,
+          sheenRoughness: 0.90,
+          sheenColor: new THREE.Color(0xf6f1e6),
+          aoMap: frontAOTex,
+          aoMapIntensity: 0.92,
+          bumpMap: frontBumpTex,
+          bumpScale: 0.014,
+          envMapIntensity: 0.08
         });
-        const spineMat = new THREE.MeshStandardMaterial({
-          color: new THREE.Color(spineColor), roughness: 0.80, metalness: 0.0,
-          envMapIntensity: 0.16
+        const spineMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(spineColor),
+          roughness: 0.95,
+          roughnessMap: paperRoughTex,
+          metalness: 0.0,
+          specularIntensity: 0.07,
+          sheen: 0.16,
+          sheenRoughness: 0.92,
+          sheenColor: new THREE.Color(0xf4efe4),
+          aoMap: spineAOTex,
+          aoMapIntensity: 0.95,
+          envMapIntensity: 0.07
         });
-        const backMat  = new THREE.MeshStandardMaterial({
-          color: 0xf7f4ee, roughness: 0.80, metalness: 0.0,
-          bumpMap: backBumpTex, bumpScale: 0.022, envMapIntensity: 0.16
+        const backMat  = new THREE.MeshPhysicalMaterial({
+          color: 0xf7f4ee,
+          roughness: 0.95,
+          roughnessMap: paperRoughTex,
+          metalness: 0.0,
+          specularIntensity: 0.07,
+          sheen: 0.12,
+          sheenRoughness: 0.90,
+          sheenColor: new THREE.Color(0xf6f1e6),
+          aoMap: backAOTex,
+          aoMapIntensity: 0.92,
+          bumpMap: backBumpTex,
+          bumpScale: 0.014,
+          envMapIntensity: 0.07
+        });
+
+        const spineEdgeMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(spineColor),
+          roughness: 0.95,
+          metalness: 0.0,
+          specularIntensity: 0.06,
+          envMapIntensity: 0.06
         });
 
         const mesh = new THREE.Group();
         mesh.userData.bookIdx = idx;
         mesh.visible = false;
 
-        const frontBoard = new THREE.Mesh(frontBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, frontMat, boardInnerMat]);
+        const frontBoard = new THREE.Mesh(frontBoardGeo, [boardInnerMat, spineEdgeMat, boardInnerMat, boardInnerMat, frontMat, boardInnerMat]);
         frontBoard.position.set(BOARD_T * 0.5, 0, (BOOK_D - BOARD_T) * 0.5);
         mesh.add(frontBoard);
 
-        const backBoard = new THREE.Mesh(backBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, boardInnerMat, backMat]);
+        const backBoard = new THREE.Mesh(backBoardGeo, [boardInnerMat, spineEdgeMat, boardInnerMat, boardInnerMat, boardInnerMat, backMat]);
         backBoard.position.set(BOARD_T * 0.5, 0, -(BOOK_D - BOARD_T) * 0.5);
         mesh.add(backBoard);
 
-        const spineBoard = new THREE.Mesh(spineBoardGeo, [boardInnerMat, spineMat, boardInnerMat, boardInnerMat, boardInnerMat, boardInnerMat]);
+        const spineBoard = new THREE.Mesh(spineBoardGeo, [boardInnerMat, spineMat, spineEdgeMat, spineEdgeMat, spineEdgeMat, spineEdgeMat]);
         spineBoard.position.x = -(BOOK_W - BOARD_T) * 0.5;
         mesh.add(spineBoard);
 
