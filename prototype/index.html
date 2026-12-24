@@ -338,6 +338,7 @@
       flex-direction: column;
       gap: 30px;
       color: var(--entry-ink, var(--book-ink));
+      contain: layout style;
     }
 
     .detail-book-entry:last-child {
@@ -1620,10 +1621,17 @@
     let isMidBoundary = false;
     let lastPairIdx = 0;
     let physicsRaf = null;
+    let detailScrollRaf = null;
     let physicsLastTime = 0;
     let lastScrollY = 0;
     let lastScrollTime = 0;
     let smoothScrollVel = 0;
+
+    /* 零回流布局几何缓存（只在初始化与窗口宽度变化时测量，拖拽/滚动热路径 0 次 offsetTop/offsetHeight/getComputedStyle！） */
+    let cachedShelfMetrics = null;
+    let cachedRibbonCenters = [];
+    let cachedEntryMetrics = [];
+    let cachedDetailViewH = 500;
 
     function createBookSpring(pose = PRESETS.hero) {
       return {
@@ -1733,11 +1741,11 @@
       }
     }
 
-    function hydrateShelfWindow(centerIdx) {
+    function hydrateShelfWindow(centerIdx, customRadius = null) {
       const mobile = isMobileViewport();
-      const renderRadius = mobile ? 5 : 14;
+      const renderRadius = customRadius !== null ? customRadius : (mobile ? 6 : 14);
       const frontRadius = mobile ? 2 : 5;
-      const unloadRadius = mobile ? 8 : 26;
+      const unloadRadius = Math.max(renderRadius + 3, mobile ? 10 : 26);
       for (let i = 0; i < slotEls.length; i++) {
         const dist = Math.abs(i - centerIdx);
         if (dist <= renderRadius) {
@@ -1868,25 +1876,51 @@
       entryEls.forEach((el, i) => el.classList.toggle("is-entry-stagger", i === idx));
     }
 
-    function getShelfMetrics() {
+    function refreshShelfMetrics() {
       const mobile = isMobileViewport();
       const measuredH = slotEls[0]?.offsetHeight || 0;
-      const rootStyle = getComputedStyle(document.documentElement);
-      const bookH = measuredH || parseFloat(rootStyle.getPropertyValue("--book-h")) ||
-        (mobile ? Math.min(304, Math.max(248, window.innerHeight * 0.39)) : Math.min(window.innerHeight * 0.58, window.innerWidth * 0.33, 468));
+      const bookH = measuredH ||
+        (mobile ? Math.min(368, Math.max(308, window.innerWidth * 0.585 * 1.47)) : Math.min(window.innerHeight * 0.58, window.innerWidth * 0.33, 468));
       const bookW = bookWrapper.offsetWidth || (bookH / 1.47);
       const spineW = bookW * 0.163;
       const gap = mobile ? 2 : 8;
       const activeMargin = mobile ? 2 : 22;
-      return { bookH, bookW, spineW, gap, activeMargin, step: spineW + gap };
+      cachedShelfMetrics = { bookH, bookW, spineW, gap, activeMargin, step: spineW + gap };
+      return cachedShelfMetrics;
     }
 
-    /* 精确计算 .shelf-track 水平偏移，让 activeIdx 书本始终稳落屏幕正中（50vw）；支持拖拽实时偏移量 */
-    function centerShelfOn(idx, instant = false, extraOffsetPx = 0) {
-      if (!slotEls[idx]) return;
+    function getShelfMetrics() {
+      return cachedShelfMetrics || refreshShelfMetrics();
+    }
+
+    function refreshRibbonCenters() {
+      cachedRibbonCenters = ribbonEls.map((el) => {
+        const nameEl = el.querySelector(".ribbon-name") || el;
+        return el.offsetLeft + nameEl.offsetLeft + nameEl.offsetWidth * 0.5;
+      });
+    }
+
+    function refreshDetailEntryMetrics() {
+      cachedDetailViewH = detailRight.clientHeight || window.innerHeight || 500;
+      cachedEntryMetrics = entryEls.map((el) => {
+        const top = el.offsetTop;
+        const height = el.offsetHeight || cachedDetailViewH * 2;
+        const lastSec = el.lastElementChild;
+        const contentEnd = lastSec ? (lastSec.offsetTop + lastSec.offsetHeight) : (height * 0.5);
+        return { top, height, contentEnd };
+      });
+    }
+
+    /* 精确计算 .shelf-track 水平偏移，让 activeIdx 书本始终稳落屏幕正中（50vw） */
+    function getShelfCenterX(idx) {
       const { bookW, step, activeMargin } = getShelfMetrics();
       const targetCenterInTrack = idx * step + activeMargin + bookW * 0.5;
-      const tx = window.innerWidth * 0.5 - targetCenterInTrack + extraOffsetPx;
+      return window.innerWidth * 0.5 - targetCenterInTrack;
+    }
+
+    function centerShelfOn(idx, instant = false, extraOffsetPx = 0) {
+      if (!slotEls[idx]) return;
+      const tx = getShelfCenterX(idx) + extraOffsetPx;
 
       if (instant) shelfTrack.style.transition = "none";
       shelfTrack.style.transform = `translate3d(${tx.toFixed(1)}px, -50%, 0)`;
@@ -1942,7 +1976,7 @@
       syncShelfActiveSlot(activeIdx, opts.silentShelfInstant ? true : instant, !!opts.skipCenter);
       applyThemeForBook(activeIdx);
 
-      // 同步静息态主油画板 + 3D 主角书贴图 + 右侧阅读流锚点
+      // 书架浏览态延迟加载详情油画与封底（避免切书时在后台解码 800KB 大图拖慢手机！）
       stopBookPhysics();
       if (state === "shelf") {
         isMidBoundary = false;
@@ -1950,8 +1984,6 @@
         risingSheet.classList.remove("is-active");
         risingSheet.style.transform = "translate3d(0, 100vh, 0)";
         stagePlateA.style.transform = "translate3d(0, 0px, 0)";
-        setStagePlate("A", activeIdx);
-        setHeroBookTextures("A", activeIdx);
         snapSpringTo(heroSpring, 0, 0, PRESETS.hero.rx, PRESETS.hero.ry, PRESETS.hero.rz, 1);
         bookAnchorPeer.classList.remove("is-visible");
         heroBookLayer.style.clipPath = "";
@@ -1959,14 +1991,7 @@
         titleRibbonY.classList.remove("is-hidden");
       } else {
         clearRisingSheetState(activeIdx, false);
-      }
-      setEntryStaggerTarget(activeIdx);
-
-      if (state === "shelf" && entryEls[activeIdx]) {
-        const startY = entryEls[activeIdx].offsetTop;
-        detailRight.scrollTop = startY;
-        lastScrollY = startY;
-        lastPairIdx = activeIdx;
+        setEntryStaggerTarget(activeIdx);
       }
 
       requestAnimationFrame(() => positionTitleRibbon(state, instant));
@@ -2080,17 +2105,22 @@
       stagePlateB.style.height = `${stageRect.height}px`;
     }
 
-    function positionTitleRibbon(mode, instant = false, extraOffsetPx = 0) {
-      const activeEl = ribbonEls[activeIdx];
-      if (!activeEl) return;
-
+    function getRibbonCenterX(idx) {
+      if (cachedRibbonCenters[idx] !== undefined) return cachedRibbonCenters[idx];
+      const activeEl = ribbonEls[idx];
+      if (!activeEl) return 0;
       const nameEl = activeEl.querySelector(".ribbon-name") || activeEl;
-      const activeCenterInRibbon = activeEl.offsetLeft + nameEl.offsetLeft + nameEl.offsetWidth * 0.5;
+      return activeEl.offsetLeft + nameEl.offsetLeft + nameEl.offsetWidth * 0.5;
+    }
+
+    function positionTitleRibbon(mode, instant = false, extraOffsetPx = 0) {
+      if (!ribbonEls[activeIdx]) return;
+      const activeCenterInRibbon = getRibbonCenterX(activeIdx);
       const baseLeft = window.innerWidth * 0.5;
 
       let targetX = -activeCenterInRibbon + extraOffsetPx;
       if (!isMobileViewport() && (mode === "stage" || mode === "settled")) {
-        const stageRect = stageSlot.getBoundingClientRect();
+        const { stageRect } = getStageBookMetrics();
         const stageCenterX = stageRect.left + stageRect.width * 0.5;
         targetX = (stageCenterX - baseLeft) - activeCenterInRibbon;
       }
@@ -2389,6 +2419,7 @@
 
     function syncDetailScroll() {
       if (state !== "settled" || !entryEls.length) return;
+      if (!cachedEntryMetrics.length) refreshDetailEntryMetrics();
 
       const now = performance.now();
       const scrollTop = detailRight.scrollTop;
@@ -2398,12 +2429,12 @@
       lastScrollY = scrollTop;
       lastScrollTime = now;
 
-      const viewH = detailRight.clientHeight || 500;
+      const viewH = cachedDetailViewH || 500;
 
-      // 找到当前视口顶部所对应的上方书（pairIdx）
+      // 从零回流缓存中二分/线性定位当前视口顶部对应的上方书（0 次 offsetTop 读取！）
       let pairIdx = 0;
-      for (let i = 0; i < entryEls.length; i++) {
-        if (entryEls[i].offsetTop <= scrollTop + 2) {
+      for (let i = 0; i < cachedEntryMetrics.length; i++) {
+        if (cachedEntryMetrics[i].top <= scrollTop + 2) {
           pairIdx = i;
         } else {
           break;
@@ -2417,19 +2448,16 @@
       const vh = window.innerHeight;
 
       const hasNext = pairIdx + 1 < BOOKS.length;
-      const curEntry = entryEls[pairIdx];
-      const curEntryH = curEntry ? curEntry.offsetHeight : viewH * 2;
-      // 严格根据当前书「最后一段正文之后」的真实留白计算过渡区，确保阅读正文时 u 永远为 0，绝不提前锁死！
-      const lastSec = curEntry?.lastElementChild;
-      const contentEndInEntry = lastSec ? (lastSec.offsetTop + lastSec.offsetHeight) : (curEntryH * 0.5);
-      const runwayPx = Math.max(200, curEntryH - contentEndInEntry);
+      const curMeta = cachedEntryMetrics[pairIdx] || { top: 0, height: viewH * 2, contentEnd: viewH };
+      const curEntryH = curMeta.height;
+      const runwayPx = Math.max(200, curEntryH - curMeta.contentEnd);
       const totalSpan = mobile
         ? Math.min(curEntryH - 40, viewH)
         : Math.min(curEntryH - 40, viewH + Math.round(runwayPx * 0.55));
       let nextTop = totalSpan;
       let u = 0;
       if (hasNext) {
-        nextTop = entryEls[pairIdx + 1].offsetTop - scrollTop;
+        nextTop = cachedEntryMetrics[pairIdx + 1].top - scrollTop;
         if (nextTop < totalSpan) {
           u = clamp01(1 - nextTop / totalSpan);
         }
@@ -2448,38 +2476,37 @@
         setHeroBookTextures("B", pairIdx + 1);
 
         if (mobile) {
-          // 移动端：阅读旧书正文时旧油画与旧书已自然滑出顶边，此时直接保持清场并隐藏，彻底杜绝上下回滚时书本跳出！
-          const localScroll = Math.max(0, scrollTop - (curEntry ? curEntry.offsetTop : 0));
+          // 移动端：阅读旧书正文时旧油画与旧书已自然滑出顶边，此时直接保持清场并隐藏，零 clip-path 重绘！
+          const localScroll = Math.max(0, scrollTop - curMeta.top);
           const offScreen = localScroll > stageH + 40;
           const scrollTilt = clamp01(localScroll / (stageH * 0.85));
           stagePlateA.style.transform = `translate3d(0, ${(-localScroll).toFixed(1)}px, 0)`;
           stagePlateA.style.visibility = offScreen ? "hidden" : "";
           heroBookLayer.style.visibility = offScreen ? "hidden" : "";
-          if (offScreen) {
-            snapSpringTo(heroSpring, -localScroll, -120, PRESETS.hero.rx - 52, PRESETS.hero.ry, PRESETS.hero.rz, 0.92);
-            applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
-          } else {
-            heroSpring.tDy = -localScroll;
-            heroSpring.tTz = -scrollTilt * 120;
-            heroSpring.tRx = PRESETS.hero.rx - scrollTilt * 52;
-            heroSpring.tRy = PRESETS.hero.ry;
-            heroSpring.tRz = PRESETS.hero.rz;
-            heroSpring.tScale = 1 - scrollTilt * 0.08;
-          }
+          snapSpringTo(
+            heroSpring,
+            -localScroll,
+            -scrollTilt * 120,
+            PRESETS.hero.rx - scrollTilt * 52,
+            PRESETS.hero.ry,
+            PRESETS.hero.rz,
+            1 - scrollTilt * 0.08
+          );
+          applySpringToBookEl(bookAnchor, book3d, heroSpring, false);
           bookAnchor.style.pointerEvents = "none";
         } else {
           /* ---------- 第 1 拍（u: 0.00 → 0.28）：先就地大幅仰倾平躺（Rotate-Before-Exit），再顺势冲向远景上收！ ---------- */
           const exitLin = clamp01(u / 0.28);
-          const exitRot = Math.pow(exitLin, 0.72);  // 倾角先动：还在画框正中就能看清书本大幅仰躺！
-          const exitMove = Math.pow(exitLin, 1.45); // 位移后发：躺平后再利落上飞离场
+          const exitRot = Math.pow(exitLin, 0.72);
+          const exitMove = Math.pow(exitLin, 1.45);
           heroSpring.tDy = -exitMove * (stageH + 210);
           heroSpring.tTz = -exitRot * 200;
-          heroSpring.tRx = PRESETS.hero.rx - exitRot * 86; // 10° → -76° 清晰可见的大幅平倾
+          heroSpring.tRx = PRESETS.hero.rx - exitRot * 86;
           heroSpring.tRy = PRESETS.hero.ry + exitRot * 28;
           heroSpring.tRz = PRESETS.hero.rz + exitRot * 22;
           heroSpring.tScale = 1 - exitRot * 0.14;
 
-          /* ---------- 第 2 拍（u: 0.16 → 0.38）：背后油画向上收起（此时顶部标题行纹丝不动！） ---------- */
+          /* ---------- 第 2 拍（u: 0.16 → 0.38）：背后油画向上收起 ---------- */
           const beatPaintOut = smoothRange(u, 0.16, 0.38);
           const paintOutY = -beatPaintOut * (stageH + 28);
           stagePlateA.style.transform = `translate3d(0, ${paintOutY.toFixed(1)}px, 0)`;
@@ -2504,9 +2531,11 @@
           }
         }
 
-        const topClipA = Math.max(mobile ? 56 : 0, Math.round(stageTop));
-        const bottomClipA = Math.max(0, Math.round(vh - seamY));
-        heroBookLayer.style.clipPath = `inset(${topClipA}px 0px ${bottomClipA}px 0px)`;
+        if (!mobile) {
+          const topClipA = Math.max(0, Math.round(stageTop));
+          const bottomClipA = Math.max(0, Math.round(vh - seamY));
+          heroBookLayer.style.clipPath = `inset(${topClipA}px 0px ${bottomClipA}px 0px)`;
+        }
 
         if (seamY < vh - 1) {
           risingSheet.classList.add("is-active");
@@ -2514,28 +2543,30 @@
 
           const paintUnfoldRaw = smoothRange(u, mobile ? 0.04 : (sheetStartU + 0.01), 0.86);
           const paintUnfold = Math.min(1, paintUnfoldRaw + fastExpand * (1 - paintUnfoldRaw));
-          const clipBottomPct = ((1 - paintUnfold) * 72).toFixed(2);
-          const plateRadius = mobile ? "8px" : "10px";
-          stagePlateB.style.top = mobile
-            ? `${stageTop.toFixed(1)}px`
-            : `${(bookBStageTop - seamY).toFixed(1)}px`;
-          stagePlateB.style.clipPath = `inset(0% 0% ${clipBottomPct}% 0% round ${plateRadius})`;
-          stagePlateB.style.webkitClipPath = `inset(0% 0% ${clipBottomPct}% 0% round ${plateRadius})`;
-          stagePaintingB.style.transform = `scale(${(1.16 - paintUnfold * 0.12).toFixed(3)})`;
+          if (mobile) {
+            // 移动端：严禁每帧改 clip-path！纯 GPU 移动与缩放，让 iOS Safari 跑满 60/120fps！
+            stagePlateB.style.top = `${stageTop.toFixed(1)}px`;
+            stagePaintingB.style.transform = `scale(${(1.14 - paintUnfold * 0.1).toFixed(3)})`;
+          } else {
+            const clipBottomPct = ((1 - paintUnfold) * 72).toFixed(2);
+            stagePlateB.style.top = `${(bookBStageTop - seamY).toFixed(1)}px`;
+            stagePlateB.style.clipPath = `inset(0% 0% ${clipBottomPct}% 0% round 10px)`;
+            stagePlateB.style.webkitClipPath = `inset(0% 0% ${clipBottomPct}% 0% round 10px)`;
+            stagePaintingB.style.transform = `scale(${(1.16 - paintUnfold * 0.12).toFixed(3)})`;
+          }
 
-          /* ---------- 第 5 拍：先带着近水平平躺姿态（rx 82°）升进画框中央（Rise-Before-Straighten），再大幅立起回正！ ---------- */
+          /* ---------- 第 5 拍：先带着近水平平躺姿态（rx 82°）升进画框中央，再大幅立起回正！ ---------- */
           const bookInStart = mobile ? 0.14 : 0.48;
           const bookInSpan = mobile ? 0.78 : 0.46;
           const bookInLin = clamp01((u - bookInStart) / bookInSpan);
           const posP = Math.min(1, easeOutCubic(bookInLin) + fastExpand * (1 - easeOutCubic(bookInLin)));
-          // 旋转刻意延后用高次曲线，确保书本升到画框中央时仍保持肉眼清晰可见的「近平行大仰角」，随后潇洒立起！
           const rotRaw = smoothRange(u, mobile ? 0.34 : 0.58, 0.94);
           const rotP = Math.min(1, rotRaw * rotRaw + fastExpand * (1 - rotRaw * rotRaw));
 
           if (bookInLin > 0.01) {
             const targetDy = (mobile ? seamY : nextTop) + (1 - posP) * (mobile ? 150 : 230);
             const targetTz = -(1 - rotP) * (mobile ? 180 : 210);
-            const targetRx = 82 + (PRESETS.hero.rx - 82) * rotP;   // 82° 近水平平躺进框 → 10° 立起！
+            const targetRx = 82 + (PRESETS.hero.rx - 82) * rotP;
             const targetRy = 48 + (PRESETS.hero.ry - 48) * rotP;
             const targetRz = -22 + (PRESETS.hero.rz + 22) * rotP;
             const targetScale = 0.84 + 0.16 * rotP;
@@ -2553,8 +2584,9 @@
 
             bookAnchorPeer.classList.add("is-visible");
             bookAnchorPeer.style.opacity = Math.min(1, bookInLin * 3.2).toFixed(3);
-            const peerTopClip = Math.max(mobile ? 56 : 0, Math.round(seamY));
-            heroPeerLayer.style.clipPath = `inset(${peerTopClip}px 0px 0px 0px)`;
+            if (!mobile) {
+              heroPeerLayer.style.clipPath = `inset(${Math.max(0, Math.round(seamY))}px 0px 0px 0px)`;
+            }
           } else {
             bookAnchorPeer.classList.remove("is-visible");
             peerSpringSeededIdx = -1;
@@ -2566,7 +2598,7 @@
           peerSpringSeededIdx = -1;
         }
 
-        /* ---------- 第 6 拍：推幕抵基线后提交新书；桌面端标题做二值完整切换，移动端详情无顶部横标题故跳过 ---------- */
+        /* ---------- 第 6 拍：推幕抵基线后提交新书 ---------- */
         const committedIdx = rawSnap > 0.12 ? pairIdx + 1 : pairIdx;
         if (committedIdx !== activeIdx) {
           activeIdx = committedIdx;
@@ -2584,7 +2616,6 @@
         lastPairIdx = pairIdx;
         startBookPhysicsLoop();
       } else {
-        // 静息单书态：桌面端 3D 书纹丝不动；移动端大画幅展台随向下阅读平滑上收，回顶部自然归位
         if (isMidBoundary) {
           const carryMomentum = pairIdx > lastPairIdx && peerSpringSeededIdx === pairIdx;
           clearRisingSheetState(pairIdx, carryMomentum);
@@ -2602,15 +2633,14 @@
           if (!mobile) positionTitleRibbon("settled", false);
         }
 
-        if (mobile && curEntry) {
-          // 移动端单书阅读期间：3D 书与油画 1:1 刚性锁死同步上移，杜绝 iOS 惯性滚动时的弹簧脱节抖动！
-          const localScroll = Math.max(0, scrollTop - curEntry.offsetTop);
+        if (mobile) {
+          // 移动端单书阅读期间：纯 GPU 1:1 刚性锁定油画与 3D 书，0 次 clip-path 写入！
+          const localScroll = Math.max(0, scrollTop - curMeta.top);
           const offScreen = localScroll > stageH + 40;
           const scrollTilt = clamp01(localScroll / (stageH * 0.85));
           stagePlateA.style.transform = `translate3d(0, ${(-localScroll).toFixed(1)}px, 0)`;
           stagePlateA.style.visibility = offScreen ? "hidden" : "";
           heroBookLayer.style.visibility = offScreen ? "hidden" : "";
-          heroBookLayer.style.clipPath = `inset(${Math.max(56, Math.round(stageTop))}px 0px 0px 0px)`;
           bookAnchor.style.pointerEvents = localScroll > stageH * 0.72 ? "none" : "";
           bookAnchor.classList.add("is-scrubbing");
           book3d.classList.add("is-dragging");
@@ -2634,7 +2664,11 @@
 
     detailRight.addEventListener("scroll", () => {
       if (state !== "settled") return;
-      syncDetailScroll();
+      if (detailScrollRaf) return;
+      detailScrollRaf = requestAnimationFrame(() => {
+        detailScrollRaf = null;
+        syncDetailScroll();
+      });
     }, { passive: true });
 
     function openDetail() {
@@ -2643,14 +2677,15 @@
       cancelShelfDrag();
       resetDragLock();
       syncSharedVerticalRails();
+      refreshDetailEntryMetrics();
       if (isMobileViewport()) mobileBrandBtn.textContent = "← 返回书架";
 
-      // 定位右侧连续阅读流到当前焦点书的精确顶边（0.0px 对齐左侧油画顶边）
+      // 定位右侧/移动端连续阅读流到当前焦点书的精确顶边，此时才按需载入当前书油画与封底
       stopBookPhysics();
       clearRisingSheetState(activeIdx, false);
       setEntryStaggerTarget(activeIdx);
-      if (entryEls[activeIdx]) {
-        const startY = entryEls[activeIdx].offsetTop;
+      if (cachedEntryMetrics[activeIdx]) {
+        const startY = cachedEntryMetrics[activeIdx].top;
         detailRight.scrollTop = startY;
         lastScrollY = startY;
         lastScrollTime = performance.now();
@@ -2781,19 +2816,28 @@
       app.classList.remove("is-shelf-dragging");
     }
 
-    /* 书架态鼠标/触控直接左右拖拽（桌面端与移动端横向 3D 排列书架全支持 + 边界橡皮筋 + 惯性档位吸附） */
+    /* 书架态纯 GPU 零回流直接左右拖拽（拖动中途 0 重排、0 变宽、0 改色、0 载大图，松手一拍惯性落定并翻开！） */
     app.addEventListener("pointerdown", (e) => {
       if (state !== "shelf" || !BOOKS.length) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       if (e.target.closest("button, a")) return;
+
+      const metrics = getShelfMetrics();
+      const mobile = isMobileViewport();
+      if (mobile) hydrateShelfWindow(activeIdx, 10);
 
       shelfDrag.active = true;
       shelfDrag.moved = false;
       shelfDrag.pointerId = e.pointerId;
       shelfDrag.startX = e.clientX;
       shelfDrag.startY = e.clientY;
+      shelfDrag.lastDx = 0;
       shelfDrag.startIdx = activeIdx;
-      shelfDrag.lastRawIdx = activeIdx;
+      shelfDrag.baseTrackX = getShelfCenterX(activeIdx);
+      shelfDrag.baseRibbonX = -getRibbonCenterX(activeIdx);
+      shelfDrag.step = metrics.step;
+      shelfDrag.scrubPitch = mobile ? Math.max(46, metrics.step * 1.25) : Math.max(54, metrics.step * 1.15);
+      shelfDrag.ribbonRatio = mobile ? 1.85 : 1.35;
       shelfDrag.samples = [{ x: e.clientX, t: performance.now() }];
     });
 
@@ -2818,63 +2862,55 @@
       }
 
       const now = performance.now();
+      shelfDrag.lastDx = dx;
       shelfDrag.samples.push({ x: e.clientX, t: now });
       while (shelfDrag.samples.length > 2 && now - shelfDrag.samples[0].t > 95) {
         shelfDrag.samples.shift();
       }
 
-      const { step } = getShelfMetrics();
-      const scrubPitch = Math.max(54, step * 1.15);
-      const rawFloatIdx = shelfDrag.startIdx - dx / scrubPitch;
-      shelfDrag.lastRawIdx = rawFloatIdx;
-
+      // 纯 GPU 位移：边缘橡皮筋阻力 + 1:1 跟手推动整排书架与书名带（0 次 DOM 布局读取！）
       const maxIdx = BOOKS.length - 1;
-      let targetIdx;
-      let residualPx;
+      const rawFloatIdx = shelfDrag.startIdx - dx / shelfDrag.scrubPitch;
+      let effDx = dx;
       if (rawFloatIdx < 0) {
-        targetIdx = 0;
-        residualPx = -rawFloatIdx * step * 0.28;
+        const minDx = shelfDrag.startIdx * shelfDrag.scrubPitch;
+        effDx = minDx + (dx - minDx) * 0.28;
       } else if (rawFloatIdx > maxIdx) {
-        targetIdx = maxIdx;
-        residualPx = -(rawFloatIdx - maxIdx) * step * 0.28;
-      } else {
-        targetIdx = Math.round(rawFloatIdx);
-        residualPx = -(rawFloatIdx - targetIdx) * step;
+        const maxDx = -(maxIdx - shelfDrag.startIdx) * shelfDrag.scrubPitch;
+        effDx = maxDx + (dx - maxDx) * 0.28;
       }
 
-      if (targetIdx !== activeIdx) {
-        selectBook(targetIdx, false, { skipCenter: true });
-      }
-      centerShelfOn(activeIdx, true, residualPx);
-      positionTitleRibbon("shelf", true, residualPx * (isMobileViewport() ? 2.4 : 1.4));
+      const tx = shelfDrag.baseTrackX + effDx;
+      const rtx = shelfDrag.baseRibbonX + effDx * shelfDrag.ribbonRatio;
+      shelfTrack.style.transform = `translate3d(${tx.toFixed(1)}px, -50%, 0)`;
+      titleRibbon.style.transform = `translate3d(${rtx.toFixed(1)}px, 0px, 0)`;
     });
 
     function finishShelfDrag(e) {
       if (!shelfDrag.active) return;
       const wasMoved = shelfDrag.moved;
-      const rawFloatIdx = shelfDrag.lastRawIdx;
+      const startIdx = shelfDrag.startIdx;
+      const dx = shelfDrag.lastDx || 0;
+      const scrubPitch = shelfDrag.scrubPitch || 54;
       const samples = shelfDrag.samples.slice();
       cancelShelfDrag();
 
       if (!wasMoved || state !== "shelf") return;
       suppressClickUntil = performance.now() + 140;
 
-      const { step } = getShelfMetrics();
-      const scrubPitch = Math.max(54, step * 1.15);
-      const maxIdx = BOOKS.length - 1;
-      let inertiaBooks = 0;
-
-      if (rawFloatIdx >= 0 && rawFloatIdx <= maxIdx && samples.length >= 2) {
+      let inertiaDx = 0;
+      if (samples.length >= 2) {
         const first = samples[0];
         const last = samples[samples.length - 1];
         const dt = Math.max(12, last.t - first.t);
         const vx = (last.x - first.x) / dt;
-        if (Math.abs(vx) > 0.22) {
-          inertiaBooks = Math.max(-6, Math.min(6, Math.round((-vx * 220) / scrubPitch)));
+        if (Math.abs(vx) > 0.2) {
+          inertiaDx = Math.max(-scrubPitch * 6, Math.min(scrubPitch * 6, vx * 200));
         }
       }
 
-      const finalIdx = clampIdx(activeIdx + inertiaBooks);
+      const deltaBooks = Math.max(-8, Math.min(8, Math.round(-(dx + inertiaDx) / scrubPitch)));
+      const finalIdx = clampIdx(startIdx + deltaBooks);
       requestAnimationFrame(() => {
         if (state === "shelf") selectBook(finalIdx, false);
       });
@@ -3085,7 +3121,10 @@
         return;
       }
       lastLayoutWidth = window.innerWidth;
+      refreshShelfMetrics();
+      refreshRibbonCenters();
       syncSharedVerticalRails();
+      refreshDetailEntryMetrics();
       hydrateShelfWindow(activeIdx);
       centerShelfOn(activeIdx, true);
       if (state === "settled" || state === "stage") {
@@ -3112,11 +3151,17 @@
         const params = new URLSearchParams(location.search);
         const targetId = parseInt(params.get("book") || "1", 10);
         const foundIdx = BOOKS.findIndex(b => b.id === targetId);
+        refreshShelfMetrics();
+        refreshRibbonCenters();
         syncSharedVerticalRails();
+        refreshDetailEntryMetrics();
         selectBook(foundIdx >= 0 ? foundIdx : 0, true);
         positionHeroBook("shelf", true);
         document.fonts?.ready?.then(() => {
+          refreshShelfMetrics();
+          refreshRibbonCenters();
           syncSharedVerticalRails();
+          refreshDetailEntryMetrics();
           centerShelfOn(activeIdx, true);
           positionTitleRibbon(state, true);
         });
