@@ -1623,12 +1623,13 @@
         stageScale,
         stageRect,
         pxPerBook: mobile
-          ? Math.max(54, (BOOK_D + 0.032) * pxPerUnit * 1.55)
-          : Math.max(68, (BOOK_D + 0.045) * pxPerUnit * 1.38),
+          ? Math.max(52, (BOOK_D + 0.014) * pxPerUnit * 1.65)
+          : Math.max(66, (BOOK_D + 0.016) * pxPerUnit * 1.45),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
-        gap: mobile ? 0.032 : 0.045,
-        activePad: mobile ? 0.16 : 0.24,
+        // 对齐 Stripe Press 书架紧密呼吸节奏：站立书脊肩并肩仅留 ~2-3px 精装缝，主角书两侧留出克制的展台呼吸感
+        gap: mobile ? 0.014 : 0.016,
+        activePad: mobile ? 0.095 : 0.16,
         visW,
         visH
       };
@@ -2888,11 +2889,12 @@
       const slotA = standingW + oA * extraW;
       const slotB = standingW + oB * extraW;
 
-      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，全程 0°~90° 3D 零碰撞！
+      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，紧密排布下依然全程 0°~90° 3D 零碰撞！
+      const turnPower = isMobile() ? 2.15 : 1.85;
       const uA = clamp01(s / 0.5);
       const uB = clamp01((s - 0.5) / 0.5);
-      const rotOpenA = nextIdx === baseIdx ? 1 : Math.pow(1 - uA, 1.65);
-      const rotOpenB = nextIdx === baseIdx ? 0 : Math.pow(uB, 1.65);
+      const rotOpenA = nextIdx === baseIdx ? 1 : Math.pow(1 - uA, turnPower);
+      const rotOpenB = nextIdx === baseIdx ? 0 : Math.pow(uB, turnPower);
 
       const leftEdgeOfBase = -openW * 0.5 - (nextIdx === baseIdx ? 0 : s * standingW);
       const xs = shelfXsArr;
@@ -2907,11 +2909,11 @@
         } else if (i === baseIdx) {
           xs[i] = leftEdgeOfBase + slotA * 0.5;
           opens[i] = rotOpenA;
-          rotYs[i] = lerp(Math.PI * 0.5, 0.015, rotOpenA);
+          rotYs[i] = lerp(Math.PI * 0.5, 0, rotOpenA);
         } else if (i === nextIdx) {
           xs[i] = leftEdgeOfBase + slotA + slotB * 0.5;
           opens[i] = rotOpenB;
-          rotYs[i] = lerp(Math.PI * 0.5, 0.015, rotOpenB);
+          rotYs[i] = lerp(Math.PI * 0.5, 0, rotOpenB);
         } else {
           xs[i] = leftEdgeOfBase + slotA + slotB + (i - nextIdx - 0.5) * standingW;
           opens[i] = 0;
