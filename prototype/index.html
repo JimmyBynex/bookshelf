@@ -242,7 +242,7 @@
 
     .title-ribbon {
       position: absolute;
-      top: 58px;
+      top: 62px;
       left: 50%;
       display: flex;
       align-items: baseline;
@@ -1624,10 +1624,21 @@
       const fovRad = (camera.fov * Math.PI) / 180;
       const tanHalfFov = Math.tan(fovRad * 0.5);
 
-      const gap = mobile ? 0.036 : 0.088;
-      const activePad = mobile ? 0.24 : 0.50;
+      const wideExtra = mobile ? 0 : clamp((camera.aspect - 1.6) * 0.14, 0, 0.085);
+      const gap = mobile ? 0.036 : (0.088 + wideExtra);
+      const activePad = mobile ? 0.24 : (0.50 + wideExtra * 1.4);
       const standingW = BOOK_D + gap;
       const openW = BOOK_W + activePad;
+
+      // 桌面端精确测量标题底边与底栏顶边，算出上下严格均衡的安全展示区（绝不挡标题、也不挤底栏！）
+      let deskTopSafePx = 152;
+      let deskBotSafePx = vh - 86;
+      if (!mobile) {
+        const titleRect = titleRibbon.getBoundingClientRect();
+        const titleBottom = titleRect.height > 10 ? titleRect.bottom : 126;
+        deskTopSafePx = Math.max(134, titleBottom + 24);
+        deskBotSafePx = Math.max(deskTopSafePx + 220, vh - 86);
+      }
 
       let camZ;
       if (mobile) {
@@ -1635,11 +1646,10 @@
         const targetVisibleHeight = targetVisibleWidth / camera.aspect;
         camZ = Math.max(9.2, (targetVisibleHeight * 0.5) / tanHalfFov);
       } else {
-        // 桌面端等比例放大到 66% 高度 + 宽度上限锁定约 14~15 本（宽屏浏览器也不再塞进 20 本！）
-        const heightDrivenVisH = BOOK_H / 0.66;
-        const maxDeskVisW = openW + 14 * standingW;
-        const widthCappedVisH = Math.max(BOOK_H / 0.71, maxDeskVisW / camera.aspect);
-        const targetVisibleHeight = Math.min(heightDrivenVisH, widthCappedVisH);
+        // 严格锁在安全展示区高度内（约 90% 安全区、上限 64% 视口高），宽短屏自动缩高并用横向间距保住 13~15 本
+        const availH = deskBotSafePx - deskTopSafePx;
+        const maxBookPxH = Math.min(availH * 0.90, vh * 0.64);
+        const targetVisibleHeight = BOOK_H / Math.max(0.42, maxBookPxH / vh);
         camZ = (targetVisibleHeight * 0.5) / tanHalfFov;
       }
       camera.position.set(0, 0, camZ);
@@ -1681,7 +1691,9 @@
           ctrlEl.style.top = `${Math.round(bookBottomPx + 48)}px`;
         }
       } else {
-        shelfY = -visH * 0.042;
+        // 精准居中于标题下方安全线与底栏上方安全线之间，上下留白严格对称平衡
+        const bookCenterPxY = (deskTopSafePx + deskBotSafePx) * 0.5;
+        shelfY = ((vh * 0.5 - bookCenterPxY) / vh) * visH;
       }
 
       layoutMetrics = {
@@ -3211,6 +3223,7 @@
         }
 
         document.fonts?.ready?.then(() => {
+          updateCameraAndLayout();
           refreshRibbonCenters();
           syncTitleRibbon(scrollPos, state === "settled" ? 1 : 0);
         });
@@ -3285,7 +3298,16 @@
             if (i > center && !it.backMat.map) missingTex.push(`${i}:back`);
           }
         }
-        return { missingVisible, missingTex };
+        // 同时测算书本顶部屏幕像素 Y 与标题底边间隙，确保绝不挡标题！
+        const centerIt = bookItems[center];
+        let titleClearancePx = 999;
+        if (centerIt && !isMobile()) {
+          const topPt = new THREE.Vector3(0, layoutMetrics.shelfY + BOOK_H * 0.5, 0.20).project(camera);
+          const bookTopPx = (1 - topPt.y) * 0.5 * window.innerHeight;
+          const titleBottomPx = titleRibbon.getBoundingClientRect().bottom;
+          titleClearancePx = +(bookTopPx - titleBottomPx).toFixed(1);
+        }
+        return { missingVisible, missingTex, titleClearancePx };
       },
       checkShelfCollisions: () => {
         // 真实 3D 定向包围盒分离轴检测（XZ 平面 OBB SAT，精确反映旋转后的物理碰撞，无轴对齐误报）

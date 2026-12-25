@@ -58,18 +58,20 @@ try {
   assert(deskShelf.left1.hasFront && deskShelf.left1.hasSpine, "Left-side shelf books have front + spine loaded");
   assert(deskShelf.restCollisions.length === 0, "Desktop resting shelf zero 3D collisions");
 
-  // First-screen full coverage & viewport overscan (zero edge popping) on 1440px AND 1920px wide screen
+  // First-screen full coverage, viewport overscan & title clearance on 1440x900 AND short/wide 1600x740
   const edgeCov1440 = await page.evaluate(() => window.__bookshelfDebug.getViewportCoverage());
   assert(edgeCov1440.missingVisible.length === 0, "1440px viewport + overscan books all visible (no edge pop)");
   assert(edgeCov1440.missingTex.length === 0, "1440px first-screen all visible books textured without swiping (" + edgeCov1440.missingTex.join(",") + ")");
+  assert(edgeCov1440.titleClearancePx >= 18, "1440x900 book sits cleanly below title ribbon (gap " + edgeCov1440.titleClearancePx + "px)");
 
   await page.cdp("Emulation.setDeviceMetricsOverride", {
-    width: 1920, height: 1080, deviceScaleFactor: 2, mobile: false
+    width: 1600, height: 740, deviceScaleFactor: 2, mobile: false
   });
   await page.waitForTimeout(800);
-  const edgeCov1920 = await page.evaluate(() => window.__bookshelfDebug.getViewportCoverage());
-  assert(edgeCov1920.missingVisible.length === 0, "1920px wide screen overscan books all visible (no edge pop)");
-  assert(edgeCov1920.missingTex.length === 0, "1920px wide screen all visible books textured without swiping (" + edgeCov1920.missingTex.join(",") + ")");
+  const edgeCov1600 = await page.evaluate(() => window.__bookshelfDebug.getViewportCoverage());
+  assert(edgeCov1600.missingVisible.length === 0, "1600x740 wide/short screen overscan books all visible (no edge pop)");
+  assert(edgeCov1600.missingTex.length === 0, "1600x740 wide/short screen all visible books textured without swiping (" + edgeCov1600.missingTex.join(",") + ")");
+  assert(edgeCov1600.titleClearancePx >= 14, "1600x740 wide/short screen book never overlaps title ribbon (gap " + edgeCov1600.titleClearancePx + "px)");
   await page.cdp("Emulation.setDeviceMetricsOverride", {
     width: 1440, height: 900, deviceScaleFactor: 2, mobile: false
   });
