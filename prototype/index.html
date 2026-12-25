@@ -10,6 +10,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- 0ms 并行抢跑预加载（原图无损，消除 HTML → JS → JSON → 图片串行瀑布） -->
+  <link rel="modulepreload" href="../lib/three.module.min.js" />
+  <link rel="preload" href="../data/books.json?v31" as="fetch" crossorigin />
+  <link rel="preload" href="../assets/covers/01_black_swan/front.jpg?v31" as="image" fetchpriority="high" />
+  <link rel="preload" href="../assets/covers/01_black_swan/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/01b_fooled_by_randomness/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/01b_fooled_by_randomness/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/01c_antifragile/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/01c_antifragile/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/feiduicheng_zh/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/feiduicheng_zh/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/03_against_the_grain/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/03_against_the_grain/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/04_weapons_of_the_weak/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/04_weapons_of_the_weak/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/05_why_greatness_cannot_be_planned/spine.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/05_why_greatness_cannot_be_planned/back.jpg?v31" as="image" />
+  <link rel="preload" href="../assets/covers/06_sternstunden/spine.jpg?v31" as="image" />
   <style>
     :root {
       --shelf-ground: #E8E7E0;
@@ -105,12 +123,30 @@
       touch-action: none;
       cursor: grab;
       opacity: 0;
-      transition: opacity 240ms ease-out;
+      transition: opacity 320ms var(--ease-editorial);
     }
 
     #webglCanvas.is-ready { opacity: 1; }
 
     #webglCanvas.is-dragging { cursor: grabbing; }
+
+    /* 首屏整批贴图就绪前的极克制编辑部加载微标（无丑陋转圈，一就绪立刻消隐） */
+    .shelf-loader {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      transform: translate3d(-50%, -50%, 0);
+      z-index: 15;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: rgba(var(--shelf-ink-rgb), 0.45);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 260ms ease;
+    }
+
+    .shelf-loader.is-done { opacity: 0; }
 
     /* 进入详情态后，WebGL 画布放开指针事件，让详情滚动流获得 100% 原生惯性触控滚动 */
     .app.phase-drop #webglCanvas,
@@ -889,6 +925,7 @@
 
     <!-- 单一全屏 Three.js WebGL 3D 书本引擎 -->
     <canvas id="webglCanvas"></canvas>
+    <div class="shelf-loader" id="shelfLoader" aria-hidden="true">PREPARING SHELF</div>
 
     <!-- 连续书名轨道 -->
     <div class="title-ribbon-viewport">
@@ -1434,7 +1471,9 @@
     let entryEls = [];
     let detailBuilt = false;
     let shelfRevealed = false;
+    let assembleStartMs = -1;
     let lastTexWindowCenter = -1;
+    const shelfLoaderEl = document.getElementById("shelfLoader");
     let shelfOpensArr = new Float32Array(0);
     let shelfRotYsArr = new Float32Array(0);
     let shelfHwsArr   = new Float32Array(0);
@@ -1446,7 +1485,10 @@
     function revealShelfCanvas() {
       if (shelfRevealed) return;
       shelfRevealed = true;
+      assembleStartMs = performance.now();
       canvas.classList.add("is-ready");
+      if (shelfLoaderEl) shelfLoaderEl.classList.add("is-done");
+      startFullCatalogPrewarm(activeIdx);
     }
 
     // 状态机："shelf" | "drop" | "stage" | "settled" | "retract" | "closing"
@@ -1875,100 +1917,110 @@
     function loadBookFace(idx, face, urgent = false, onDone = null) {
       const it = bookItems[idx];
       const b = BOOKS[idx];
-      if (!it || !b) return;
-      if (face === "front" && !it.loadedFront) {
-        it.loadedFront = true;
-        requestTexture(assetUrl(b.front), (tex) => {
-          it.frontMat.map = tex;
-          it.frontMat.color.setHex(0xffffff);
-          it.frontMat.needsUpdate = true;
-          if (onDone) onDone();
-        }, urgent);
-      } else if (face === "spine" && !it.loadedSpine) {
-        it.loadedSpine = true;
-        requestTexture(assetUrl(b.spine), (tex) => {
-          it.spineMat.map = tex;
-          it.spineMat.color.setHex(0xffffff);
-          it.spineMat.needsUpdate = true;
-          if (onDone) onDone();
-        }, urgent);
-      } else if (face === "back" && !it.loadedBack) {
-        it.loadedBack = true;
-        requestTexture(assetUrl(b.back), (tex) => {
-          it.backMat.map = tex;
-          it.backMat.color.setHex(0xffffff);
-          it.backMat.needsUpdate = true;
-          if (onDone) onDone();
-        }, urgent);
-      } else if (onDone) {
-        onDone();
+      if (!it || !b) { if (onDone) onDone(); return; }
+      const mat = face === "front" ? it.frontMat : face === "spine" ? it.spineMat : it.backMat;
+      const flag = face === "front" ? "loadedFront" : face === "spine" ? "loadedSpine" : "loadedBack";
+      const url = assetUrl(b[face]);
+      if (mat.map) {
+        if (onDone) onDone();
+        return;
       }
+      it[flag] = true;
+      requestTexture(url, (tex) => {
+        mat.map = tex;
+        mat.color.setHex(0xffffff);
+        mat.needsUpdate = true;
+        if (onDone) onDone();
+      }, urgent);
     }
 
-    function ensureTexturesForWindow(centerIdx, onHeroReady = null) {
+    function ensureTexturesForWindow(centerIdx, onBatchReady = null) {
       const standingW = BOOK_D + (layoutMetrics.gap || 0.05);
       const halfVisBooks = Math.ceil(((layoutMetrics.visW || 8) * 0.5) / standingW);
-      // 视口安全缓冲区（Viewport Overscan）：覆盖当前整屏全部可见书 + 左右屏外各多出 4 本，首屏一眼全齐、不用等滑动！
-      const sideR  = Math.max(isMobile() ? 5 : 10, halfVisBooks + 3);
-      const spineR = sideR + 4;
+      // 实际屏内可见半径（首屏等待整排全部齐备再亮相，绝不露空白块！）
+      const visSideR = Math.max(isMobile() ? 3 : 7, halfVisBooks + 1);
+      const sideR    = visSideR + 2;
+      const spineR   = sideR + 4;
 
-      // 从中心向外一圈圈按视觉优先级加载：主角书 + 左右紧邻书最先直出，远处书脊与书背分帧上传零卡顿
-      let heroPending = 0;
-      const doneHero = () => {
-        if (!onHeroReady) return;
-        heroPending = Math.max(0, heroPending - 1);
-        if (heroPending === 0) onHeroReady();
+      let batchTotal = 0;
+      let batchDone = 0;
+      const tickBatch = () => {
+        if (!onBatchReady) return;
+        batchDone++;
+        if (shelfLoaderEl && !shelfRevealed && batchTotal > 0) {
+          shelfLoaderEl.textContent = `LOADING ${String(Math.min(batchDone, batchTotal)).padStart(2, "0")} / ${String(batchTotal).padStart(2, "0")}`;
+        }
+        if (batchDone >= batchTotal) onBatchReady();
       };
 
       const maxD = Math.max(spineR, sideR);
+      const tasks = [];
       for (let d = 0; d <= maxD; d++) {
         const indices = d === 0 ? [centerIdx] : [centerIdx - d, centerIdx + d];
         for (const i of indices) {
           if (i < 0 || i >= BOOKS.length) continue;
-          const isUrgent = d <= 3;
+          const inFirstBatch = Boolean(onBatchReady) && d <= visSideR;
+          const isUrgent = inFirstBatch || d <= 3;
 
-          // 所有可见窗 + 屏外缓冲区的书都需要书脊
           if (d <= spineR) {
-            if (onHeroReady && d <= 2 && !bookItems[i].loadedSpine) heroPending++;
-            loadBookFace(i, "spine", isUrgent, (onHeroReady && d <= 2) ? doneHero : null);
+            tasks.push({ i, face: "spine", urgent: isUrgent, track: inFirstBatch });
           }
-
-          // 中间主角书 & 左侧所有可见书透视露出「正面封面」
           if (i <= centerIdx + 1 && d <= sideR) {
-            if (onHeroReady && d === 0 && !bookItems[i].loadedFront) heroPending++;
-            loadBookFace(i, "front", isUrgent, (onHeroReady && d === 0) ? doneHero : null);
+            tasks.push({ i, face: "front", urgent: isUrgent, track: inFirstBatch });
           }
-
-          // 中间主角书 & 右侧所有可见书透视露出「书背/封底」
           if (i >= centerIdx - 1 && d <= sideR) {
-            if (onHeroReady && d === 1 && i > centerIdx && !bookItems[i].loadedBack) heroPending++;
-            loadBookFace(i, "back", isUrgent, (onHeroReady && d === 1 && i > centerIdx) ? doneHero : null);
+            tasks.push({ i, face: "back", urgent: isUrgent, track: inFirstBatch });
           }
         }
       }
 
-      if (onHeroReady && heroPending === 0) onHeroReady();
+      if (onBatchReady) {
+        batchTotal = tasks.filter((t) => t.track).length;
+        if (batchTotal === 0) { onBatchReady(); }
+      }
+      for (const t of tasks) {
+        loadBookFace(t.i, t.face, t.urgent, t.track ? tickBatch : null);
+      }
     }
 
-    /* 首屏完成后在浏览器空闲时静默预热全部 52 本书脊（每本 ~25KB），高速猛甩全程零空白！ */
-    function startIdleSpinePrewarm() {
-      let nextI = 0;
-      const pump = () => {
-        if (!BOOKS.length) return;
-        let loadedOne = false;
-        while (nextI < BOOKS.length) {
-          const i = nextI++;
-          if (bookItems[i] && !bookItems[i].loadedSpine) {
-            loadBookFace(i, "spine", false);
-            loadedOne = true;
-            break;
-          }
+    /* 首屏亮相后，后台温和并发把剩余全部 52 本原图（书脊优先，再封面与书背）静默预热完，彻底治好高速滑动懒加载跟不上！ */
+    let prewarmStarted = false;
+    function startFullCatalogPrewarm(originIdx) {
+      if (prewarmStarted || !BOOKS.length) return;
+      prewarmStarted = true;
+
+      // 生成由近及远的预热队列：先铺齐 52 本书脊，再铺齐 52 本正面与书背
+      const order = [];
+      for (let d = 0; d < BOOKS.length; d++) {
+        if (d === 0) order.push(originIdx);
+        else {
+          if (originIdx + d < BOOKS.length) order.push(originIdx + d);
+          if (originIdx - d >= 0) order.push(originIdx - d);
         }
-        if (nextI < BOOKS.length) {
-          setTimeout(pump, loadedOne ? 45 : 10);
+      }
+      const queue = [];
+      for (const i of order) queue.push([i, "spine"]);
+      for (const i of order) { queue.push([i, "front"]); queue.push([i, "back"]); }
+
+      let cursor = 0;
+      let inFlight = 0;
+      const MAX_CONCURRENT = 3;
+
+      const pump = () => {
+        while (inFlight < MAX_CONCURRENT && cursor < queue.length) {
+          const [idx, face] = queue[cursor++];
+          const it = bookItems[idx];
+          if (!it) continue;
+          const mat = face === "front" ? it.frontMat : face === "spine" ? it.spineMat : it.backMat;
+          if (mat.map) continue;
+          inFlight++;
+          loadBookFace(idx, face, false, () => {
+            inFlight--;
+            setTimeout(pump, 16);
+          });
         }
       };
-      setTimeout(pump, 550);
+      setTimeout(pump, 180);
     }
 
     function ensureFullBookTextures(idx) {
@@ -3110,11 +3162,19 @@
         // 站立书脊齐平于 Z=0；转动书带柔和向前抽出的 Z 弧线（像从书架里抽出转动一样自然，零碰撞！）
         const shelfPosZ = -halfDepthForRotY(shelfRotY) + yw * 0.20 + Math.sin(yw * Math.PI) * zArcAmp;
 
+        // 首屏整排齐备后的 Stripe 式柔和波浪升起偏移（560ms easeEditorial，由中心向两侧微错 20ms）
+        let assembleDy = 0;
+        if (assembleStartMs >= 0 && state === "shelf") {
+          const distFromCenter = Math.min(8, Math.abs(i - activeIdx));
+          const au = clamp01((now - assembleStartMs - distFromCenter * 20) / 560);
+          assembleDy = -(1 - easeEditorial(au)) * 0.55;
+        }
+
         if (isHero) {
           it.mesh.visible = true;
           it.mesh.position.set(
             lerp(xs[i], stageX, easeHero),
-            lerp(shelfY, stageY, easeHero),
+            lerp(shelfY + assembleDy, stageY, easeHero),
             lerp(shelfPosZ, 0.72, easeHero)
           );
           it.mesh.rotation.set(
@@ -3142,7 +3202,7 @@
           }
 
           it.mesh.visible = dropFrac < 0.996;
-          it.mesh.position.set(xs[i], shelfY - dropFrac * dropTravelY, shelfPosZ);
+          it.mesh.position.set(xs[i], shelfY + assembleDy - dropFrac * dropTravelY, shelfPosZ);
           it.mesh.rotation.set(0, shelfRotY, 0);
           it.mesh.scale.set(1, 1, 1);
         }
@@ -3174,8 +3234,8 @@
       if (state === "settled") syncDetailScroll();
     });
 
-    /* ==================== 启动加载 52 本书目（优先解码首屏中心书，平滑渐显，空闲再构建 52 篇详情流） ==================== */
-    fetch("../data/books.json?v=" + Date.now())
+    /* ==================== 启动加载 52 本书目（固定版本走 HTTP 缓存 + 等首屏整排原图齐备再波浪升起亮相 + 全量静默预热） ==================== */
+    fetch("../data/books.json?v31")
       .then((r) => r.json())
       .then((data) => {
         BOOKS = data;
@@ -3207,13 +3267,12 @@
 
         syncTitleRibbon(scrollPos, 0);
 
-        // 优先加载首屏整排可见书 + 左右缓冲区，就绪后丝滑淡入（兜底 420ms 必显）
+        // Batch-Ready Reveal：等待首屏整排所有可见书原图全部解码就绪，再整排波浪升起亮相（弱网兜底 3.5s）
         lastTexWindowCenter = startIdx;
         ensureTexturesForWindow(startIdx, () => {
           requestAnimationFrame(revealShelfCanvas);
         });
-        setTimeout(revealShelfCanvas, 420);
-        startIdleSpinePrewarm();
+        setTimeout(revealShelfCanvas, 3500);
 
         // 首屏呈现后再利用浏览器空闲帧构建 52 本详情长文 DOM，彻底告别首屏卡顿
         if (typeof requestIdleCallback === "function") {
