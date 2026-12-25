@@ -1107,8 +1107,8 @@
     renderer.shadowMap.type = THREE.VSMShadowMap;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 80);
-    camera.position.set(0, 0, 11.2);
+    const camera = new THREE.PerspectiveCamera(22, window.innerWidth / window.innerHeight, 0.1, 90);
+    camera.position.set(0, 0, 14.0);
 
     /* 美术馆上方柔和漫射光（VSM 高斯软阴影打在书后背景纸墙上，自然形成 Stripe 同款天鹅绒柔影） */
     const ambientLight = new THREE.AmbientLight(0xf8f5ee, 0.24);
@@ -1118,13 +1118,13 @@
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfff9ef, 1.18);
-    keyLight.position.set(2.4, 3.5, 10.6);
+    keyLight.position.set(2.4, 3.5, 11.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(512, 512);
     keyLight.shadow.camera.near = 2.0;
-    keyLight.shadow.camera.far = 24.0;
-    keyLight.shadow.camera.left = -7.5;
-    keyLight.shadow.camera.right = 7.5;
+    keyLight.shadow.camera.far = 28.0;
+    keyLight.shadow.camera.left = -7.8;
+    keyLight.shadow.camera.right = 7.8;
     keyLight.shadow.camera.top = 4.6;
     keyLight.shadow.camera.bottom = -4.6;
     keyLight.shadow.radius = 6.5;
@@ -1139,13 +1139,13 @@
     const shelfGroup = new THREE.Group();
     scene.add(shelfGroup);
 
-    /* ==================== 共享精装书几何体（Stripe 同款厚重精装书脊 0.205 + 硬壳飘口 + 亚麻棉纸微纹） ==================== */
+    /* ==================== 共享精装书几何体（1:1 还原 52 本实拍素材真实比例：封面 1.44:1，书脊 9:1，零拉伸变形！） ==================== */
     const BOOK_H = 3.0;
-    const BOOK_W = BOOK_H / 1.45;
-    const BOOK_D = BOOK_W * 0.205;
-    const BOARD_T = 0.028;
-    const OVERHANG_Y = 0.048;
-    const OVERHANG_X = 0.052;
+    const BOOK_W = BOOK_H / 1.44;
+    const BOOK_D = BOOK_H / 9.0;
+    const BOARD_T = 0.022;
+    const OVERHANG_Y = 0.042;
+    const OVERHANG_X = 0.044;
 
     const frontBoardGeo = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
     const backBoardGeo  = new THREE.BoxGeometry(BOOK_W - BOARD_T, BOOK_H, BOARD_T);
@@ -1574,10 +1574,10 @@
       if (mobile) {
         const targetVisibleWidth = BOOK_W / 0.585;
         const targetVisibleHeight = targetVisibleWidth / camera.aspect;
-        camZ = Math.max(8.4, (targetVisibleHeight * 0.5) / tanHalfFov);
+        camZ = Math.max(9.2, (targetVisibleHeight * 0.5) / tanHalfFov);
       } else {
-        // Stripe Press 桌面端大精装比例：单书占视口高度 ~65%，1440px 恰好呈现左 5 + 中 1 + 右 5 = 11 本
-        const targetVisibleHeight = BOOK_H / 0.65;
+        // 桌面端大气比例（单书占视口高度 62%，长焦 22° 镜头零广角畸变，左右约 6~7 本纤细真实书脊）
+        const targetVisibleHeight = BOOK_H / 0.62;
         camZ = (targetVisibleHeight * 0.5) / tanHalfFov;
       }
       camera.position.set(0, 0, camZ);
@@ -1623,11 +1623,11 @@
         stageScale,
         stageRect,
         pxPerBook: mobile
-          ? Math.max(58, (BOOK_D + 0.036) * pxPerUnit * 1.55)
-          : Math.max(76, (BOOK_D + 0.048) * pxPerUnit * 1.35),
+          ? Math.max(54, (BOOK_D + 0.032) * pxPerUnit * 1.55)
+          : Math.max(68, (BOOK_D + 0.045) * pxPerUnit * 1.38),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
-        gap: mobile ? 0.036 : 0.048,
+        gap: mobile ? 0.032 : 0.045,
         activePad: mobile ? 0.16 : 0.24,
         visW,
         visH
@@ -2869,7 +2869,7 @@
 
       // ==================== 书架态 & 进退详情过渡态（Stripe 恒定总宽零乱动轨道 + Z 轴前浮避让 + 真实 3D 墙面软影） ====================
       const centerIdx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
-      const visRadius = isMobile() ? 4 : 8;
+      const visRadius = isMobile() ? 4 : 10;
       const minI = Math.max(0, centerIdx - visRadius);
       const maxI = Math.min(BOOKS.length - 1, centerIdx + visRadius);
 
@@ -2932,8 +2932,8 @@
         const isHero = i === activeIdx;
         const o = opens[i];
         const shelfRotY = rotYs[i];
-        // 站立书脊齐平于书架前沿 Z=0；主角书展开后优雅前浮 +0.30（自然投出比旁书更低更柔的 Stripe 同款墙面软影！）
-        const shelfPosZ = -halfDepthForRotY(shelfRotY) + o * 0.30;
+        // 站立书脊齐平于书架前沿 Z=0；主角书展开后轻柔前浮 +0.20（与旁书高度自然齐平且投出更柔和的墙面软影）
+        const shelfPosZ = -halfDepthForRotY(shelfRotY) + o * 0.20;
 
         if (isHero) {
           it.mesh.visible = true;
