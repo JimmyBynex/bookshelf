@@ -58,22 +58,31 @@ try {
   assert(deskShelf.left1.hasFront && deskShelf.left1.hasSpine, "Left-side shelf books have front + spine loaded");
   assert(deskShelf.restCollisions.length === 0, "Desktop resting shelf zero 3D collisions");
 
-  // Mid-turn 3D collision & zero-wobble constant-span sweep (2.0, 2.25, 2.50, 2.75, 3.0)
+  // Mid-turn 3D OBB collision & zero-wobble constant-span sweep (2.0..3.0 + 3-book ripple)
   const midTurnHits = [];
   const outerSpans = [];
   for (const pos of [2.0, 2.25, 2.5, 2.75, 3.0]) {
     await page.evaluate((p) => window.__bookshelfDebug.setShelfPos(p), pos);
-    await page.waitForTimeout(80);
+    await page.waitForTimeout(40);
     const res = await page.evaluate(() => ({
       hits: window.__bookshelfDebug.checkShelfCollisions(),
-      span: window.__bookshelfDebug.getBookSpan(0, 5)
+      span: window.__bookshelfDebug.getBookSpan(0, 6)
     }));
     if (res.hits.length) midTurnHits.push({ pos, hits: res.hits });
     outerSpans.push(res.span);
   }
+  await page.evaluate(() => window.__bookshelfDebug.setShelfPos(3.0, { 2: 0.3, 3: 0.4, 4: 0.3 }));
+  await page.waitForTimeout(30);
+  const rippleRes = await page.evaluate(() => ({
+    hits: window.__bookshelfDebug.checkShelfCollisions(),
+    span: window.__bookshelfDebug.getBookSpan(0, 6)
+  }));
+  if (rippleRes.hits.length) midTurnHits.push({ pos: "3-book-ripple", hits: rippleRes.hits });
+  outerSpans.push(rippleRes.span);
+
   const spanDrift = Math.max(...outerSpans) - Math.min(...outerSpans);
-  assert(midTurnHits.length === 0, "Desktop mid-turn (0.25/0.50/0.75) zero 3D collisions");
-  assert(spanDrift < 0.002, "Surrounding books rock-steady constant span during turn (drift " + spanDrift.toFixed(4) + ")");
+  assert(midTurnHits.length === 0, "Desktop mid-turn & 3-book ripple zero 3D OBB collisions");
+  assert(spanDrift < 0.002, "Surrounding books rock-steady constant span during turn & ripple (drift " + spanDrift.toFixed(4) + ")");
   await page.evaluate(() => window.__bookshelfDebug.setShelfPos(2));
   await page.waitForTimeout(120);
 

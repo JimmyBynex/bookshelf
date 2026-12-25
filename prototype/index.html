@@ -1092,6 +1092,23 @@
     const easeEditorial = makeCubicBezier(0.22, 1, 0.36, 1);   // 长尾丝滑减速，零生硬刹车
     const easeDropOut   = makeCubicBezier(0.32, 0, 0.24, 1);   // 旁书干脆沉降离场
 
+    /* Stripe Press 同款临界阻尼 SmoothDamp（Unity 标准无过冲二阶阻尼，60/120Hz 帧率无关） */
+    function smoothDamp(current, target, velRef, smoothTime, dt) {
+      const st = Math.max(0.0001, smoothTime);
+      const omega = 2 / st;
+      const x = omega * dt;
+      const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+      const change = current - target;
+      const temp = (velRef.v + omega * change) * dt;
+      velRef.v = (velRef.v - omega * temp) * exp;
+      let output = target + (change + temp) * exp;
+      if ((target - current > 0) === (output > target)) {
+        output = target;
+        velRef.v = 0;
+      }
+      return output;
+    }
+
     /* ==================== Three.js WebGL 场景初始化（真实 3D 软阴影 + 自然美术馆光） ==================== */
     const renderer = new THREE.WebGLRenderer({
       canvas,
@@ -1421,6 +1438,9 @@
     let shelfRotYsArr = new Float32Array(0);
     let shelfHwsArr   = new Float32Array(0);
     let shelfXsArr    = new Float32Array(0);
+    let shelfSlotWArr = new Float32Array(0);
+    let yawVals       = new Float32Array(0);
+    let yawVels       = [];
 
     function revealShelfCanvas() {
       if (shelfRevealed) return;
@@ -1435,10 +1455,43 @@
     let plateAIdx = -1;
     let plateBIdx = -1;
 
-    // 书架连续浮点坐标（带厚重物理阻尼）
+    // Stripe Press 同款书架物理轨道（0.06s 拖动跟手 + 五次最小加加速度无回弹落位 + 0.26s 点击重阻尼）
     let scrollPos = 0;
     let scrollTarget = 0;
-    let scrollVel = 0;
+    const rowVel = { v: 0 };
+    let rowSettle = null;          // { e0, m0, T, elapsed, target }
+    let rowDriveMode = "step";     // "drag" | "settle" | "step"
+
+    function startQuinticSettle(targetIdx) {
+      const target = clamp(targetIdx, 0, Math.max(0, BOOKS.length - 1));
+      scrollTarget = target;
+      const e0 = scrollPos - target;
+      const pxPerBook = layoutMetrics.pxPerBook || 76;
+      const distPx = Math.abs(e0) * pxPerBook;
+      if (distPx > 0.5) {
+        const vToward = Math.max(0, -Math.sign(e0) * rowVel.v);
+        const baseT = 0.30 + (0.90 - 0.30) * Math.min(1, distPx / 900);
+        const T = vToward > 0.01 ? clamp((2.5 * Math.abs(e0)) / vToward, 0.18, baseT) : baseT;
+        const rawM0 = rowVel.v * T;
+        const m0 = (-Math.sign(e0) * rawM0 > 0)
+          ? clamp(rawM0, -2.5 * Math.abs(e0), 2.5 * Math.abs(e0))
+          : clamp(rawM0, -Math.abs(e0), Math.abs(e0));
+        rowSettle = { e0, m0, T, elapsed: 0, target };
+        rowDriveMode = "settle";
+      } else {
+        rowSettle = null;
+        scrollPos = target;
+        rowVel.v = 0;
+        rowDriveMode = "step";
+      }
+    }
+
+    function snapYawToIndex(idx) {
+      for (let i = 0; i < yawVals.length; i++) {
+        yawVals[i] = i === idx ? 1 : 0;
+        if (yawVels[i]) yawVels[i].v = 0;
+      }
+    }
 
     // 独立进退场动效时间轴（旁书下沉、旁书回归、主角书位移、阴影显隐互不抢拍，彻底杜绝中途卡顿与生硬刹车）
     const trans = {
@@ -1622,14 +1675,15 @@
         stageY,
         stageScale,
         stageRect,
+        // 严格 1:1 真实屏幕像素步距（手指划过 1 本书脊的像素距离 = 轨道精确走 1 本书！）
         pxPerBook: mobile
-          ? Math.max(54, (BOOK_D + 0.036) * pxPerUnit * 1.55)
-          : Math.max(72, (BOOK_D + 0.068) * pxPerUnit * 1.38),
+          ? Math.max(46, (BOOK_D + 0.036) * pxPerUnit)
+          : Math.max(60, (BOOK_D + 0.068) * pxPerUnit),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
         // 舒展美术馆书架呼吸感：站立书之间清晰独立成册，主角书两侧留出大方对称展台间距
         gap: mobile ? 0.036 : 0.068,
-        activePad: mobile ? 0.22 : 0.42,
+        activePad: mobile ? 0.24 : 0.42,
         visW,
         visH
       };
@@ -1645,6 +1699,9 @@
       shelfRotYsArr = new Float32Array(BOOKS.length);
       shelfHwsArr   = new Float32Array(BOOKS.length);
       shelfXsArr    = new Float32Array(BOOKS.length);
+      shelfSlotWArr = new Float32Array(BOOKS.length);
+      yawVals       = new Float32Array(BOOKS.length);
+      yawVels       = Array.from({ length: BOOKS.length }, () => ({ v: 0 }));
 
       BOOKS.forEach((book, idx) => {
         // 1. 书名轨道
@@ -1948,7 +2005,8 @@
     function jumpToBook(idx) {
       const target = clamp(idx, 0, BOOKS.length - 1);
       scrollTarget = target;
-      scrollVel = 0;
+      rowSettle = null;
+      rowDriveMode = "step";
       if (target !== activeIdx) applyTheme(target);
     }
 
@@ -2020,7 +2078,10 @@
       const idx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
       scrollPos = idx;
       scrollTarget = idx;
-      scrollVel = 0;
+      rowVel.v = 0;
+      rowSettle = null;
+      rowDriveMode = "step";
+      snapYawToIndex(idx);
       if (idx !== activeIdx) applyTheme(idx);
 
       updateCameraAndLayout();
@@ -2077,10 +2138,13 @@
       clearTimeout(phaseTimer);
       brandBtn.textContent = "Jason 推荐书架";
 
-      // 确保书架落点同步到用户在详情页读到的最新一本书（保持跨视图主题色连续！）
+      // 确保书架落点同步到用户在详情页读到的最新一本书
       scrollPos = activeIdx;
       scrollTarget = activeIdx;
-      scrollVel = 0;
+      rowVel.v = 0;
+      rowSettle = null;
+      rowDriveMode = "step";
+      snapYawToIndex(activeIdx);
 
       if (scrollState.isMidBoundary) {
         clearRisingSheetState(activeIdx, false);
@@ -2336,9 +2400,11 @@
       shelfPtr.startX = e.clientX;
       shelfPtr.startY = e.clientY;
       shelfPtr.startScroll = scrollPos;
+      shelfPtr.startSel = activeIdx;
       shelfPtr.lastT = performance.now();
       shelfPtr.samples = [{ x: e.clientX, t: shelfPtr.lastT }];
-      scrollVel = 0;
+      rowSettle = null;
+      rowDriveMode = "drag";
       canvas.classList.add("is-dragging");
       try { canvas.setPointerCapture(e.pointerId); } catch {}
     });
@@ -2353,7 +2419,7 @@
       if (!shelfPtr.moved && Math.hypot(dx, dy) > 5) shelfPtr.moved = true;
       shelfPtr.lastT = now;
       shelfPtr.samples.push({ x: e.clientX, t: now });
-      while (shelfPtr.samples.length > 2 && now - shelfPtr.samples[0].t > 95) shelfPtr.samples.shift();
+      while (shelfPtr.samples.length > 2 && now - shelfPtr.samples[0].t > 90) shelfPtr.samples.shift();
 
       const maxIdx = BOOKS.length - 1;
       let raw = shelfPtr.startScroll - dx / layoutMetrics.pxPerBook;
@@ -2377,6 +2443,7 @@
       canvas.classList.remove("is-dragging");
 
       if (!wasMoved && e) {
+        rowDriveMode = "step";
         const rect = canvas.getBoundingClientRect();
         ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -2395,20 +2462,42 @@
         return;
       }
 
+      // Stripe Press 原版松手投影：>250px/s 速度投影 0.15s（上限 6 本），慢拖过 0.25 本即吸附，再交给五次无回弹落位！
       const maxIdx = BOOKS.length - 1;
-      let throwBooks = 0;
-      if (scrollPos >= 0 && scrollPos <= maxIdx && samples.length >= 2 && staleMs < 95) {
+      let vxPxPerSec = 0;
+      if (samples.length >= 2 && staleMs < 90) {
         const first = samples[0];
         const last = samples[samples.length - 1];
-        const dtMs = Math.max(12, last.t - first.t);
-        const vxPxPerMs = (last.x - first.x) / dtMs;
-        const velBooksPerSec = (-vxPxPerMs * 1000) / layoutMetrics.pxPerBook;
-        scrollVel = clamp(velBooksPerSec * 0.52, -13, 13);
-        if (Math.abs(vxPxPerMs) > 0.16) {
-          throwBooks = clamp(Math.round((-vxPxPerMs * 210) / layoutMetrics.pxPerBook), -6, 6);
+        const dtSec = Math.max(0.012, (last.t - first.t) / 1000);
+        vxPxPerSec = (last.x - first.x) / dtSec;
+      }
+      const velBooksPerSec = -vxPxPerSec / layoutMetrics.pxPerBook;
+      if (Math.abs(velBooksPerSec) > Math.abs(rowVel.v)) {
+        rowVel.v = clamp(velBooksPerSec, -18, 18);
+      }
+
+      let targetIdx;
+      if (scrollPos < 0) {
+        targetIdx = 0;
+      } else if (scrollPos > maxIdx) {
+        targetIdx = maxIdx;
+      } else if (Math.abs(vxPxPerSec) > 250) {
+        const projected = clamp(velBooksPerSec * 0.15, -6, 6);
+        targetIdx = clamp(Math.round(scrollPos + projected), 0, maxIdx);
+        if (targetIdx === shelfPtr.startSel && Math.abs(projected) > 0.12) {
+          targetIdx = clamp(shelfPtr.startSel + Math.sign(projected), 0, maxIdx);
+        }
+      } else {
+        const delta = scrollPos - shelfPtr.startSel;
+        if (Math.abs(delta) >= 0.25 && Math.abs(delta) < 0.5) {
+          targetIdx = clamp(shelfPtr.startSel + Math.sign(delta), 0, maxIdx);
+        } else {
+          targetIdx = clamp(Math.round(scrollPos), 0, maxIdx);
         }
       }
-      scrollTarget = clamp(Math.round(scrollTarget) + throwBooks, 0, maxIdx);
+
+      if (targetIdx !== activeIdx) applyTheme(targetIdx);
+      startQuinticSettle(targetIdx);
     }
 
     /* ==================== 交互 2：详情页 360° 甩转（绝不阻挡移动端原生上下滚动！） ==================== */
@@ -2702,23 +2791,35 @@
       // 每帧最多向 GPU 提交 2 张远景纹理，避免整屏图片同时上传造成掉帧
       flushTextureUploads(2);
 
-      // 1. 书架厚重物理阻尼（Heavy Critically Damped Spring: k=42, c=13.0，约 760ms 绵长丝滑收尾）
+      // 1. Stripe Press 原版三态书架滑轨物理（0.06s 跟手拖 + 五次最小加加速度落位 + 0.26s 点击重阻尼）
       if (state === "shelf") {
         if (shelfPtr.down) {
-          const follow = 1 - Math.exp(-16 * dt);
-          scrollPos += (scrollTarget - scrollPos) * follow;
+          scrollPos = smoothDamp(scrollPos, scrollTarget, rowVel, 0.06, dt);
+        } else if (rowSettle) {
+          rowSettle.elapsed += dt;
+          const u = Math.min(1, rowSettle.elapsed / rowSettle.T);
+          const u2 = u * u, u3 = u2 * u, u4 = u3 * u, u5 = u4 * u;
+          scrollPos = rowSettle.target
+            + rowSettle.e0 * (1 - 10 * u3 + 15 * u4 - 6 * u5)
+            + rowSettle.m0 * (u - 6 * u3 + 8 * u4 - 3 * u5);
+          rowVel.v = (
+            rowSettle.e0 * (-30 * u2 + 60 * u3 - 30 * u4)
+            + rowSettle.m0 * (1 - 18 * u2 + 32 * u3 - 15 * u4)
+          ) / rowSettle.T;
+          if (u >= 1) {
+            scrollPos = rowSettle.target;
+            rowVel.v = 0;
+            rowSettle = null;
+          }
         } else {
-          const diff = scrollTarget - scrollPos;
-          scrollVel += 42 * diff * dt;
-          scrollVel *= Math.exp(-13.0 * dt);
-          scrollPos += scrollVel * dt;
-          if (Math.abs(diff) < 0.0006 && Math.abs(scrollVel) < 0.004) {
+          scrollPos = smoothDamp(scrollPos, scrollTarget, rowVel, 0.26, dt);
+          if (Math.abs(scrollPos - scrollTarget) < 0.0005 && Math.abs(rowVel.v) < 0.001) {
             scrollPos = scrollTarget;
-            scrollVel = 0;
+            rowVel.v = 0;
           }
         }
         const nearestIdx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
-        if (nearestIdx !== activeIdx) applyTheme(nearestIdx);
+        if (nearestIdx !== activeIdx && (shelfPtr.down || rowSettle)) applyTheme(nearestIdx);
       }
 
       // 2. 独立主角书进退场缓动（0 = 书架位，1 = 展台英雄位，严格采用 Stripe 同款 cubic-bezier(0.22, 1, 0.36, 1)）
@@ -2868,57 +2969,76 @@
         return;
       }
 
-      // ==================== 书架态 & 进退详情过渡态（Stripe 恒定总宽零乱动轨道 + Z 轴前浮避让 + 真实 3D 墙面软影） ====================
+      // ==================== 书架态 & 进退详情过渡态（Stripe 独立转角弹簧 + ∑=1 归一化守恒空间 + Z 轴柔弧避让） ====================
       const centerIdx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
       const visRadius = isMobile() ? 4 : 10;
       const minI = Math.max(0, centerIdx - visRadius);
       const maxI = Math.min(BOOKS.length - 1, centerIdx + visRadius);
 
-      const baseIdx = clamp(Math.floor(scrollPos), minI, maxI);
-      const nextIdx = Math.min(maxI, baseIdx + 1);
-      const frac = clamp01(scrollPos - baseIdx);
-      const s = smoothstep(frac);
+      const nBooks = BOOKS.length;
+      const isDragOrSettle = shelfPtr.down || rowSettle !== null;
+      const targetBookIdx = clamp(Math.round(scrollTarget), 0, nBooks - 1);
+
+      // 每本书独立更新阻尼开合度 yawVals[i]（拖动 0.12s，猛甩自适应拉伸到 0.36s 自然压小幅度，点击直达 0.20s！）
+      let yawSmoothT = 0.12;
+      if (rowSettle && !shelfPtr.down) {
+        yawSmoothT = clamp((rowSettle.T - rowSettle.elapsed) * 0.35, 0.12, 0.36);
+      }
+      const stepAlpha = 1 - Math.exp(-dt / 0.20);
+
+      let yawSum = 0;
+      if (state === "shelf") {
+        for (let i = 0; i < nBooks; i++) {
+          const targetY = isDragOrSettle
+            ? clamp01(1 - Math.abs(scrollPos - i))
+            : (i === targetBookIdx ? 1 : 0);
+          let nextY;
+          if (isDragOrSettle) {
+            nextY = clamp01(smoothDamp(yawVals[i], targetY, yawVels[i], yawSmoothT, dt));
+          } else {
+            nextY = yawVals[i] + (targetY - yawVals[i]) * stepAlpha;
+            yawVels[i].v = dt > 0 ? (nextY - yawVals[i]) / dt : 0;
+          }
+          if (Math.abs(nextY - targetY) < 1e-4 && Math.abs(yawVels[i].v) < 1e-3) {
+            nextY = targetY;
+            yawVels[i].v = 0;
+          }
+          yawVals[i] = nextY;
+          yawSum += nextY;
+        }
+        // Stripe 核心归一化守恒：全架所有书的展开权重总和严格锁定为 1.0 → 旁书跨度漂移永远 = 0.0000！
+        if (yawSum > 1e-6) {
+          const invSum = 1 / yawSum;
+          for (let i = 0; i < nBooks; i++) yawVals[i] *= invSum;
+        } else {
+          yawVals[centerIdx] = 1;
+        }
+      }
 
       const standingW = BOOK_D + gap;
       const openW = BOOK_W + activePad;
       const extraW = openW - standingW;
-
-      // 恒定总宽槽位：slotA + slotB ≡ standingW + openW（常数！），所以左右所有旁书只做平稳匀速滑动、0 抽搐乱晃！
-      const oA = nextIdx === baseIdx ? 1 : (1 - s);
-      const oB = nextIdx === baseIdx ? 0 : s;
-      const slotA = standingW + oA * extraW;
-      const slotB = standingW + oB * extraW;
-
-      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，全程 0°~90° 3D 零碰撞！
-      const turnPower = 1.65;
-      const uA = clamp01(s / 0.5);
-      const uB = clamp01((s - 0.5) / 0.5);
-      const rotOpenA = nextIdx === baseIdx ? 1 : Math.pow(1 - uA, turnPower);
-      const rotOpenB = nextIdx === baseIdx ? 0 : Math.pow(uB, turnPower);
-
-      const leftEdgeOfBase = -openW * 0.5 - (nextIdx === baseIdx ? 0 : s * standingW);
       const xs = shelfXsArr;
       const opens = shelfOpensArr;
       const rotYs = shelfRotYsArr;
+      const slotWs = shelfSlotWArr;
 
-      for (let i = minI; i <= maxI; i++) {
-        if (i < baseIdx) {
-          xs[i] = leftEdgeOfBase - (baseIdx - i - 0.5) * standingW;
-          opens[i] = 0;
-          rotYs[i] = Math.PI * 0.5;
-        } else if (i === baseIdx) {
-          xs[i] = leftEdgeOfBase + slotA * 0.5;
-          opens[i] = rotOpenA;
-          rotYs[i] = lerp(Math.PI * 0.5, 0, rotOpenA);
-        } else if (i === nextIdx) {
-          xs[i] = leftEdgeOfBase + slotA + slotB * 0.5;
-          opens[i] = rotOpenB;
-          rotYs[i] = lerp(Math.PI * 0.5, 0, rotOpenB);
-        } else {
-          xs[i] = leftEdgeOfBase + slotA + slotB + (i - nextIdx - 0.5) * standingW;
-          opens[i] = 0;
-          rotYs[i] = Math.PI * 0.5;
-        }
+      // 基于归一化权重分配恒定总宽槽位，确保外侧所有站立旁书纹丝不动！
+      let cumLeft = 0;
+      const railCameraX = scrollPos * standingW + openW * 0.5;
+      const mobile = isMobile();
+      const turnPwr = mobile ? 2.05 : 1.50;
+      const zArcAmp = mobile ? 0.22 : 0.25;
+
+      for (let i = 0; i < nBooks; i++) {
+        const yw = yawVals[i];
+        const sw = standingW + yw * extraW;
+        slotWs[i] = sw;
+        xs[i] = cumLeft + sw * 0.5 - railCameraX;
+        cumLeft += sw;
+        opens[i] = yw;
+        const rotOpen = Math.pow(yw, turnPwr);
+        rotYs[i] = (1 - rotOpen) * (Math.PI * 0.5);
       }
 
       const dropTravelY = Math.max(6.8, layoutMetrics.visH * 0.95);
@@ -2932,10 +3052,10 @@
         }
 
         const isHero = i === activeIdx;
-        const o = opens[i];
+        const yw = opens[i];
         const shelfRotY = rotYs[i];
-        // 站立书脊齐平于书架前沿 Z=0；主角书展开后轻柔前浮 +0.20（与旁书高度自然齐平且投出更柔和的墙面软影）
-        const shelfPosZ = -halfDepthForRotY(shelfRotY) + o * 0.20;
+        // 站立书脊齐平于 Z=0；转动书带柔和向前抽出的 Z 弧线（像从书架里抽出转动一样自然，零碰撞！）
+        const shelfPosZ = -halfDepthForRotY(shelfRotY) + yw * 0.20 + Math.sin(yw * Math.PI) * zArcAmp;
 
         if (isHero) {
           it.mesh.visible = true;
@@ -3013,6 +3133,7 @@
         const startIdx = foundIdx >= 0 ? foundIdx : 0;
         scrollPos = startIdx;
         scrollTarget = startIdx;
+        snapYawToIndex(startIdx);
 
         // 设定初始详情主题色（书架默认展示暖米白典藏纸墙，进详情再切换）
         activeIdx = startIdx;
@@ -3072,10 +3193,28 @@
           hasBack: Boolean(it.backMat.map)
         };
       },
-      setShelfPos: (pos) => {
+      setShelfPos: (pos, customYaws = null) => {
         scrollPos = pos;
         scrollTarget = pos;
-        scrollVel = 0;
+        rowVel.v = 0;
+        rowSettle = null;
+        if (customYaws) {
+          let sum = 0;
+          for (let i = 0; i < yawVals.length; i++) {
+            yawVals[i] = customYaws[i] || 0;
+            yawVels[i].v = 0;
+            sum += yawVals[i];
+          }
+          if (sum > 0) for (let i = 0; i < yawVals.length; i++) yawVals[i] /= sum;
+        } else {
+          let sum = 0;
+          for (let i = 0; i < yawVals.length; i++) {
+            yawVals[i] = clamp01(1 - Math.abs(pos - i));
+            yawVels[i].v = 0;
+            sum += yawVals[i];
+          }
+          if (sum > 0) for (let i = 0; i < yawVals.length; i++) yawVals[i] /= sum;
+        }
       },
       getBookSpan: (leftIdx, rightIdx) => {
         const a = bookItems[leftIdx]?.mesh;
@@ -3084,18 +3223,40 @@
         return +(b.position.x - a.position.x).toFixed(4);
       },
       checkShelfCollisions: () => {
+        // 真实 3D 定向包围盒分离轴检测（XZ 平面 OBB SAT，精确反映旋转后的物理碰撞，无轴对齐误报）
         const visible = bookItems.filter((it) => it.mesh.visible);
-        const boxes = visible.map((it) => {
-          it.mesh.updateMatrixWorld(true);
-          const box = new THREE.Box3().setFromObject(it.mesh);
-          return { idx: it.idx, box };
+        const hw = BOOK_W * 0.5;
+        const hd = BOOK_D * 0.5;
+        const obbs = visible.map((it) => {
+          const cx = it.mesh.position.x;
+          const cz = it.mesh.position.z;
+          const ry = it.mesh.rotation.y;
+          const c = Math.cos(ry), s = Math.sin(ry);
+          const pts = [
+            [cx - hw * c - hd * s, cz + hw * s - hd * c],
+            [cx + hw * c - hd * s, cz - hw * s - hd * c],
+            [cx - hw * c + hd * s, cz + hw * s + hd * c],
+            [cx + hw * c + hd * s, cz - hw * s + hd * c]
+          ];
+          return { idx: it.idx, pts };
         });
-        const hits = [];
-        for (let i = 0; i < boxes.length; i++) {
-          for (let j = i + 1; j < boxes.length; j++) {
-            if (boxes[i].box.intersectsBox(boxes[j].box)) {
-              hits.push([boxes[i].idx, boxes[j].idx]);
+        const overlaps = (ptsA, ptsB) => {
+          for (const pts of [ptsA, ptsB]) {
+            for (const [a, b] of [[pts[0], pts[1]], [pts[0], pts[2]]]) {
+              const ex = b[0] - a[0], ez = b[1] - a[1];
+              const nx = -ez, nz = ex;
+              let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
+              for (const p of ptsA) { const d = p[0] * nx + p[1] * nz; if (d < minA) minA = d; if (d > maxA) maxA = d; }
+              for (const p of ptsB) { const d = p[0] * nx + p[1] * nz; if (d < minB) minB = d; if (d > maxB) maxB = d; }
+              if (minB >= maxA || minA >= maxB) return false;
             }
+          }
+          return true;
+        };
+        const hits = [];
+        for (let i = 0; i < obbs.length; i++) {
+          for (let j = i + 1; j < obbs.length; j++) {
+            if (overlaps(obbs[i].pts, obbs[j].pts)) hits.push([obbs[i].idx, obbs[j].idx]);
           }
         }
         return hits;
