@@ -2004,7 +2004,8 @@
 
       let cursor = 0;
       let inFlight = 0;
-      const MAX_CONCURRENT = 3;
+      // 首屏已亮相，HTTP/2 带宽完全空出：直接 16 路高并发全速拉完 52 本书（由近及远），GPU 端靠每帧限流上传保住 60fps 丝滑！
+      const MAX_CONCURRENT = 16;
 
       const pump = () => {
         while (inFlight < MAX_CONCURRENT && cursor < queue.length) {
@@ -2016,11 +2017,11 @@
           inFlight++;
           loadBookFace(idx, face, false, () => {
             inFlight--;
-            setTimeout(pump, 16);
+            pump();
           });
         }
       };
-      setTimeout(pump, 180);
+      pump();
     }
 
     function ensureFullBookTextures(idx) {
