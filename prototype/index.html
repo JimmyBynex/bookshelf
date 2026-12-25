@@ -242,7 +242,7 @@
 
     .title-ribbon {
       position: absolute;
-      top: 66px;
+      top: 58px;
       left: 50%;
       display: flex;
       align-items: baseline;
@@ -1624,14 +1624,22 @@
       const fovRad = (camera.fov * Math.PI) / 180;
       const tanHalfFov = Math.tan(fovRad * 0.5);
 
+      const gap = mobile ? 0.036 : 0.088;
+      const activePad = mobile ? 0.24 : 0.50;
+      const standingW = BOOK_D + gap;
+      const openW = BOOK_W + activePad;
+
       let camZ;
       if (mobile) {
         const targetVisibleWidth = BOOK_W / 0.585;
         const targetVisibleHeight = targetVisibleWidth / camera.aspect;
         camZ = Math.max(9.2, (targetVisibleHeight * 0.5) / tanHalfFov);
       } else {
-        // 桌面端大气比例（单书占视口高度 62%，长焦 22° 镜头零广角畸变，左右约 6~7 本纤细真实书脊）
-        const targetVisibleHeight = BOOK_H / 0.62;
+        // 桌面端等比例放大到 66% 高度 + 宽度上限锁定约 14~15 本（宽屏浏览器也不再塞进 20 本！）
+        const heightDrivenVisH = BOOK_H / 0.66;
+        const maxDeskVisW = openW + 14 * standingW;
+        const widthCappedVisH = Math.max(BOOK_H / 0.71, maxDeskVisW / camera.aspect);
+        const targetVisibleHeight = Math.min(heightDrivenVisH, widthCappedVisH);
         camZ = (targetVisibleHeight * 0.5) / tanHalfFov;
       }
       camera.position.set(0, 0, camZ);
@@ -1684,13 +1692,13 @@
         stageRect,
         // 严格 1:1 真实屏幕像素步距（手指划过 1 本书脊的像素距离 = 轨道精确走 1 本书！）
         pxPerBook: mobile
-          ? Math.max(46, (BOOK_D + 0.036) * pxPerUnit)
-          : Math.max(60, (BOOK_D + 0.068) * pxPerUnit),
+          ? Math.max(46, standingW * pxPerUnit)
+          : Math.max(66, standingW * pxPerUnit),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
-        // 舒展美术馆书架呼吸感：站立书之间清晰独立成册，主角书两侧留出大方对称展台间距
-        gap: mobile ? 0.036 : 0.068,
-        activePad: mobile ? 0.24 : 0.42,
+        // 桌面端舒展画廊间距 + 等比例大书，一屏稳稳控制在 13~15 本
+        gap,
+        activePad,
         visW,
         visH
       };
