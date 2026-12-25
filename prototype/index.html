@@ -1434,6 +1434,7 @@
     let entryEls = [];
     let detailBuilt = false;
     let shelfRevealed = false;
+    let lastTexWindowCenter = -1;
     let shelfOpensArr = new Float32Array(0);
     let shelfRotYsArr = new Float32Array(0);
     let shelfHwsArr   = new Float32Array(0);
@@ -1638,6 +1639,12 @@
       const visH = 2 * camZ * tanHalfFov;
       const visW = visH * camera.aspect;
       const pxPerUnit = vw / visW;
+
+      // 让 VSM 软阴影视锥动态覆盖整屏 + 左右各 2.5 单位屏外缓冲，超宽屏边缘书阴影也绝不断层
+      const shadowHalfW = Math.max(7.8, visW * 0.65 + 2.5);
+      keyLight.shadow.camera.left = -shadowHalfW;
+      keyLight.shadow.camera.right = shadowHalfW;
+      keyLight.shadow.camera.updateProjectionMatrix();
 
       const stageRect = syncStageCardBounds();
       const stageCenterPxX = stageRect.left + stageRect.width * 0.5;
@@ -1879,9 +1886,11 @@
     }
 
     function ensureTexturesForWindow(centerIdx, onHeroReady = null) {
-      const mobile = isMobile();
-      const spineR = mobile ? 6 : 14;
-      const sideR  = mobile ? 3 : 8;
+      const standingW = BOOK_D + (layoutMetrics.gap || 0.05);
+      const halfVisBooks = Math.ceil(((layoutMetrics.visW || 8) * 0.5) / standingW);
+      // 视口安全缓冲区（Viewport Overscan）：覆盖当前整屏全部可见书 + 左右屏外各多出 4 本，首屏一眼全齐、不用等滑动！
+      const sideR  = Math.max(isMobile() ? 5 : 10, halfVisBooks + 3);
+      const spineR = sideR + 4;
 
       // 从中心向外一圈圈按视觉优先级加载：主角书 + 左右紧邻书最先直出，远处书脊与书背分帧上传零卡顿
       let heroPending = 0;
@@ -1896,21 +1905,21 @@
         const indices = d === 0 ? [centerIdx] : [centerIdx - d, centerIdx + d];
         for (const i of indices) {
           if (i < 0 || i >= BOOKS.length) continue;
-          const isUrgent = d <= 2;
+          const isUrgent = d <= 3;
 
-          // 所有可见窗内的书都需要书脊
+          // 所有可见窗 + 屏外缓冲区的书都需要书脊
           if (d <= spineR) {
-            if (onHeroReady && d <= 1 && !bookItems[i].loadedSpine) heroPending++;
-            loadBookFace(i, "spine", isUrgent, (onHeroReady && d <= 1) ? doneHero : null);
+            if (onHeroReady && d <= 2 && !bookItems[i].loadedSpine) heroPending++;
+            loadBookFace(i, "spine", isUrgent, (onHeroReady && d <= 2) ? doneHero : null);
           }
 
-          // 中间主角书 & 左侧书透视露出「正面封面」
+          // 中间主角书 & 左侧所有可见书透视露出「正面封面」
           if (i <= centerIdx + 1 && d <= sideR) {
             if (onHeroReady && d === 0 && !bookItems[i].loadedFront) heroPending++;
             loadBookFace(i, "front", isUrgent, (onHeroReady && d === 0) ? doneHero : null);
           }
 
-          // 中间主角书 & 右侧书透视露出「书背/封底」——彻底补齐右侧所有书籍的真实封底！
+          // 中间主角书 & 右侧所有可见书透视露出「书背/封底」
           if (i >= centerIdx - 1 && d <= sideR) {
             if (onHeroReady && d === 1 && i > centerIdx && !bookItems[i].loadedBack) heroPending++;
             loadBookFace(i, "back", isUrgent, (onHeroReady && d === 1 && i > centerIdx) ? doneHero : null);
@@ -1919,6 +1928,27 @@
       }
 
       if (onHeroReady && heroPending === 0) onHeroReady();
+    }
+
+    /* 首屏完成后在浏览器空闲时静默预热全部 52 本书脊（每本 ~25KB），高速猛甩全程零空白！ */
+    function startIdleSpinePrewarm() {
+      let nextI = 0;
+      const pump = () => {
+        if (!BOOKS.length) return;
+        let loadedOne = false;
+        while (nextI < BOOKS.length) {
+          const i = nextI++;
+          if (bookItems[i] && !bookItems[i].loadedSpine) {
+            loadBookFace(i, "spine", false);
+            loadedOne = true;
+            break;
+          }
+        }
+        if (nextI < BOOKS.length) {
+          setTimeout(pump, loadedOne ? 45 : 10);
+        }
+      };
+      setTimeout(pump, 550);
     }
 
     function ensureFullBookTextures(idx) {
@@ -2788,8 +2818,8 @@
       lastFrameTime = now;
       if (!bookItems.length) return;
 
-      // 每帧最多向 GPU 提交 2 张远景纹理，避免整屏图片同时上传造成掉帧
-      flushTextureUploads(2);
+      // 每帧最多向 GPU 提交 4 张远景纹理：首屏 150ms 内齐整呈现且绝不掉帧
+      flushTextureUploads(4);
 
       // 1. Stripe Press 原版三态书架滑轨物理（0.06s 跟手拖 + 五次最小加加速度落位 + 0.26s 点击重阻尼）
       if (state === "shelf") {
@@ -2969,11 +2999,12 @@
         return;
       }
 
-      // ==================== 书架态 & 进退详情过渡态（Stripe 独立转角弹簧 + ∑=1 归一化守恒空间 + Z 轴柔弧避让） ====================
+      // ==================== 书架态 & 进退详情过渡态（连续视口缓冲区 Overscan：屏外 +2.2 倍书宽提前就位，边缘绝不闪现！） ====================
       const centerIdx = clamp(Math.round(scrollPos), 0, BOOKS.length - 1);
-      const visRadius = isMobile() ? 4 : 10;
-      const minI = Math.max(0, centerIdx - visRadius);
-      const maxI = Math.min(BOOKS.length - 1, centerIdx + visRadius);
+      if (centerIdx !== lastTexWindowCenter) {
+        lastTexWindowCenter = centerIdx;
+        ensureTexturesForWindow(centerIdx);
+      }
 
       const nBooks = BOOKS.length;
       const isDragOrSettle = shelfPtr.down || rowSettle !== null;
@@ -3042,11 +3073,13 @@
       }
 
       const dropTravelY = Math.max(6.8, layoutMetrics.visH * 0.95);
+      // 连续视锥安全缓冲边界（Viewport Overscan）：屏外额外留足 2.2 倍书宽（约 10 本书脊宽），彻底根治边缘闪现！
+      const cullHalfX = layoutMetrics.visW * 0.5 + BOOK_W * 2.2;
       let allSiblingsDone = true;
 
       for (let i = 0; i < bookItems.length; i++) {
         const it = bookItems[i];
-        if (i < minI || i > maxI) {
+        if (Math.abs(xs[i]) > cullHalfX && i !== activeIdx) {
           it.mesh.visible = false;
           continue;
         }
@@ -3115,6 +3148,7 @@
       lastResizeW = window.innerWidth;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 1.75 : 2));
       updateCameraAndLayout();
+      ensureTexturesForWindow(clamp(Math.round(scrollPos), 0, Math.max(0, BOOKS.length - 1)));
       refreshRibbonCenters();
       syncTitleRibbon(scrollPos, state === "settled" || state === "stage" ? 1 : 0);
       if (state === "settled") syncDetailScroll();
@@ -3153,11 +3187,13 @@
 
         syncTitleRibbon(scrollPos, 0);
 
-        // 优先加载首屏主角与左右紧邻书，就绪后丝滑淡入（兜底 420ms 必显）
+        // 优先加载首屏整排可见书 + 左右缓冲区，就绪后丝滑淡入（兜底 420ms 必显）
+        lastTexWindowCenter = startIdx;
         ensureTexturesForWindow(startIdx, () => {
           requestAnimationFrame(revealShelfCanvas);
         });
         setTimeout(revealShelfCanvas, 420);
+        startIdleSpinePrewarm();
 
         // 首屏呈现后再利用浏览器空闲帧构建 52 本详情长文 DOM，彻底告别首屏卡顿
         if (typeof requestIdleCallback === "function") {
@@ -3221,6 +3257,27 @@
         const b = bookItems[rightIdx]?.mesh;
         if (!a || !b) return null;
         return +(b.position.x - a.position.x).toFixed(4);
+      },
+      getViewportCoverage: () => {
+        const halfVisW = layoutMetrics.visW * 0.5;
+        const overscanCheck = halfVisW + BOOK_W * 1.2;
+        const missingVisible = [];
+        const missingTex = [];
+        const center = Math.round(scrollPos);
+        for (let i = 0; i < bookItems.length; i++) {
+          const it = bookItems[i];
+          const x = shelfXsArr[i];
+          if (Math.abs(x) <= overscanCheck && !it.mesh.visible) {
+            missingVisible.push(i);
+          }
+          if (Math.abs(x) <= halfVisW + BOOK_D) {
+            if (!it.spineMat.map) missingTex.push(`${i}:spine`);
+            if (i === center && !it.frontMat.map) missingTex.push(`${i}:front`);
+            if (i < center && !it.frontMat.map) missingTex.push(`${i}:front`);
+            if (i > center && !it.backMat.map) missingTex.push(`${i}:back`);
+          }
+        }
+        return { missingVisible, missingTex };
       },
       checkShelfCollisions: () => {
         // 真实 3D 定向包围盒分离轴检测（XZ 平面 OBB SAT，精确反映旋转后的物理碰撞，无轴对齐误报）

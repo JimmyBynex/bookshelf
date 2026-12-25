@@ -58,6 +58,23 @@ try {
   assert(deskShelf.left1.hasFront && deskShelf.left1.hasSpine, "Left-side shelf books have front + spine loaded");
   assert(deskShelf.restCollisions.length === 0, "Desktop resting shelf zero 3D collisions");
 
+  // First-screen full coverage & viewport overscan (zero edge popping) on 1440px AND 1920px wide screen
+  const edgeCov1440 = await page.evaluate(() => window.__bookshelfDebug.getViewportCoverage());
+  assert(edgeCov1440.missingVisible.length === 0, "1440px viewport + overscan books all visible (no edge pop)");
+  assert(edgeCov1440.missingTex.length === 0, "1440px first-screen all visible books textured without swiping (" + edgeCov1440.missingTex.join(",") + ")");
+
+  await page.cdp("Emulation.setDeviceMetricsOverride", {
+    width: 1920, height: 1080, deviceScaleFactor: 2, mobile: false
+  });
+  await page.waitForTimeout(800);
+  const edgeCov1920 = await page.evaluate(() => window.__bookshelfDebug.getViewportCoverage());
+  assert(edgeCov1920.missingVisible.length === 0, "1920px wide screen overscan books all visible (no edge pop)");
+  assert(edgeCov1920.missingTex.length === 0, "1920px wide screen all visible books textured without swiping (" + edgeCov1920.missingTex.join(",") + ")");
+  await page.cdp("Emulation.setDeviceMetricsOverride", {
+    width: 1440, height: 900, deviceScaleFactor: 2, mobile: false
+  });
+  await page.waitForTimeout(150);
+
   // Mid-turn 3D OBB collision & zero-wobble constant-span sweep (2.0..3.0 + 3-book ripple)
   const midTurnHits = [];
   const outerSpans = [];
