@@ -1623,13 +1623,13 @@
         stageScale,
         stageRect,
         pxPerBook: mobile
-          ? Math.max(52, (BOOK_D + 0.014) * pxPerUnit * 1.65)
-          : Math.max(66, (BOOK_D + 0.016) * pxPerUnit * 1.45),
+          ? Math.max(54, (BOOK_D + 0.036) * pxPerUnit * 1.55)
+          : Math.max(72, (BOOK_D + 0.068) * pxPerUnit * 1.38),
         pxPerUnit,
         pxPerUnitAtHero: vh / visHAtHero,
-        // 对齐 Stripe Press 书架紧密呼吸节奏：站立书脊肩并肩仅留 ~2-3px 精装缝，主角书两侧留出克制的展台呼吸感
-        gap: mobile ? 0.014 : 0.016,
-        activePad: mobile ? 0.095 : 0.16,
+        // 舒展美术馆书架呼吸感：站立书之间清晰独立成册，主角书两侧留出大方对称展台间距
+        gap: mobile ? 0.036 : 0.068,
+        activePad: mobile ? 0.22 : 0.42,
         visW,
         visH
       };
@@ -2889,8 +2889,8 @@
       const slotA = standingW + oA * extraW;
       const slotB = standingW + oB * extraW;
 
-      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，紧密排布下依然全程 0°~90° 3D 零碰撞！
-      const turnPower = isMobile() ? 2.15 : 1.85;
+      // 精确镜像对称先后转角：前半程合上旧书、后半程展开新书，全程 0°~90° 3D 零碰撞！
+      const turnPower = 1.65;
       const uA = clamp01(s / 0.5);
       const uB = clamp01((s - 0.5) / 0.5);
       const rotOpenA = nextIdx === baseIdx ? 1 : Math.pow(1 - uA, turnPower);
